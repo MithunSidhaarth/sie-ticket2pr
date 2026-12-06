@@ -1,0 +1,84 @@
+{
+ "hot_files": [
+  "src/skillshield/rules.py",
+  "src/skillshield/scanner.py"
+ ],
+ "n_hard": 34,
+ "n_cases": 155,
+ "n_chunks": 267,
+ "files_in_index": 14,
+ "methods": {
+  "prior (always the most-edited files)": {
+   "hit@1": 0.742,
+   "hit@3": 0.923,
+   "hit@5": 0.955,
+   "recall@5": 0.93,
+   "MRR": 0.828
+  },
+  "BM25 only (no SIE)": {
+   "hit@1": 0.71,
+   "hit@3": 0.89,
+   "hit@5": 0.903,
+   "recall@5": 0.879,
+   "MRR": 0.796
+  },
+  "SIE embeddings": {
+   "hit@1": 0.826,
+   "hit@3": 0.877,
+   "hit@5": 0.929,
+   "recall@5": 0.898,
+   "MRR": 0.863
+  },
+  "BM25 + SIE embeddings": {
+   "hit@1": 0.839,
+   "hit@3": 0.89,
+   "hit@5": 0.935,
+   "recall@5": 0.925,
+   "MRR": 0.872
+  },
+  "BM25 + SIE embeddings + SIE rerank": {
+   "hit@1": 0.839,
+   "hit@3": 0.929,
+   "hit@5": 0.942,
+   "recall@5": 0.931,
+   "MRR": 0.881
+  }
+ },
+ "hard": {
+  "BM25 only (no SIE)": {
+   "hit@1": 0.559,
+   "hit@3": 0.676,
+   "hit@5": 0.676,
+   "recall@5": 0.64,
+   "MRR": 0.618
+  },
+  "SIE embeddings": {
+   "hit@1": 0.588,
+   "hit@3": 0.618,
+   "hit@5": 0.676,
+   "recall@5": 0.662,
+   "MRR": 0.616
+  },
+  "BM25 + SIE embeddings": {
+   "hit@1": 0.618,
+   "hit@3": 0.647,
+   "hit@5": 0.676,
+   "recall@5": 0.669,
+   "MRR": 0.638
+  },
+  "BM25 + SIE embeddings + SIE rerank": {
+   "hit@1": 0.618,
+   "hit@3": 0.765,
+   "hit@5": 0.765,
+   "recall@5": 0.757,
+   "MRR": 0.691
+  },
+  "prior (always the most-edited files)": {
+   "hit@1": 0.441,
+   "hit@3": 0.676,
+   "hit@5": 0.676,
+   "recall@5": 0.61,
+   "MRR": 0.549
+  }
+ }
+}

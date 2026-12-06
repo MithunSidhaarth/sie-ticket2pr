@@ -1,0 +1,21 @@
+{
+ "n_cases": 155,
+ "n_chunks": 267,
+ "files_in_index": 14,
+ "methods": {
+  "prior (always the most-edited files)": {
+   "hit@1": 0.742,
+   "hit@3": 0.923,
+   "hit@5": 0.955,
+   "recall@5": 0.93,
+   "MRR": 0.828
+  },
+  "BM25 only (no SIE)": {
+   "hit@1": 0.71,
+   "hit@3": 0.89,
+   "hit@5": 0.903,
+   "recall@5": 0.879,
+   "MRR": 0.796
+  }
+ }
+}
