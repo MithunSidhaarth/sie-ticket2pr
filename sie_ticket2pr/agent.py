@@ -6,7 +6,7 @@ from .chunks import chunk_repo
 from .retrieve import Index
 from .guard import check
 
-TEST_TIMEOUT = int(os.environ.get("T2P_TEST_TIMEOUT", "40"))
+TEST_TIMEOUT = int(os.environ.get("T2P_TEST_TIMEOUT", "120"))
 
 def pick_tests(repo, files, idx, ticket, k=1):
     tests_chunks = chunk_repo(repo, "tests")
@@ -47,10 +47,23 @@ def triage(repo, ticket, sie=None, approve=lambda c: False, run_tests=True):
             "baseline_tests": proof, "log": log,
             "status": "plan ready, waiting for human approval before any edit"}
 
+def pretty(out):
+    """Screen-friendly plan: what the agent found, what it ran, what it refused."""
+    L = ["", "TICKET   " + out["ticket"].splitlines()[0][:90], "METHOD   " + out["method"], "", "FILES TO LOOK AT"]
+    L += [f"  {i}. {f}" for i, f in enumerate(out["files"], 1)]
+    L += ["", "COVERING TEST   " + (", ".join(out["tests"]) or "none found")]
+    for e in out["log"]:
+        mark = "ran    " if e.get("allowed") and "exit" in e else "BLOCKED"
+        L.append(f"  [{mark}] {e['cmd'][:70]}  ->  {e.get('exit', e.get('reason', ''))}")
+        if e.get("tail"): L.append("            " + e["tail"][-1])
+    L += ["", "STATUS   " + out["status"], ""]
+    return "\n".join(L)
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True)
     ap.add_argument("--ticket", required=True)
+    ap.add_argument("--pretty", action="store_true", help="human-readable plan instead of JSON")
     ap.add_argument("--no-sie", action="store_true")
     ap.add_argument("--try", dest="extra", action="append", default=[], help="extra command the agent wants to run (goes through the guard)")
     a = ap.parse_args()
@@ -61,7 +74,7 @@ def main():
     out = triage(a.repo, a.ticket, sie)
     for c in a.extra:
         run_guarded(c, a.repo, out["log"], lambda cmd: False)
-    print(json.dumps(out, indent=1))
+    print(pretty(out) if a.pretty else json.dumps(out, indent=1))
 
 if __name__ == "__main__":
     main()

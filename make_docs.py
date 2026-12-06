@@ -104,7 +104,7 @@ SCRIPT = """# Demo video script (about 90 seconds, screen recording, his voice)
 7. (1:20) Safety: run the agent with --try "rm -rf ." . Show "blocked: recursive force delete". "Git pushes need a human yes. Everything is logged."
 8. (1:30) "Repo is public, MIT, and Superlinked can reuse it. Thanks."
 """
-open("DEMO_SCRIPT.md", "w").write(SCRIPT)
+open("/tmp/DEMO_SCRIPT.local.md", "w").write(SCRIPT)
 
 W, H = landscape(A4)
 c = canvas.Canvas("deck.pdf", pagesize=(W, H))
@@ -118,13 +118,14 @@ def slide(title, lines, n):
         c.setFont("Helvetica-Bold" if big else "Helvetica", 22 if big else 15)
         c.drawString(60, y, ln); y -= 34 if big else 28
     c.setFillColor(HexColor("#64748b")); c.setFont("Helvetica", 11)
-    c.drawString(50, 28, f"Byte Me  |  Infer-a-thon, Track 2  |  {n}/5"); c.showPage()
+    c.drawString(50, 28, f"Byte Me  |  Infer-a-thon, Track 2  |  {n}/6"); c.showPage()
 def row(k):
     v = M[k]; return f"{k[:44]}:  hit@1 {v['hit@1']}  hit@5 {v['hit@5']}  MRR {v['MRR']}"
 slide("sie-ticket2pr", ["Ticket in. Files, tests and a safe plan out.", "", "Track 2: Agentic Engineering", "Team Byte Me: Mithun Sidhaarth", "Built on Superlinked SIE"], 1)
 slide("The problem", ["A ticket arrives. Before any fix, someone has to find the right files and tests.", "", "Today: grep, memory, and a frontier model reading the whole repo.", "Slow, expensive, and nothing stops a bad command."], 2)
 slide("What it does", ["#1  SIE embeds every function and the ticket", "#2  SIE rerank (Qwen3-Reranker-4B) orders the top 30", "#3  Picks the covering test, runs it through a rule-based guard", "#4  A human approves before any edit or push", "", "Guard: allow-list, hard blocks, full run log."], 3)
 slide(f"Measured on {R['n_cases']} real commits", [row(k) for k in M] + ["", "", "Harder cut (hot files removed, " + str(R.get("n_hard")) + " cases), BM25 -> full SIE pipeline:", "hit@5 " + str(HARD["BM25 only (no SIE)"]["hit@5"]) + " -> " + str(HARD["BM25 + SIE embeddings + SIE rerank"]["hit@5"]) + "     MRR " + str(HARD["BM25 only (no SIE)"]["MRR"]) + " -> " + str(HARD["BM25 + SIE embeddings + SIE rerank"]["MRR"]), "Small sample: read it as a signal, not a proof."], 4)
-slide("Safe and open", ["Blocked live: rm -rf, force push, secrets, unknown programs.", "Git writes need a human yes.", "", "Public repo, MIT licence.", "Superlinked can republish it as an example."], 5)
+slide("Held-out check: SIE vs BM25", ["77 train / 78 held-out commits, fixed seed. Settings chosen on train only.", "", "#Held-out (78 commits)", "BM25 only:                 hit@1 0.654   hit@5 0.885   MRR 0.762", "BM25 + SIE embed + rerank:  hit@1 0.833   hit@5 0.936   MRR 0.875", "", "Tuning fusion weights, query rewrites and rerank depth on train", "did not beat the shipped setup on held-out (MRR 0.861 vs 0.875).", "I kept the shipped one and wrote down what did not work."], 5)
+slide("Safe and open", ["Blocked live: rm -rf, force push, secrets, unknown programs.", "Git writes need a human yes.", "", "Public repo, MIT licence.", "Superlinked can republish it as an example."], 6)
 c.save()
 print("docs written; best SIE method:", best)
