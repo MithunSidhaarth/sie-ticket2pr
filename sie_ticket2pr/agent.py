@@ -67,11 +67,13 @@ def main():
     ap.add_argument("--no-sie", action="store_true")
     ap.add_argument("--try", dest="extra", action="append", default=[], help="extra command the agent wants to run (goes through the guard)")
     a = ap.parse_args()
-    sie = None
-    if not a.no_sie:
-        from . import sie_backend as sb
-        sie = sb.client()
-    out = triage(a.repo, a.ticket, sie)
+    from . import sie_backend as sb
+    sie = None if a.no_sie else sb.client()
+    try:
+        out = triage(a.repo, a.ticket, sie)
+    except sb.CacheMiss:
+        print("no SIE_API_KEY and this repo is not in the SIE cache: falling back to BM25", file=sys.stderr)
+        out = triage(a.repo, a.ticket, None)
     for c in a.extra:
         run_guarded(c, a.repo, out["log"], lambda cmd: False)
     print(pretty(out) if a.pretty else json.dumps(out, indent=1))
