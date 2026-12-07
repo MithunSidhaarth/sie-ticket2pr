@@ -1,0 +1,3775 @@
+[
+ {
+  "sha": "b894b171ded8498d0fddb0760804c7aa042d7b93",
+  "query": "\ud83d\udc1b fix(async): release a dropped lock whose acquiring task finished (#1150)",
+  "files": [
+   "src/filelock/_async_lock/_lock.py"
+  ],
+  "parent": "899dff6f1c4ca09de7a2d57cd67dccc16f210f53",
+  "time": 1796408347,
+  "tests": [
+   "tests/async_lock/test_finalization.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "899dff6f1c4ca09de7a2d57cd67dccc16f210f53",
+  "query": "\u26a1 perf(fork): install the audit hook on first lock use (#1152)",
+  "files": [
+   "src/filelock/_core/_fork.py"
+  ],
+  "parent": "a652657dadab3d21d77baf947d418da7a127e61b",
+  "time": 1796408324,
+  "tests": [
+   "tests/core/test_fork_audit.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "a652657dadab3d21d77baf947d418da7a127e61b",
+  "query": "\ud83d\udc1b fix(soft): recover the marker when the disk quota runs out (#1147)",
+  "files": [
+   "src/filelock/_filesystem/_exchange.py"
+  ],
+  "parent": "19e07297e4881a5dd8342f40ab076f985f902530",
+  "time": 1796405083,
+  "tests": [
+   "tests/soft/exclusive/test_publication_rollback.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "19e07297e4881a5dd8342f40ab076f985f902530",
+  "query": "\ud83d\udc1b fix(singleton): accept the same bound method callback again (#1139)",
+  "files": [
+   "src/filelock/_core/__init__.py",
+   "src/filelock/_core/_singleton.py",
+   "src/filelock/_soft/_lease.py"
+  ],
+  "parent": "e335844d5db645ec1c645181d6b755d130ac519b",
+  "time": 1796405056,
+  "tests": [
+   "tests/core/test_on_acquired.py",
+   "tests/soft/test_lease.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "6a16bd3647c308720afc7c9e9bc23644f5682f39",
+  "query": "\ud83d\udc1b fix(unix): stop probing symlink targets after a denied create (#1144)",
+  "files": [
+   "src/filelock/_native/_unix.py"
+  ],
+  "parent": "92bfb6f6209447985f922484c9b80f339d9593c0",
+  "time": 1796172598,
+  "tests": [
+   "tests/native/test_unix.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "23a4eb2c770bfdcbeb9e4723f98feeb1a2dc34c0",
+  "query": "\ud83d\udc1b fix(unix): remove the flock probe after close on EIO (#1134)",
+  "files": [
+   "src/filelock/_native/_unix.py"
+  ],
+  "parent": "be45d684b9ea64b23c950ede74519ccd35243e50",
+  "time": 1795816921,
+  "tests": [
+   "tests/native/test_unix_probe.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "32782eed874db8a8f2995a36721c495e1aec97ff",
+  "query": "\ud83d\udc1b fix: repair weekly interpreter checks (#1128)",
+  "files": [
+   "src/filelock/_identity/_process.py"
+  ],
+  "parent": "7bd2d722f10cdc5713736ca286b97bf84cdaac0a",
+  "time": 1795533002,
+  "tests": [
+   "tests/core/test_fork_shutdown.py",
+   "tests/identity/test_process.py",
+   "tests/soft/read_write/test_lock_storage.py",
+   "tests/soft/read_write/test_sweep.py",
+   "tests/sqlite/test_async_contention.py",
+   "tests/sqlite/test_connection_schema.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "7c9bc7bdeb726c6a9a8dd0330959dfd112ab1829",
+  "query": "\ud83d\udd12 fix(unix): refuse planted hard links for on_acquired callbacks (#1118)",
+  "files": [
+   "src/filelock/_unix.py"
+  ],
+  "parent": "59676b695e35686c779f4a7552dd15deb2241d20",
+  "time": 1795283229,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "f7c8403b23e2c348deacfc9d3b826daac3c3eb52",
+  "query": "\u26a1 perf(soft-rw): stage HEAD in one directory (#1114)",
+  "files": [
+   "src/filelock/_soft_rw/_protocol.py",
+   "src/filelock/_soft_rw/_storage.py"
+  ],
+  "parent": "b41d59152be18684999511a93904e245875c1e6f",
+  "time": 1795280297,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_protocol.py",
+   "tests/soft_rw/test_soft_rw_storage.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "8963c4bb855139a9046170948977afc23f3efe36",
+  "query": "\ud83d\udc1b fix(async): close without the default executor (#1110)",
+  "files": [
+   "src/filelock/_async.py",
+   "src/filelock/_async_read_write.py",
+   "src/filelock/_soft_rw/_async.py"
+  ],
+  "parent": "c51e460d2943ea5fb5a6cad06a2726da5c800c98",
+  "time": 1795280282,
+  "tests": [
+   "tests/test_async_read_write.py",
+   "tests/test_async_read_write_cancel_wait.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "c51e460d2943ea5fb5a6cad06a2726da5c800c98",
+  "query": "\ud83d\udc1b fix(unix): close probes and protect fallback (#1115)",
+  "files": [
+   "src/filelock/_unix.py"
+  ],
+  "parent": "4850cb6cee70872dd43f2381402bdf97f2804191",
+  "time": 1795280253,
+  "tests": [
+   "tests/test_filelock.py",
+   "tests/test_fork_ownership.py",
+   "tests/test_unix_fallback.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "4850cb6cee70872dd43f2381402bdf97f2804191",
+  "query": "\ud83d\udc1b fix(rw): dispatch signals while SQLite waits (#1105)",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "e173cc152db796c18aebe17193e3b6a5db7c2fb0",
+  "time": 1795248720,
+  "tests": [
+   "tests/test_async_read_write_cancellation.py",
+   "tests/test_read_write.py",
+   "tests/test_read_write_fork.py",
+   "tests/test_read_write_unit.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "e173cc152db796c18aebe17193e3b6a5db7c2fb0",
+  "query": "\ud83d\udc1b fix(soft): close interrupted marker reads (#1113)",
+  "files": [
+   "src/filelock/_soft.py",
+   "src/filelock/_util.py"
+  ],
+  "parent": "51c3555c294ae6d99cb19ee4d823cfc486b0f1e9",
+  "time": 1795248705,
+  "tests": [
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "51c3555c294ae6d99cb19ee4d823cfc486b0f1e9",
+  "query": "\ud83d\udc1b fix(rw)!: reject POSIX subinterpreter locks (#1106)",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "e26a26b57cf686118f48aaffaae2dbe41c45a03e",
+  "time": 1795230664,
+  "tests": [
+   "tests/test_read_write.py",
+   "tests/test_read_write_unit.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "51978e4a4bf433ec6c2d21b1b95baf9547f43b91",
+  "query": "\ud83d\udc1b fix(strict): protect Windows claim cleanup (#989)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_strict.py",
+   "src/filelock/_windows.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "1a9befa4599c9ad4fece2c2032a9f73dbd86674b",
+  "time": 1795230648,
+  "tests": [
+   "tests/test_strict_soft.py",
+   "tests/test_strict_soft_failures.py",
+   "tests/test_strict_soft_races.py",
+   "tests/test_strict_soft_recovery.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "1a9befa4599c9ad4fece2c2032a9f73dbd86674b",
+  "query": "\u26a1 perf(api): trim thread-local lock state reads (#1116)",
+  "files": [
+   "src/filelock/_api.py"
+  ],
+  "parent": "e6e4d0526aa1199685f2576b18475125091273e3",
+  "time": 1795230629,
+  "tests": [],
+  "repo": "filelock"
+ },
+ {
+  "sha": "e6e4d0526aa1199685f2576b18475125091273e3",
+  "query": "\ud83d\udc1b fix(soft): keep marker creation tied to its file (#1049)",
+  "files": [
+   "src/filelock/_soft.py",
+   "src/filelock/_windows.py"
+  ],
+  "parent": "13befb8e6c318bc523cc9b7eb67612b544eeb030",
+  "time": 1795222507,
+  "tests": [
+   "tests/test_filelock.py",
+   "tests/test_soft_lease.py",
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "80485f8e43c13bc7f84bbdbd4b58d4b227ddb7de",
+  "query": "\ud83d\udc1b fix(async): settle pending reader/writer acquires on close (#1073)",
+  "files": [
+   "src/filelock/_async.py",
+   "src/filelock/_async_read_write.py",
+   "src/filelock/_soft_rw/_async.py"
+  ],
+  "parent": "d7324f591a2532e28427dae342d73680cc4cf6e7",
+  "time": 1795222477,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_async.py",
+   "tests/test_async_read_write.py",
+   "tests/test_async_read_write_cancel_wait.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "d7324f591a2532e28427dae342d73680cc4cf6e7",
+  "query": "\ud83d\udc1b fix(rw): protect private database links (#1096)",
+  "files": [
+   "src/filelock/_identity.py",
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "54fe35c3b1f2e783ee7c018ef0439404a31ed16b",
+  "time": 1795220333,
+  "tests": [
+   "tests/test_read_write.py",
+   "tests/test_read_write_fork.py",
+   "tests/test_read_write_private_link.py",
+   "tests/test_read_write_unit.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "54fe35c3b1f2e783ee7c018ef0439404a31ed16b",
+  "query": "\ud83d\udc1b fix(lease): report lost claims through release (#1069)",
+  "files": [
+   "src/filelock/_lease.py"
+  ],
+  "parent": "efc648d23180069ee041a3c195ca27940d7b190c",
+  "time": 1795220304,
+  "tests": [
+   "tests/conftest.py",
+   "tests/test_soft_lease.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "efc648d23180069ee041a3c195ca27940d7b190c",
+  "query": "\ud83d\udc1b fix(soft-rw): restore a missing generation directory (#1103)",
+  "files": [
+   "src/filelock/_soft_rw/_protocol.py"
+  ],
+  "parent": "f23da1e9e8bc85d604c034e025d343ec7f77fce0",
+  "time": 1795219099,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_protocol.py",
+   "tests/soft_rw/test_soft_rw_sync.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "f23da1e9e8bc85d604c034e025d343ec7f77fce0",
+  "query": "\ud83d\udc1b fix(identity): reject mounted boot IDs (#1063)",
+  "files": [
+   "src/filelock/_identity.py"
+  ],
+  "parent": "b013f50adbf9e8ab1e184cd0e438eb8216336edd",
+  "time": 1795219080,
+  "tests": [
+   "tests/test_process_identity.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "b013f50adbf9e8ab1e184cd0e438eb8216336edd",
+  "query": "\ud83d\udc1b fix(soft): reuse marker inode on release (#1062)",
+  "files": [
+   "src/filelock/_soft.py"
+  ],
+  "parent": "2a7f045f0e000e9e554f07ab6aebd4c3adbbda22",
+  "time": 1795219002,
+  "tests": [
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "2a7f045f0e000e9e554f07ab6aebd4c3adbbda22",
+  "query": "\ud83d\udc1b fix(rw): honor deadlines on refused database opens (#1059)",
+  "files": [
+   "src/filelock/_read_write.py",
+   "src/filelock/_windows.py"
+  ],
+  "parent": "27084ed7eb3a99c20847e3c5f1c75d6726b514fd",
+  "time": 1795218986,
+  "tests": [
+   "tests/test_async_read_write_cancel_wait.py",
+   "tests/test_read_write.py",
+   "tests/test_read_write_unit.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "7daf40d54221471123a76a66714120facd26bcb1",
+  "query": "\ud83d\udc1b fix(strict): reject foreign-owned sentinels (#992)",
+  "files": [
+   "src/filelock/_strict.py"
+  ],
+  "parent": "a8a2b5a9bbf43f8bd8014382a483acbfa804f8c3",
+  "time": 1795218929,
+  "tests": [
+   "tests/test_strict_soft_failures.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "a8a2b5a9bbf43f8bd8014382a483acbfa804f8c3",
+  "query": "\ud83d\udc1b fix(fork): preserve holds across PID namespaces (#1075)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_read_write.py",
+   "src/filelock/_soft_rw/_async.py",
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "700738748dcbe9966a6ecb76593968c83c208aab",
+  "time": 1795218906,
+  "tests": [
+   "tests/test_fork_ownership.py",
+   "tests/test_read_write_fork.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "700738748dcbe9966a6ecb76593968c83c208aab",
+  "query": "\ud83d\udc1b fix(soft): recover markers after ENOSPC (#1101)",
+  "files": [
+   "src/filelock/_util.py"
+  ],
+  "parent": "f09ab4d76fff63c60e935b4e675f285da90c68c6",
+  "time": 1795218852,
+  "tests": [
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "f09ab4d76fff63c60e935b4e675f285da90c68c6",
+  "query": "\ud83d\udc1b fix(soft): escape a marker's hostname in lock messages (#1090)",
+  "files": [
+   "src/filelock/_identity.py",
+   "src/filelock/_soft.py",
+   "src/filelock/_strict.py"
+  ],
+  "parent": "f6d1366d1c3b76f22109c772e3e2218b1815f769",
+  "time": 1795212163,
+  "tests": [
+   "tests/test_host_name_grammar.py",
+   "tests/test_soft_stale.py",
+   "tests/test_strict_soft_failures.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "f6d1366d1c3b76f22109c772e3e2218b1815f769",
+  "query": "\ud83d\udc1b fix(windows): honor oplock acquire deadlines (#1033)",
+  "files": [
+   "src/filelock/_windows.py"
+  ],
+  "parent": "3b1f500149e7410dd4f1f88ca4a12215dedc2a89",
+  "time": 1795212127,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "3b1f500149e7410dd4f1f88ca4a12215dedc2a89",
+  "query": "\ud83d\udc1b fix(soft): restore markers after interrupted exchange (#1080)",
+  "files": [
+   "src/filelock/_soft.py",
+   "src/filelock/_util.py"
+  ],
+  "parent": "2c1699d0e9236b5f7a48c2973c7a0730f7b080ca",
+  "time": 1795212112,
+  "tests": [
+   "tests/test_soft_stale.py",
+   "tests/test_util.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "2c1699d0e9236b5f7a48c2973c7a0730f7b080ca",
+  "query": "\ud83d\udc1b fix(api): roll back interrupted acquisitions (#1060)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_strict.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "856b39c59e8dd6c85ef381927b8a76d369c108e5",
+  "time": 1795212105,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_filelock.py",
+   "tests/test_fork_backends.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "856b39c59e8dd6c85ef381927b8a76d369c108e5",
+  "query": "\ud83d\udc1b fix(strict): skip Windows private reclaim (#1045)",
+  "files": [
+   "src/filelock/_strict.py"
+  ],
+  "parent": "158c903aa40ee3adcacd928cbb270223bd6bc8be",
+  "time": 1795212096,
+  "tests": [
+   "tests/test_strict_soft.py",
+   "tests/test_strict_soft_failures.py",
+   "tests/test_strict_soft_recovery.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "158c903aa40ee3adcacd928cbb270223bd6bc8be",
+  "query": "\ud83d\udc1b fix(strict): bound claim directory scans (#1040)",
+  "files": [
+   "src/filelock/_strict.py"
+  ],
+  "parent": "03b89d1c8611134c4e7f77fec68f7d1f5304384b",
+  "time": 1795212083,
+  "tests": [
+   "tests/test_strict_soft_failures.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "03b89d1c8611134c4e7f77fec68f7d1f5304384b",
+  "query": "\ud83d\udc1b fix(soft-rw): renew waiters and bound cleanup (#1097)",
+  "files": [
+   "src/filelock/_soft_rw/_protocol.py",
+   "src/filelock/_soft_rw/_storage.py",
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "09b00e7868da01edecf00bf7b81a50cb6a701d2e",
+  "time": 1795212061,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_protocol.py",
+   "tests/soft_rw/test_soft_rw_storage.py",
+   "tests/soft_rw/test_soft_rw_sync.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "09b00e7868da01edecf00bf7b81a50cb6a701d2e",
+  "query": "\ud83d\udc1b fix(lock): accept verified owners in sticky directories (#1099)",
+  "files": [
+   "src/filelock/_soft_rw/_storage.py",
+   "src/filelock/_strict.py",
+   "src/filelock/_unix.py",
+   "src/filelock/_util.py"
+  ],
+  "parent": "8f5b2459c16e777915b936925104fa060083611d",
+  "time": 1795212039,
+  "tests": [
+   "tests/conftest.py",
+   "tests/soft_rw/test_soft_rw_sync.py",
+   "tests/test_filelock.py",
+   "tests/test_strict_soft_failures.py",
+   "tests/test_util.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "8f5b2459c16e777915b936925104fa060083611d",
+  "query": "\ud83d\udc1b fix(soft-rw): retain extended cold-start slot (#1074)",
+  "files": [
+   "src/filelock/_soft_rw/_protocol.py",
+   "src/filelock/_soft_rw/_storage.py"
+  ],
+  "parent": "72e0db98ff4a5d0bd8ef39441f604c9ddb5db737",
+  "time": 1795211996,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_protocol.py",
+   "tests/soft_rw/test_soft_rw_storage.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "72e0db98ff4a5d0bd8ef39441f604c9ddb5db737",
+  "query": "\ud83d\udc1b fix(unix): keep fallback markers on their path (#1057)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_unix.py",
+   "src/filelock/_util.py"
+  ],
+  "parent": "4642bbe127a4dd22d318ffd0bd0c79aa40246fb5",
+  "time": 1795211935,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_filelock.py",
+   "tests/test_unix_fallback.py",
+   "tests/test_util.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "4642bbe127a4dd22d318ffd0bd0c79aa40246fb5",
+  "query": "\ud83d\udc1b fix(rw): refuse foreign lock databases (#970)",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "e0f11f8d5600cdb9cf85d3c06600631e3dab93e6",
+  "time": 1795209575,
+  "tests": [
+   "tests/test_read_write.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "e0f11f8d5600cdb9cf85d3c06600631e3dab93e6",
+  "query": "\ud83d\udc1b fix(rw): clean up empty lock directories (#1093)",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "357083e811c069c911cd2b316858271dd2dc77c9",
+  "time": 1795207098,
+  "tests": [
+   "tests/test_read_write_private_link.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "357083e811c069c911cd2b316858271dd2dc77c9",
+  "query": "\u26a1 perf(soft): filter recovery names before stat (#1092)",
+  "files": [
+   "src/filelock/_soft.py"
+  ],
+  "parent": "a9c54a13bbf576bc3b018ce6a76ad2c0f113581d",
+  "time": 1795207072,
+  "tests": [],
+  "repo": "filelock"
+ },
+ {
+  "sha": "a9c54a13bbf576bc3b018ce6a76ad2c0f113581d",
+  "query": "\u26a1 perf(soft-rw): back off on withdrawal races (#1091)",
+  "files": [
+   "src/filelock/_soft_rw/_protocol.py"
+  ],
+  "parent": "bfdf8aaa1e6f27caf548c27acd947dcf21950f83",
+  "time": 1795207058,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_protocol.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "bfdf8aaa1e6f27caf548c27acd947dcf21950f83",
+  "query": "\ud83d\udc1b fix(soft): finish settled stale rollback (#1082)",
+  "files": [
+   "src/filelock/_soft.py",
+   "src/filelock/_util.py"
+  ],
+  "parent": "26344d38d4f24dbda78f0171b2c005fffa58a872",
+  "time": 1795207044,
+  "tests": [
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "26344d38d4f24dbda78f0171b2c005fffa58a872",
+  "query": "\ud83d\udc1b fix(identity): check worker time namespace (#1054)",
+  "files": [
+   "src/filelock/_identity.py"
+  ],
+  "parent": "aef02bdcce9b1fceae5f17399bbe3d5f0ec82406",
+  "time": 1795207009,
+  "tests": [
+   "tests/pid_namespace_helpers.py",
+   "tests/test_process_identity.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "aef02bdcce9b1fceae5f17399bbe3d5f0ec82406",
+  "query": "\ud83d\udc1b fix(rw): reject misplaced singleton (#1058)",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "913d8be128b1ded00db60e9d8322f8c7f20b4bd5",
+  "time": 1795206990,
+  "tests": [
+   "tests/test_read_write_unit.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "16bac5bdb29ce321c1ba48f22dde78d75eb1c653",
+  "query": "\ud83d\udc1b fix(asyncio): finish canceled queued releases (#1051)",
+  "files": [
+   "src/filelock/_async.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "4f7a3d72f74157a638fa0a79dac45865f0cb8358",
+  "time": 1795206821,
+  "tests": [
+   "tests/test_async_filelock_release_cancellation.py",
+   "tests/test_async_transition_gate.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "4f7a3d72f74157a638fa0a79dac45865f0cb8358",
+  "query": "\ud83d\udc1b fix(identity): limit PID probe to Linux (#1036)",
+  "files": [
+   "src/filelock/_identity.py"
+  ],
+  "parent": "c427c56c6df5f95f5cf0ff9c075f76a775df1a0d",
+  "time": 1795206791,
+  "tests": [
+   "tests/test_process_identity.py",
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "c427c56c6df5f95f5cf0ff9c075f76a775df1a0d",
+  "query": "\ud83d\udc1b fix(rw): defer async fork registration (#1031)",
+  "files": [
+   "src/filelock/_async_read_write.py"
+  ],
+  "parent": "57a8d6498cfe807a6c53598e36ce29a790b8fc6b",
+  "time": 1795206762,
+  "tests": [
+   "tests/test_async_read_write.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "57a8d6498cfe807a6c53598e36ce29a790b8fc6b",
+  "query": "\ud83d\udc1b fix(strict): keep no-follow on probe errors (#990)",
+  "files": [
+   "src/filelock/_strict.py"
+  ],
+  "parent": "e7aefbdf242e61ece0eae229811b64c714554ad2",
+  "time": 1795206738,
+  "tests": [
+   "tests/test_strict_soft_failures.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "e9221a526a63265fe2478e289d499578f27ac82c",
+  "query": "\ud83d\udc1b fix(rw): verify SQLite can hold a write lock (#1095)",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "c4e27feda207b87fa208e81635e567b31abc92f3",
+  "time": 1795206608,
+  "tests": [
+   "tests/test_read_write.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "c4e27feda207b87fa208e81635e567b31abc92f3",
+  "query": "\ud83d\udc1b fix(rw): hold Windows alias pin through open (#1079)",
+  "files": [
+   "src/filelock/_read_write.py",
+   "src/filelock/_windows.py"
+  ],
+  "parent": "780b93afc5873c9c0ba979e2cec07761b596a554",
+  "time": 1795206185,
+  "tests": [
+   "tests/test_read_write.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "780b93afc5873c9c0ba979e2cec07761b596a554",
+  "query": "\ud83d\udc1b fix(rw): bound SQLite schema loading (#1035)",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "3d721a6f04d5c5b49dbf9eb459377275debf50b1",
+  "time": 1795206147,
+  "tests": [
+   "tests/test_read_write.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "3d721a6f04d5c5b49dbf9eb459377275debf50b1",
+  "query": "\ud83d\udc1b fix(soft-rw): preserve holds during exit (#1048)",
+  "files": [
+   "src/filelock/_async.py",
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "af9ccd69dd26ac9707602fd6446d2d322012e72f",
+  "time": 1795206104,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_sync.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "af9ccd69dd26ac9707602fd6446d2d322012e72f",
+  "query": "\ud83d\udc1b fix(descriptor): reject a non-bool blocking (#969)",
+  "files": [
+   "src/filelock/_descriptor.py"
+  ],
+  "parent": "f028e2bea5e8c45c47b30a9c33ec38b015d5da22",
+  "time": 1795152362,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "f028e2bea5e8c45c47b30a9c33ec38b015d5da22",
+  "query": "\ud83d\udc1b fix(lock): refuse unrelated strict directories (#978)",
+  "files": [
+   "src/filelock/_strict.py"
+  ],
+  "parent": "d746e455b427ec3139ee36596cd226c0bf6d4484",
+  "time": 1795152154,
+  "tests": [
+   "tests/test_strict_soft_failures.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "d746e455b427ec3139ee36596cd226c0bf6d4484",
+  "query": "\ud83d\udc1b fix(strict): protect sentinel and claims (#985)",
+  "files": [
+   "src/filelock/_strict.py"
+  ],
+  "parent": "59d46b0c2c2b8f66bd7342c304e8bbea5250df09",
+  "time": 1795150758,
+  "tests": [
+   "tests/test_strict_soft.py",
+   "tests/test_strict_soft_failures.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "59d46b0c2c2b8f66bd7342c304e8bbea5250df09",
+  "query": "\ud83d\udc1b fix(soft): bound stale-marker rename waits (#984)",
+  "files": [
+   "src/filelock/_util.py",
+   "src/filelock/_windows.py"
+  ],
+  "parent": "184931a64dd221e68f41586bcab91a2f9e59b419",
+  "time": 1795149911,
+  "tests": [
+   "tests/conftest.py",
+   "tests/test_filelock.py",
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "184931a64dd221e68f41586bcab91a2f9e59b419",
+  "query": "\ud83d\udc1b fix(soft-rw): verify holder before refresh (#982)",
+  "files": [
+   "src/filelock/_soft_rw/_protocol.py",
+   "src/filelock/_soft_rw/_storage.py"
+  ],
+  "parent": "fbd563787ce54b9a4094dd46af0a11ffc34bb53b",
+  "time": 1795149901,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_protocol.py",
+   "tests/soft_rw/test_soft_rw_storage.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "fbd563787ce54b9a4094dd46af0a11ffc34bb53b",
+  "query": "\ud83d\udc1b fix(lock): reject ambiguous overflow UID (#977)",
+  "files": [
+   "src/filelock/_util.py"
+  ],
+  "parent": "2fa1dd6bf4341a78a511374e710bb2967ea28092",
+  "time": 1795149865,
+  "tests": [
+   "tests/capability_marks.py",
+   "tests/conftest.py",
+   "tests/soft_rw/test_soft_rw_sync.py",
+   "tests/test_strict_soft_failures.py",
+   "tests/test_util.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "2fa1dd6bf4341a78a511374e710bb2967ea28092",
+  "query": "\ud83d\udc1b fix(read-write): reject read-only SQLite headers (#979)",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "2ed77b40eda2bc7fbd0e14a5cad175295f4973b6",
+  "time": 1795149844,
+  "tests": [
+   "tests/test_read_write.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "2ed77b40eda2bc7fbd0e14a5cad175295f4973b6",
+  "query": "\ud83d\udc1b fix(read-write): reject WAL transitions during acquire (#980)",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "6f0f71da7a85346c59176371054cfc9718e492e8",
+  "time": 1795149794,
+  "tests": [
+   "tests/test_read_write.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "6f0f71da7a85346c59176371054cfc9718e492e8",
+  "query": "\ud83d\udc1b fix(soft-rw): bound generation scans (#981)",
+  "files": [
+   "src/filelock/_soft_rw/_async.py",
+   "src/filelock/_soft_rw/_protocol.py",
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "245f523d3414792c5e6640f0483c2d8cff9704ed",
+  "time": 1795149744,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_protocol.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "245f523d3414792c5e6640f0483c2d8cff9704ed",
+  "query": "\ud83d\udc1b fix(soft): ignore foreign procfs tokens (#983)",
+  "files": [
+   "src/filelock/_identity.py"
+  ],
+  "parent": "2e1e1f6dca24f18cde0e8badda5ccaa444f63809",
+  "time": 1795149711,
+  "tests": [
+   "tests/pid_namespace_helpers.py",
+   "tests/test_process_identity.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "2e1e1f6dca24f18cde0e8badda5ccaa444f63809",
+  "query": "\ud83d\udc1b fix(async): stop queued calls after submit fails (#986)",
+  "files": [
+   "src/filelock/_async.py",
+   "src/filelock/_async_read_write.py",
+   "src/filelock/_soft_rw/_async.py"
+  ],
+  "parent": "5aa061c429efcaec93df35f453a7e7c8299e0449",
+  "time": 1795149667,
+  "tests": [
+   "tests/async_filelock_cancellation_helpers.py",
+   "tests/test_async_filelock_acquire_cancellation.py",
+   "tests/test_async_read_write_worker_ownership.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "5aa061c429efcaec93df35f453a7e7c8299e0449",
+  "query": "\ud83d\udc1b fix(strict): honor timeout under oplock (#987)",
+  "files": [
+   "src/filelock/_strict.py",
+   "src/filelock/_windows.py"
+  ],
+  "parent": "45ad9959a4ab8b78fc701db9b4947517f54fb232",
+  "time": 1795149639,
+  "tests": [
+   "tests/test_filelock.py",
+   "tests/test_strict_soft.py",
+   "tests/test_strict_soft_failures.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "45ad9959a4ab8b78fc701db9b4947517f54fb232",
+  "query": "\ud83d\udc1b fix(soft-rw): recheck protocol directories (#988)",
+  "files": [
+   "src/filelock/_soft_rw/_storage.py"
+  ],
+  "parent": "4c4010fc87a432a903c2ea8a2766d9b6f4a66000",
+  "time": 1795149596,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_storage.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "4c4010fc87a432a903c2ea8a2766d9b6f4a66000",
+  "query": "\ud83d\udc1b fix(read-write): avoid leftover side files (#976)",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "dc52a59fe437d6470e24127759af30a0952bab6a",
+  "time": 1795134188,
+  "tests": [
+   "tests/test_read_write.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "dc52a59fe437d6470e24127759af30a0952bab6a",
+  "query": "\ud83d\udc1b fix(soft): keep foreign recovery off path (#975)",
+  "files": [
+   "src/filelock/_soft.py"
+  ],
+  "parent": "13dae4c0aa28c09681864addc9e0cda322fa1e13",
+  "time": 1795134038,
+  "tests": [
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "13dae4c0aa28c09681864addc9e0cda322fa1e13",
+  "query": "\ud83d\udc1b fix(soft): leave live break names alone (#974)",
+  "files": [
+   "src/filelock/_soft.py"
+  ],
+  "parent": "f000cc7dc095718273ae26c959072c0d9a50ff7d",
+  "time": 1795134002,
+  "tests": [
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "f000cc7dc095718273ae26c959072c0d9a50ff7d",
+  "query": "\ud83d\udc1b fix(read-write): spare unrelated empty dirs (#973)",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "cf2171746e6c6afdfc73b6d8c7d87eaf40082107",
+  "time": 1795133938,
+  "tests": [
+   "tests/test_read_write_private_link.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "571eb998ea65c1cdd54157c70e4c592e6ac3cd04",
+  "query": "\ud83d\udd12 fix(unix): refuse another account's lock file (#968)",
+  "files": [
+   "src/filelock/_soft_rw/_storage.py",
+   "src/filelock/_strict.py",
+   "src/filelock/_unix.py",
+   "src/filelock/_util.py"
+  ],
+  "parent": "08fedecb2c1d56ccae4558fee9b45a6b3c6cf429",
+  "time": 1794946603,
+  "tests": [
+   "tests/capability_marks.py",
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "0e15ec8a8e44fce4ac56dc7c394e338efd032114",
+  "query": "\ud83d\udc1b fix(async): back off contended strict soft lock retries (#928)",
+  "files": [
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "7aebe2fba81e64f997326da37c45e66124bcfde9",
+  "time": 1794882505,
+  "tests": [
+   "tests/test_strict_soft.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "7aebe2fba81e64f997326da37c45e66124bcfde9",
+  "query": "\ud83d\udc1b fix(api): keep live threads' holds at exit (#964)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_strict.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "1510ebc38995c938105ff42ab99c72680ba1ac06",
+  "time": 1794882485,
+  "tests": [
+   "tests/test_filelock.py",
+   "tests/test_fork_coordination.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "1510ebc38995c938105ff42ab99c72680ba1ac06",
+  "query": "\ud83d\udc1b fix(rw): finalize read-write locks quietly at shutdown (#957)",
+  "files": [
+   "src/filelock/_async_read_write.py",
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "8e84c2b3b50d8b4a5f92b38913248275a19cd817",
+  "time": 1794880784,
+  "tests": [
+   "tests/test_read_write.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "ffce3ded1365e3f9dbcb75e69b062a13e135bc19",
+  "query": "\ud83e\uddea test: skip symlink checks where symlinks are denied (#935)",
+  "files": [
+   "src/filelock/_windows.py"
+  ],
+  "parent": "390f53ad5aa80f1095fb5932487551fc43c6d881",
+  "time": 1794878641,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_sync.py",
+   "tests/test_read_write.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "390f53ad5aa80f1095fb5932487551fc43c6d881",
+  "query": "\ud83d\udc1b fix(api): treat Windows drive letter case as one lock path (#929)\nOn Windows, `C:\\work.lock` and `c:\\work.lock` name the same file, but\nfilelock treated them as two locks. With `is_singleton=True` each\nspelling got its own instance, so code sharing one lock by path held two\nindependent ones. With or without singletons, a same-thread acquire\nthrough the other spelling waited forever instead of raising the\n`RuntimeError` that reports a deadlock. \ud83e\ude9f Both spellings now share one\nsingleton and trip the deadlock check.\n\nEvery place that keys a lock by path now ignores the case of the drive\nletter or the UNC `\\\\server\\share` prefix: the `FileLock` and\n`SoftReadWriteLock` singleton caches and the same-thread deadlock\nregistry. The rest of the path keeps its case, because Windows\ndirectories can opt into case-sensitive names, so `C:\\Work.lock` and\n`C:\\work.lock` remain two locks as the docs already advise. Each lock\nstill opens and reports the path it was created with. On POSIX the drive\nprefix is always empty, so nothing changes there. The SQLite-backed\n`ReadWriteLock` already compared whole Windows paths without regard to\ncase and is unchanged.\n\n---------",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "964f29e4f180f1be50b44495d7300a11e3ed5409",
+  "time": 1794877585,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "964f29e4f180f1be50b44495d7300a11e3ed5409",
+  "query": "\ud83d\udc1b fix(api): keep __del__ off module globals at shutdown (#933)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "a8b64d8bae46a0e3f9830f8aa2f3eedaae6ef0ab",
+  "time": 1794877568,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "e240d05dfa82d3a253504144472505f442a4d9be",
+  "query": "\ud83d\udc1b fix(lease): stop heartbeat self-deadlock and unbounded fork (#949)\nA process that dropped a `SoftFileLease` on PyPy could stop forever. The\nlease was released on its own heartbeat thread, which waited on itself,\nand every later `os.fork()` in that process then waited on the stuck\nrelease ([#947](https://github.com/tox-dev/filelock/issues/947), [run\n43931500320](https://github.com/tox-dev/filelock/actions/runs/43931500320)).\n\ud83d\udd13 Once this merges, a lease released from its heartbeat thread finishes,\nand `os.fork()` returns instead of hanging.\n\nA lease now asks its heartbeat to stop by clearing its claim, not by\nsetting the event the heartbeat sleeps on, when the release runs on that\nheartbeat thread. The heartbeat checks the claim before each refresh, so\nit stops without touching the released descriptor. The fork side keeps\nits guarantee that no lock-state change is in flight when the process\nforks, but the wait for those changes is now bounded at 30 seconds. \u2728\nThe trade-off: a change that is still running at the bound cannot be\nstopped from a fork hook, so the child exits with status 70 and the\nparent continues. That child exit is new behavior, and the [fork\nsemantics](https://py-fi",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_lease.py"
+  ],
+  "parent": "4d63dc66d10e4a9a47eb1d9b2d9d67b53d972b84",
+  "time": 1794862712,
+  "tests": [
+   "tests/test_fork_ownership.py",
+   "tests/test_soft_lease.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "c6549fd3c6ac2e389d0f97f7219542bae7081ca2",
+  "query": "\ud83d\udc1b fix(graalpy): fix the remaining weekly failures (#940)\nThis fixes the 14 GraalPy 25.4.4 failures left in the weekly job after\n#939. The job goes green only with #939 and this PR both merged: #939\nremoves the threaded timeout, and this PR fixes the remaining failures.\n\nRoot causes:\n\n- **`os.pwrite` missing (8 tests).** Releasing a soft lock whose marker\na peer replaced rewrote the record with `os.pwrite`. GraalPy 25.4.4 has\nno `os.pwrite`, so release raised `AttributeError` instead of returning.\n`write_at_start` rewinds the descriptor and writes where `pwrite` is\nabsent. This is a library fix.\n- **Owner recheck skipped (4 recheck tests and\n`test_live_lock_refuses_a_tree_another_account_planted_after_a_recovery`).**\nGraalPy has no `os.link` with `dir_fd`, so the soft read-write storage\nuses protocol directories by name. On POSIX nothing is pinned in that\nmode, so the sticky-parent owner check made at `prepare()` never ran\nagain. Each call now checks the owner of what the names resolve to. This\nis a library fix that also applies to any other POSIX platform without\nthat `dir_fd` support.\n- **`gc.get_objects` missing (1 test).** The async give-up test counts\nlive futures, which needs ",
+  "files": [
+   "src/filelock/_soft.py",
+   "src/filelock/_soft_rw/_storage.py",
+   "src/filelock/_util.py"
+  ],
+  "parent": "a036daed3c08cd87fc4b9f9b84053831ec20d445",
+  "time": 1794847826,
+  "tests": [
+   "tests/capability_marks.py",
+   "tests/soft_rw/test_soft_rw_storage.py",
+   "tests/test_async_read_write.py",
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "1f7cd7397354a0cb2c999baa5fc6838a8062dda9",
+  "query": "\ud83d\udd27 build(lint): pin simplint 0.12.3 and drop init-module-content ignores (#931)",
+  "files": [
+   "src/filelock/__init__.py",
+   "src/filelock/_soft_rw/__init__.py"
+  ],
+  "parent": "9c41f139d92726784b707e16ba00790073989db3",
+  "time": 1794627757,
+  "tests": [],
+  "repo": "filelock"
+ },
+ {
+  "sha": "e3450f35787d1b223d10fd02641f345f92cf5434",
+  "query": "\ud83d\udc1b fix(type): accept renamed override rule (#924)\n[ty 0.0.100 made filelock's type check fail on\nmain](https://github.com/tox-dev/filelock/actions/runs/42704504360): it\nrenamed the diagnostic used by source annotations for intentional async\noverrides, and warnings fail the check. The annotations now ignore\n`incompatible-method-override`, restoring the check without changing\nruntime behavior.",
+  "files": [
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "f9e562169e2580019e3fd96e66d8e0accf57fe4a",
+  "time": 1794274995,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_async_filelock_acquire_cancellation.py",
+   "tests/test_async_filelock_rollback_agnostic.py",
+   "tests/test_fork_backends.py",
+   "tests/test_fork_coordination.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "2e1eaaa75796d448c671dbdd265c21fb1df77a9b",
+  "query": "\ud83d\udc1b fix(api): expire at the exact timeout (#922)\n[U-Boot's buildman process-limit\ntest](https://github.com/u-boot/u-boot/blob/main/tools/buildman/test.py#L834)\ncan leave a contended filelock retrying at its timeout boundary when the\ntest's virtual clock stops advancing\n([#920](https://github.com/tox-dev/filelock/issues/920)). A caller\nwaiting for that lock now receives `Timeout` at the deadline.\n\nThe shared acquisition path decides when a wait has expired for both\nUnix and soft locks. It still attempts to acquire a lock before checking\nthe deadline, so an available lock can be acquired with a zero timeout.",
+  "files": [
+   "src/filelock/_api.py"
+  ],
+  "parent": "8b6a40d496a09dcda7a52c12fbf30ed8b3f4693a",
+  "time": 1794246433,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "2ac1e9243087ef4dd4aa15c835bad1a67ad1a6c6",
+  "query": "\ud83d\udcdd docs(descriptor): clarify native lock protocol compatibility (#905)",
+  "files": [
+   "src/filelock/_descriptor.py"
+  ],
+  "parent": "6223054bfced00ff6433eeefcabbd9dc4ffdd646",
+  "time": 1793723325,
+  "tests": [],
+  "repo": "filelock"
+ },
+ {
+  "sha": "ff847352b212753800ee74494ad67e78673dcfdf",
+  "query": "\ud83d\udc1b fix(lease): reclaim dead holders after duration changes (#900)",
+  "files": [
+   "src/filelock/_lease.py"
+  ],
+  "parent": "f71acb14b202e1fd76282ea8cb2de6ce86a18a23",
+  "time": 1793635544,
+  "tests": [
+   "tests/test_soft_lease.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "77eb01a21ce842659e7beb9fd50a3dc935647416",
+  "query": "\ud83d\udc1b fix(soft): restore raced stale markers (#899)",
+  "files": [
+   "src/filelock/_soft.py",
+   "src/filelock/_util.py"
+  ],
+  "parent": "b0cc0073cae88ae8c9c4364184e3f507d4348bd2",
+  "time": 1793459305,
+  "tests": [
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "21bc250542497ff2d74151cdf7f98069d929465a",
+  "query": "\ud83d\udc1b fix(rw): close a link directory an ACL opened (#898)",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "715a8deed5fd1158f1e08cf303d192307ddb9252",
+  "time": 1793388029,
+  "tests": [
+   "tests/test_read_write_private_link.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "160141c4733b5320aec3617c0c761b040164445c",
+  "query": "\ud83d\udc1b fix(import): raise for a missing read-write module (#880)",
+  "files": [
+   "src/filelock/__init__.py"
+  ],
+  "parent": "cb18d9eb3152009afca9fbcd3f91168a297c0c01",
+  "time": 1793169423,
+  "tests": [
+   "tests/test_lazy_import.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "cb18d9eb3152009afca9fbcd3f91168a297c0c01",
+  "query": "\ud83d\udc1b fix(win32): reclaim a soft lock from an exited holder (#874)",
+  "files": [
+   "src/filelock/_identity.py"
+  ],
+  "parent": "adbcde94f6a1357e6a8eb70ff9565f0a8e2bc564",
+  "time": 1793169383,
+  "tests": [
+   "tests/test_marker_records.py",
+   "tests/test_process_identity.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "adbcde94f6a1357e6a8eb70ff9565f0a8e2bc564",
+  "query": "\ud83d\udc1b fix(lease): reset the claim in a fork child (#868)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_lease.py"
+  ],
+  "parent": "193c7dd9b3a1aaaf916e86168f3ff8d0bd7b4cea",
+  "time": 1793169341,
+  "tests": [
+   "tests/test_soft_lease.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "193c7dd9b3a1aaaf916e86168f3ff8d0bd7b4cea",
+  "query": "\ud83d\udc1b fix(soft-rw): treat FreeBSD's EMLINK as a symlink refusal (#866)",
+  "files": [
+   "src/filelock/_soft_rw/_storage.py"
+  ],
+  "parent": "9a70a7165e6a3b5320ffa182ddc6dd50fe114d0e",
+  "time": 1793169302,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_protocol.py",
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "bc92a5bc52d6f8962f919e3838c9a47869524eca",
+  "query": "\ud83d\udc1b fix(api): skip mkdir on a nested acquire (#878)",
+  "files": [
+   "src/filelock/_api.py"
+  ],
+  "parent": "363c62643941e465eefedda5fac2f6d90830f9fa",
+  "time": 1793169079,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "1f87ca80c9f062bbc41a68a098280e4f1c958daf",
+  "query": "\ud83d\udc1b fix(api): reject a non-bool blocking in acquire() (#870)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "3a3bf14b73c2e8b9726381f0750acc3f8ba445b3",
+  "time": 1793168983,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "3a3bf14b73c2e8b9726381f0750acc3f8ba445b3",
+  "query": "\ud83d\udc1b fix(unix): reopen a denied lock at the pinned path (#889)",
+  "files": [
+   "src/filelock/_unix.py"
+  ],
+  "parent": "5bfde2890ff907a5318c1b7f815fcd52a887f127",
+  "time": 1793168939,
+  "tests": [
+   "tests/test_unix_fallback.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "5bfde2890ff907a5318c1b7f815fcd52a887f127",
+  "query": "\ud83d\udc1b fix(soft): ignore a restore claim with an invalid pid (#871)",
+  "files": [
+   "src/filelock/_soft.py"
+  ],
+  "parent": "6c1e0cdcfec2c67c7e7b00699df8aacdb8c18ced",
+  "time": 1793168711,
+  "tests": [
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "2d4b738afca9687abd36cd0ea559e2a8ee80dc28",
+  "query": "\ud83d\udc1b fix(soft): clean up a marker whose identity read failed (#869)",
+  "files": [
+   "src/filelock/_soft.py"
+  ],
+  "parent": "65f5ea039c30ac6a77f09a88c1920503bff10a82",
+  "time": 1793168661,
+  "tests": [
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "008e3c3e55b7051230a1e9d3af9e94e6afe8624c",
+  "query": "[pre-commit.ci] pre-commit autoupdate (#865)",
+  "files": [
+   "src/filelock/_read_write.py",
+   "src/filelock/_soft_rw/_sync.py",
+   "src/filelock/_strict.py"
+  ],
+  "parent": "22f0776dd499690d71d2e6d2f95e1662a76db75d",
+  "time": 1792554015,
+  "tests": [
+   "tests/test_strict_soft_failures.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "cb8b57e471bcd505848991951541fdb5bff3ef02",
+  "query": "fix(api): guard lazy import exit hook (#861)",
+  "files": [
+   "src/filelock/_api.py"
+  ],
+  "parent": "dd341acfb4efbe3b0c9a686e7815e18e11582c4b",
+  "time": 1792347993,
+  "tests": [
+   "tests/test_lazy_import.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "dd341acfb4efbe3b0c9a686e7815e18e11582c4b",
+  "query": "Handle NetBSD EFTYPE for replaced soft-RW protocol directories (#859)",
+  "files": [
+   "src/filelock/_soft_rw/_storage.py"
+  ],
+  "parent": "db47f34032dd72e865e296a8a13fbce539ba2c8a",
+  "time": 1792347064,
+  "tests": [
+   "tests/capability_marks.py",
+   "tests/soft_rw/test_soft_rw_protocol.py",
+   "tests/test_async_filelock.py",
+   "tests/test_lock_expiry.py",
+   "tests/test_marker_records.py",
+   "tests/test_read_write_fork.py",
+   "tests/test_soft_lease.py",
+   "tests/test_soft_stale.py",
+   "tests/test_util.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "caaff8ad35b9140f4f1ec43cb2aba452af7d67b5",
+  "query": "fix(api): keep the hold count when the lock path cannot be resolved (#856)",
+  "files": [
+   "src/filelock/_api.py"
+  ],
+  "parent": "60331bb89f325020b48bc51bde904c6446384e4a",
+  "time": 1792308204,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_protocol.py",
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "9d15e38e50f7dd7f318e912d3bcd5f7697c3f8a1",
+  "query": "fix(soft-rw): isolate subclass singleton registries (#855)",
+  "files": [
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "e1e825b1992f69fb6b346dc395d5ae4893536c0a",
+  "time": 1792241762,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_sync.py",
+   "tests/test_fork_registries.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "5e3f2ec0c5fb17cb2635b60b2b68bc63ab81ca2d",
+  "query": "\ud83d\udc1b fix(read-write): keep SQLite off shared names, bound schema (#834)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_read_write.py",
+   "src/filelock/_windows.py"
+  ],
+  "parent": "bfa066d65a1ba9106f86ee9d027f7588b9c77e03",
+  "time": 1792233547,
+  "tests": [
+   "tests/conftest.py",
+   "tests/test_filelock.py",
+   "tests/test_read_write.py",
+   "tests/test_read_write_fd_fallback.py",
+   "tests/test_read_write_fork.py",
+   "tests/test_read_write_private_link.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "977d2c3990d2d7ccc53abefe6434fa403c35bc70",
+  "query": "\ud83d\udc1b fix(soft): wait on an empty marker instead of evicting (#846)",
+  "files": [
+   "src/filelock/_soft.py",
+   "src/filelock/_unix.py"
+  ],
+  "parent": "740ff666b62a88496c8d7394e4e6230605e4d62b",
+  "time": 1792231461,
+  "tests": [
+   "tests/test_soft_stale.py",
+   "tests/test_strict_soft_compat.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "eeceaa846cbe4df72718d94c8371ca1ab8f5b3cc",
+  "query": "\ud83d\udc1b fix(soft): keep live holders when owner identity differs (#836)",
+  "files": [
+   "src/filelock/_identity.py",
+   "src/filelock/_soft.py",
+   "src/filelock/_windows.py"
+  ],
+  "parent": "860103ab430e263dedb098d1393e92de0c0bccfe",
+  "time": 1792228877,
+  "tests": [
+   "tests/pid_namespace_helpers.py",
+   "tests/test_filelock.py",
+   "tests/test_process_identity.py",
+   "tests/test_read_write.py",
+   "tests/test_soft_lease.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "34486ff75c0a9d82cc38872c7d7c80181516aa27",
+  "query": "\ud83d\udc1b fix(async-rw): drop holds left by failed or abandoned calls (#833)",
+  "files": [
+   "src/filelock/_async.py",
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "2471c3684c989168941fd9e03b29c13ee4aeea6c",
+  "time": 1792227483,
+  "tests": [
+   "tests/read_write_helpers.py",
+   "tests/soft_rw/test_soft_rw_async.py",
+   "tests/test_async_filelock_transition_admission.py",
+   "tests/test_async_read_write.py",
+   "tests/test_async_transition_gate.py",
+   "tests/test_read_write.py",
+   "tests/test_read_write_unit.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "1dee540efe92eb62fa219dc035b8da6802e3493c",
+  "query": "\ud83d\udc1b fix(async-rw): end only the closing wrapper's holds (#832)",
+  "files": [
+   "src/filelock/_async.py",
+   "src/filelock/_async_read_write.py",
+   "src/filelock/_read_write.py",
+   "src/filelock/_soft_rw/_async.py"
+  ],
+  "parent": "0ee177f167aa99a7c909508361e47301a83af813",
+  "time": 1792206457,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_async.py",
+   "tests/test_async_read_write.py",
+   "tests/test_marker_records.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "28647ea2a0621bc37ed0cc7a78043e2aa4ac5ac8",
+  "query": "\ud83d\udd27 chore(type): type fallback class swap for ty (#837)",
+  "files": [
+   "src/filelock/_unix.py"
+  ],
+  "parent": "e2e7d709890ac08ec9e35eece65ef51f62df5cf5",
+  "time": 1792116350,
+  "tests": [],
+  "repo": "filelock"
+ },
+ {
+  "sha": "568e5b2ca2152bd3d5ebae9787745eba48b587db",
+  "query": "fix(strict): skip Windows claims pending deletion (#829)\nThe eight-process `StrictSoftFileLock` stress test failed on Windows CI\n([job](https://github.com/tox-dev/filelock/actions/runs/38581239933/job/115911634927)):\nfive workers raised `SoftFileLockProtocolError: cannot read claim:\nPermission denied` on the same `intent` claim.\n\nAn unlink on NTFS sets the file's delete disposition, then closes its\nhandle. Until that close, every open of the name fails with\n`STATUS_DELETE_PENDING`, which `os.open` reports as EACCES, and the name\nstays listed. The claim reader already retried EACCES for 0.5s and then\nchecked the listing, but a peer stalled in that window for longer made\nevery contender fail closed over a claim its owner had already\nwithdrawn.\n\nProbing the open status after each EACCES on a Windows VM showed three\noutcomes: `STATUS_OBJECT_NAME_NOT_FOUND`, `STATUS_DELETE_PENDING` and\n`STATUS_SHARING_VIOLATION`. `STATUS_ACCESS_DENIED` never appeared. The\nstuck claims resolved to ENOENT 16 to 63ms after the grace ran out.\n\nOn EACCES, the reader now asks `NtCreateFile` for the claim's status,\nopening with attribute-only access so share modes don't interfere. A\nname that is gone or pendin",
+  "files": [
+   "src/filelock/_strict.py",
+   "src/filelock/_windows.py"
+  ],
+  "parent": "05d841f888d4880a427720c47c1a83c291cc10c3",
+  "time": 1792001095,
+  "tests": [
+   "tests/test_strict_soft_failures.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "1649e88b0d9ce1a1b009247281b892429b11e97f",
+  "query": "fix(rw): forget the async lock's worker after fork (#828)",
+  "files": [
+   "src/filelock/_async_read_write.py"
+  ],
+  "parent": "8aaa3730873d35af3e84854615017aba7aa7355b",
+  "time": 1791985749,
+  "tests": [],
+  "repo": "filelock"
+ },
+ {
+  "sha": "8aaa3730873d35af3e84854615017aba7aa7355b",
+  "query": "fix(read-write): use sqlite_master for read lock schema probe on older SQLite (#827)\n## Summary\n\nFixes #770. The read lock forces SQLite to take its SHARED lock by\nreading from `sqlite_schema`, an alias that only exists from SQLite\n3.33.0 on. On older SQLite every read lock fails with `no such table:\nsqlite_schema`. This switches the probe to `sqlite_master`, which every\nSQLite version has.\n\n## Changes\n\n- Query `sqlite_master` in the read-lock probe.\n- Add a regression test that traces the SQL a read lock sends to SQLite\nand asserts none of it uses `sqlite_schema`.\n\n---------",
+  "files": [
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "e95d9ea335b7bc2ae9e42517ed6a0dea9d069a3a",
+  "time": 1791965131,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_async.py",
+   "tests/test_read_write_unit.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "13c157b07256871c892661287593b4b0fbeded8c",
+  "query": "fix: prioritize S_ISDIR check in raise_on_not_writable_file (#822)",
+  "files": [
+   "src/filelock/_util.py"
+  ],
+  "parent": "5830a7e2c39d387ae5320bb3be1fbb2aa7742d4a",
+  "time": 1791737000,
+  "tests": [
+   "tests/test_util.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "a5fb607a8655035bb6d5ae4326637e25cf1af849",
+  "query": "fix(read-write): reject a hostile pid in _owner_is_gone (#821)",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "4c6f32f2797b2883bbcb0cca1ee81211d3e09c12",
+  "time": 1791734139,
+  "tests": [
+   "tests/test_read_write_fd_fallback.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "5fd0c8f2e6a778da1933204e4a95bd84db9cdd43",
+  "query": "fix(rw): avoid macOS descriptor lookups (#820)",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "0c3aaabc75ca927b2530b7264a04b965d64acf55",
+  "time": 1791618351,
+  "tests": [
+   "tests/capability_marks.py",
+   "tests/test_read_write_fd_fallback.py",
+   "tests/test_read_write_fork.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "0c3aaabc75ca927b2530b7264a04b965d64acf55",
+  "query": "feat(python): default to Python 3.15 (#816)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_lease.py",
+   "src/filelock/_read_write.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "6c0ecc28f898f08cd0438cd489c3eaabad79a4b7",
+  "time": 1791605218,
+  "tests": [
+   "tests/async_filelock_cancellation_helpers.py",
+   "tests/test_async_filelock.py",
+   "tests/test_async_filelock_acquire_cancellation.py",
+   "tests/test_async_filelock_release_cancellation.py",
+   "tests/test_async_filelock_rollback_agnostic.py",
+   "tests/test_async_filelock_runner_shutdown.py",
+   "tests/test_async_read_write_cancellation.py",
+   "tests/test_error.py",
+   "tests/test_filelock.py",
+   "tests/test_fork_backends.py",
+   "tests/test_soft_stale.py",
+   "tests/test_strict_soft.py",
+   "tests/test_strict_soft_failures.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "071204515d211b560d203cb68105ec06789eab46",
+  "query": "\ud83d\udc1b fix(read-write): refuse a database moved mid-acquire (#808)",
+  "files": [
+   "src/filelock/_async_read_write.py",
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "73fefc1e907457dd9bc9793eeba52f183d7f9c40",
+  "time": 1791492108,
+  "tests": [
+   "tests/test_async_read_write_cancellation.py",
+   "tests/test_read_write.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "2c19af4fa6a3c4c41b95ec87424cc4fb6dc40411",
+  "query": "\ud83d\udc1b fix(api): release thread holds, guard reentry (#810)",
+  "files": [
+   "src/filelock/_api.py"
+  ],
+  "parent": "367b1118fd4b366d33b1e57a6d55f8993962531c",
+  "time": 1791492058,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "367b1118fd4b366d33b1e57a6d55f8993962531c",
+  "query": "\ud83d\udc1b fix(soft-rw): publish the head through gen/HEAD (#799)",
+  "files": [
+   "src/filelock/_soft_rw/_protocol.py",
+   "src/filelock/_soft_rw/_storage.py",
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "61582c5f8ee60e6ba9fd9546fb2c11f9d727f72f",
+  "time": 1791492017,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_protocol.py",
+   "tests/soft_rw/test_soft_rw_storage.py",
+   "tests/soft_rw/test_soft_rw_sync.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "61582c5f8ee60e6ba9fd9546fb2c11f9d727f72f",
+  "query": "\ud83d\udc1b fix(api): validate lock options up front (#803)",
+  "files": [
+   "src/filelock/_api.py"
+  ],
+  "parent": "20c4b5ae1332f3ded65c44e42479f014669fc06b",
+  "time": 1791490231,
+  "tests": [
+   "tests/test_default_mode.py",
+   "tests/test_filelock.py",
+   "tests/test_subclass_options.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "20c4b5ae1332f3ded65c44e42479f014669fc06b",
+  "query": "\ud83d\udc1b fix(descriptor): reject poll intervals above TIMEOUT_MAX (#802)",
+  "files": [
+   "src/filelock/_descriptor.py"
+  ],
+  "parent": "cf092c7992d8348932835b563a3fcaf35cb88b5f",
+  "time": 1791469446,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "66d309d69ece1d87b99f6f4750c8253c8e0f4077",
+  "query": "\ud83d\udc1b fix(soft): honour mode and tighten marker grammar (#807)",
+  "files": [
+   "src/filelock/_error.py",
+   "src/filelock/_lease.py",
+   "src/filelock/_marker.py",
+   "src/filelock/_soft.py"
+  ],
+  "parent": "c73c9801c21f9cfeac39906450b2f17de4f57128",
+  "time": 1791469248,
+  "tests": [
+   "tests/test_filelock.py",
+   "tests/test_marker_records.py",
+   "tests/test_soft_lifetime_warning.py",
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "c73c9801c21f9cfeac39906450b2f17de4f57128",
+  "query": "\ud83d\udc1b fix(read-write): track read depth per thread (#806)",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "015d27c10d4bdbaaf94aeafb15ee931a2bd6a019",
+  "time": 1791469217,
+  "tests": [
+   "tests/test_read_write_unit.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "015d27c10d4bdbaaf94aeafb15ee931a2bd6a019",
+  "query": "\ud83d\udc1b fix(read-write): reject WAL databases and link beside the db (#805)",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "8c19b2174c6a30c275188315fdb26ad4a6a2fb3a",
+  "time": 1791469154,
+  "tests": [
+   "tests/test_read_write.py",
+   "tests/test_read_write_fd_fallback.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "8c19b2174c6a30c275188315fdb26ad4a6a2fb3a",
+  "query": "\ud83d\udc1b fix(strict): name what blocks the lock path (#804)",
+  "files": [
+   "src/filelock/_strict.py"
+  ],
+  "parent": "9442229d2d84d2a739a0b95aa40b5b01036f9378",
+  "time": 1791469085,
+  "tests": [
+   "tests/test_strict_soft_failures.py",
+   "tests/test_strict_soft_paths.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "9442229d2d84d2a739a0b95aa40b5b01036f9378",
+  "query": "\ud83d\udc1b fix(async): release from the finalizer and keep I/O off the loop (#800)",
+  "files": [
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "0be139677d6e61e9318975a8a925ba3fbf858f18",
+  "time": 1791469043,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_async_filelock_acquire_cancellation.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "0be139677d6e61e9318975a8a925ba3fbf858f18",
+  "query": "\ud83d\udc1b fix(soft): tell PID namespaces apart in the marker host (#797)",
+  "files": [
+   "src/filelock/_identity.py"
+  ],
+  "parent": "7bb72be9f01d448762bf89d3b4a064c50c443c92",
+  "time": 1791469008,
+  "tests": [
+   "tests/pid_namespace_helpers.py",
+   "tests/test_process_identity.py",
+   "tests/test_soft_lease.py",
+   "tests/test_soft_stale.py",
+   "tests/test_strict_soft.py",
+   "tests/test_unix_fallback.py",
+   "tests/test_util.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "7bb72be9f01d448762bf89d3b4a064c50c443c92",
+  "query": "\ud83d\udc1b fix(soft-rw): survive a removed generation log (#795)",
+  "files": [
+   "src/filelock/_soft_rw/_protocol.py",
+   "src/filelock/_soft_rw/_storage.py",
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "bb315d7c36f4adfec88e35734074613afaa6b8b9",
+  "time": 1791468987,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_protocol.py",
+   "tests/soft_rw/test_soft_rw_storage.py",
+   "tests/soft_rw/test_soft_rw_sync.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "1336100743338dc0dcb3a4ccd2e72652bbfb74d0",
+  "query": "\ud83d\udc1b fix(read-write): keep probe fds until the last connection closes (#794)",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "45caa4993df48eb1dd10962e4f88443585fd5e44",
+  "time": 1791444030,
+  "tests": [
+   "tests/test_read_write.py",
+   "tests/test_read_write_fork.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "45caa4993df48eb1dd10962e4f88443585fd5e44",
+  "query": "\ud83d\udc1b fix(soft): release a dropped SoftFileLease (#791)",
+  "files": [
+   "src/filelock/_lease.py"
+  ],
+  "parent": "f9c0652c831b214300045f213339f78e725bf301",
+  "time": 1791443995,
+  "tests": [
+   "tests/test_soft_lease.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "f9c0652c831b214300045f213339f78e725bf301",
+  "query": "\ud83d\udc1b fix(api): chain errors on 3.10 without exceptiongroup (#788)",
+  "files": [
+   "src/filelock/_api.py"
+  ],
+  "parent": "fc73fc51e13714566de026e91ba6fb45656042fd",
+  "time": 1791443949,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "fc73fc51e13714566de026e91ba6fb45656042fd",
+  "query": "\ud83d\udc1b fix(soft): restore a live marker a stale break moved aside (#786)",
+  "files": [
+   "src/filelock/_util.py"
+  ],
+  "parent": "3de785f59e1c96b87b81c0959fd6eeb9dc605818",
+  "time": 1791443801,
+  "tests": [
+   "tests/test_soft_stale.py",
+   "tests/test_util.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "3de785f59e1c96b87b81c0959fd6eeb9dc605818",
+  "query": "\ud83d\udc1b fix(strict): record claims before linking them (#787)",
+  "files": [
+   "src/filelock/_strict.py"
+  ],
+  "parent": "83c78d0571dfda5f12db1aec32f665979fbb9062",
+  "time": 1791443727,
+  "tests": [
+   "tests/test_strict_soft_failures.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "83c78d0571dfda5f12db1aec32f665979fbb9062",
+  "query": "\ud83d\udc1b fix(soft-rw): stop an acquire that close() overtook (#798)",
+  "files": [
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "0f7c4d3794dcd5e9589fbebf3bc594d9e7cd2fb5",
+  "time": 1791437250,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_sync.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "0f7c4d3794dcd5e9589fbebf3bc594d9e7cd2fb5",
+  "query": "\ud83d\udc1b fix(soft): expire leases on the contender's clock (#796)",
+  "files": [
+   "src/filelock/_lease.py",
+   "src/filelock/_soft.py"
+  ],
+  "parent": "ce36e5fe1d0199beca207f6f048d378a6feb9120",
+  "time": 1791437226,
+  "tests": [
+   "tests/test_marker_records.py",
+   "tests/test_soft_lease.py",
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "ce36e5fe1d0199beca207f6f048d378a6feb9120",
+  "query": "\ud83d\udc1b fix(async): surface executor shutdown as an error (#793)",
+  "files": [
+   "src/filelock/_async.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "508d0548538f28c69ccc71e8a66cfd976e42a751",
+  "time": 1791437172,
+  "tests": [
+   "tests/test_async_filelock_acquire_cancellation.py",
+   "tests/test_async_transition_gate.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "508d0548538f28c69ccc71e8a66cfd976e42a751",
+  "query": "\ud83d\udc1b fix(strict): age private records by the filesystem clock (#792)",
+  "files": [
+   "src/filelock/_strict.py"
+  ],
+  "parent": "10719a26929f9f7858444adfc8e4fc4d655243a6",
+  "time": 1791437147,
+  "tests": [
+   "tests/test_strict_soft_failures.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "10719a26929f9f7858444adfc8e4fc4d655243a6",
+  "query": "\u2728 feat(api): export lease types and has_fcntl (#790)",
+  "files": [
+   "src/filelock/__init__.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "e553c1155f0b3953709c70666ba8f5e3b4cf9121",
+  "time": 1791437105,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "e553c1155f0b3953709c70666ba8f5e3b4cf9121",
+  "query": "\ud83d\udc1b fix(async): clear the task hold after a canceled release (#789)",
+  "files": [
+   "src/filelock/_async.py",
+   "src/filelock/_async_read_write.py",
+   "src/filelock/_soft_rw/_async.py"
+  ],
+  "parent": "17a7c3182674601998588eb7aad6ec765c959251",
+  "time": 1791437045,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_async.py",
+   "tests/test_async_read_write_cancellation.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "17a7c3182674601998588eb7aad6ec765c959251",
+  "query": "\ud83d\udc1b fix(unix): keep peer marker on ENOSYS fallback (#785)",
+  "files": [
+   "src/filelock/_unix.py"
+  ],
+  "parent": "d52ccd08c204b6112f22dc56922d5ba2a0c0917c",
+  "time": 1791436764,
+  "tests": [
+   "tests/test_unix_fallback.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "d52ccd08c204b6112f22dc56922d5ba2a0c0917c",
+  "query": "\ud83d\udcdd docs: fix hanging example and platform claims (#783)",
+  "files": [
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "6534c7f75582260cedb8615d2ab802aa1fb022ad",
+  "time": 1791436654,
+  "tests": [],
+  "repo": "filelock"
+ },
+ {
+  "sha": "6534c7f75582260cedb8615d2ab802aa1fb022ad",
+  "query": "\ud83d\udc1b fix(acquire): keep every acquire wait within the timeout (#777)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "4983a57998cee55bb677b4ec8e2f351360b771d4",
+  "time": 1791422358,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "4983a57998cee55bb677b4ec8e2f351360b771d4",
+  "query": "\ud83d\udc1b fix(soft): treat truncated markers as malformed (#782)",
+  "files": [
+   "src/filelock/_marker.py",
+   "src/filelock/_soft.py"
+  ],
+  "parent": "52c6bfc9133bbe904fb31adbd01caf8c10b1ce79",
+  "time": 1791415797,
+  "tests": [
+   "tests/test_marker_records.py",
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "52c6bfc9133bbe904fb31adbd01caf8c10b1ce79",
+  "query": "\ud83d\udc1b fix(read-write): clamp waits to threading.TIMEOUT_MAX (#780)",
+  "files": [
+   "src/filelock/_read_write.py",
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "461cc77c583ac72f3e98a05ad309cc9beeec9789",
+  "time": 1791414260,
+  "tests": [
+   "tests/test_read_write_unit.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "461cc77c583ac72f3e98a05ad309cc9beeec9789",
+  "query": "\ud83d\udc1b fix(soft): clean up marker when rollback close fails (#775)",
+  "files": [
+   "src/filelock/_soft.py"
+  ],
+  "parent": "4e4729f3fa712a34e8951560081d385c776fe6ab",
+  "time": 1791414233,
+  "tests": [
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "4e4729f3fa712a34e8951560081d385c776fe6ab",
+  "query": "\ud83d\udc1b fix(soft): check start token in is_lock_held_by_us (#774)",
+  "files": [
+   "src/filelock/_identity.py",
+   "src/filelock/_marker.py",
+   "src/filelock/_soft.py"
+  ],
+  "parent": "db7149ef114c2e29136b27efe0911c0a483f5868",
+  "time": 1791414185,
+  "tests": [
+   "tests/test_marker_records.py",
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "db7149ef114c2e29136b27efe0911c0a483f5868",
+  "query": "\ud83d\udc1b fix(soft-rw): ignore non-ASCII generation names (#778)",
+  "files": [
+   "src/filelock/_soft_rw/_protocol.py"
+  ],
+  "parent": "3d0e37cee1ead1c27ce135ce470aaabeb5a734a3",
+  "time": 1791414140,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_protocol.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "3d0e37cee1ead1c27ce135ce470aaabeb5a734a3",
+  "query": "\ud83d\udc1b fix(read-write): accept inf and reject nan timeouts (#779)",
+  "files": [
+   "src/filelock/_async.py",
+   "src/filelock/_read_write.py",
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "739676c2058dec7dab4599a3adfab62661b35c32",
+  "time": 1791414117,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_async.py",
+   "tests/test_async_read_write.py",
+   "tests/test_read_write_unit.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "739676c2058dec7dab4599a3adfab62661b35c32",
+  "query": "\ud83d\udc1b fix(api): validate timeout and poll_interval bounds (#781)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "d7b2cd18d236239b8f672aaf39f2f23e415760c7",
+  "time": 1791414095,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "6848faec3dc9a6f8383b9d785d5db600443b21f3",
+  "query": "ci: update pre-commit hooks and fix checks (#773)\nUpdate the pre-commit hooks and complete Ruff\u2019s context-manager\nannotation conversion in capability probes and test helpers. Lock\nacquisition and release logic remains unchanged.\n\n---------",
+  "files": [
+   "src/filelock/_async.py"
+  ],
+  "parent": "09b36c4741b0062df7c7cc149ed415c255034409",
+  "time": 1791230692,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_filelock.py",
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "33e2d11b61894d7f71f2211cfdae9550e85029f4",
+  "query": "fix: support older SQLite read locks\nUse sqlite_master for the read-lock schema probe so SQLite versions older\nthan 3.33.0 can acquire read locks. Include the required changelog fragment.\n\nSupersedes #769.",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "822d32b54d70027311e2190a86cb7f3c58439be4",
+  "time": 1791185181,
+  "tests": [],
+  "repo": "filelock"
+ },
+ {
+  "sha": "47f036daea8f54e7b9b54b067e3122a05c4f5662",
+  "query": "fix(read-write): handle NetBSD fd limits\nfix(read-write): handle NetBSD fd limits\n\nNetBSD creates static /dev/fd entries only for descriptors 0-63. Use a\nprivate hard link in the system temporary location for higher descriptors\nand verify its inode before SQLite opens it. Remove the link after close\nor a construction failure.\n\nMatch the offending path in the symlink test to accept NetBSD's EFTYPE\nwording.\n\nFixes #766",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "2e0abe5b915fbadbb1b21bc094800feb7e2b8e09",
+  "time": 1791161783,
+  "tests": [
+   "tests/test_read_write.py",
+   "tests/test_read_write_fd_fallback.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "c9c65abadf1832d22e5901d6cd0e7010bd00db5c",
+  "query": "\ud83d\udc1b fix(singleton): reject conflicting async and lease options (#765)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_lease.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "bc2405b882657b649fff86fe86ddd7883510393f",
+  "time": 1791063511,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_soft_lease.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "bc2405b882657b649fff86fe86ddd7883510393f",
+  "query": "\u267b\ufe0f refactor(util): test helpers via public locks (#764)",
+  "files": [
+   "src/filelock/_util.py"
+  ],
+  "parent": "7b00bb81d41039f05173fb67876db196b9d8b007",
+  "time": 1790900180,
+  "tests": [
+   "tests/test_util.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "49446241829b40fa2d156cae58a8433fec57f791",
+  "query": "\ud83d\udc1b fix(read-write): close db fd after connect (#763)",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "162060edb291d059c93c5ba41e5eb90829bf8796",
+  "time": 1790896067,
+  "tests": [
+   "tests/test_read_write_fork.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "162060edb291d059c93c5ba41e5eb90829bf8796",
+  "query": "\ud83d\udcdd docs(util): correct write and break guarantees (#762)\nWe documented `write_all` as keeping the marker \"atomic in the process\nand kernel view\". A peer that reads between two `os.write` calls sees a\nprefix of the record, and `SoftFileLock` waits two seconds before it\nbreaks a malformed marker for that reason. I reworded the docstring to\nsay the loop completes the record and each caller has to tolerate\npartial reads.\n\nWe wrote in the `break_lock_file` docstring, and in the comment in\n`test_break_lock_file_preserves_file_when_mtime_advanced`, that keeping\na live marker under its break name prevents two holders. Processes A and\nB both judge a dead holder's marker stale, and B breaks it and acquires.\nA renames B's live marker aside and, seeing a new inode, leaves it under\nthe break name; that empties the lock path for C to acquire while B\nruns. B and C both hold the lock. `StrictSoftFileLock` has no such race\nbecause an operator's `force_break` is its sole way to remove another\nprocess's claim, as the strict claims section of `docs/concepts.rst`\ndescribes.\n\nWe referred to \"the soft read/write marker break\" three times in the\n`break_lock_file` docstring, but `_soft_rw/` has no rename-ba",
+  "files": [
+   "src/filelock/_util.py"
+  ],
+  "parent": "4d45e83caf7e31f9a12fb44526bdc07f70114f04",
+  "time": 1790891135,
+  "tests": [
+   "tests/test_util.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "4d45e83caf7e31f9a12fb44526bdc07f70114f04",
+  "query": "Merge commit from fork\nReadWriteLock resolved its path with Path.resolve() and handed it to\nsqlite3.connect(), so a symlink planted in a shared lock directory made\nthe victim open, lock, or create the link's target, and repointing the\nlink between two constructions let two writers hold the lock at once.\n\nResolve only the parent directory and open the database through a\ndescriptor that refuses a symlink: O_NOFOLLOW and a regular-file check\non POSIX, with SQLite connecting via /proc/self/fd or /dev/fd, and on\nWindows a handle that refuses reparse points and denies delete sharing.\nHolding that descriptor for the connection's life keeps the name pinned\nto the file that was checked.\n\nGHSA-j8f7-rjxc-mr56",
+  "files": [
+   "src/filelock/_read_write.py",
+   "src/filelock/_windows.py"
+  ],
+  "parent": "9376e9b1429dc9bbd8eadb916d195ea549768cd3",
+  "time": 1790885258,
+  "tests": [
+   "tests/test_read_write.py",
+   "tests/test_read_write_fork.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "34f4657320bd6efb745a362d1c4ab36061864e50",
+  "query": "\ud83d\udc1b fix(read-write): refuse cross-thread write release (#761)",
+  "files": [
+   "src/filelock/_async_read_write.py",
+   "src/filelock/_read_write.py",
+   "src/filelock/_soft_rw/_async.py",
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "9ed62ac3b3ca254d1537694d1364067f477f38a8",
+  "time": 1790835036,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_async.py",
+   "tests/soft_rw/test_soft_rw_sync.py",
+   "tests/test_async_read_write.py",
+   "tests/test_read_write_fork.py",
+   "tests/test_read_write_unit.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "2f2c4a738c2f1cbc413b37b29c4dde256fb7788f",
+  "query": "\ud83d\udc1b fix(mode): require owner read and write (#760)",
+  "files": [
+   "src/filelock/_api.py"
+  ],
+  "parent": "d4ffe9cfe070e6f23831de90355644df22526121",
+  "time": 1790722425,
+  "tests": [
+   "tests/test_default_mode.py",
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "b5fae950afb999e1f0514cb8255a8d7cfaae7628",
+  "query": "fix(read-write): validate reentrant timeouts (#756)",
+  "files": [
+   "src/filelock/_read_write.py",
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "bbb843e94d561e6517d1a0a603b722909acc8025",
+  "time": 1790610572,
+  "tests": [
+   "tests/test_read_write_unit.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "83fa2163b3fd6197fc244f4f02164947455a5898",
+  "query": "test(read-write): cover omitted arguments (#754)",
+  "files": [
+   "src/filelock/_strict.py"
+  ],
+  "parent": "aaa26f26adf5410d83cf406993d6c7165f9c165a",
+  "time": 1790570061,
+  "tests": [
+   "tests/read_write_helpers.py",
+   "tests/test_async_read_write.py",
+   "tests/test_async_read_write_cancellation.py",
+   "tests/test_read_write_unit.py",
+   "tests/test_strict_soft_failures.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "aaa26f26adf5410d83cf406993d6c7165f9c165a",
+  "query": "fix(async): validate blocking read-write timeouts (#755)\nReject negative timeouts other than `-1` before async read-write\nacquisition waits on another task or enters the backend. Validate\nblocking calls; preserve nonblocking acquisition, which ignores the\ntimeout in both sync backends.\n\n---------",
+  "files": [
+   "src/filelock/_async.py"
+  ],
+  "parent": "218e49e4937acd596c92f6591cb0c9aefa922a3e",
+  "time": 1790545128,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_async.py",
+   "tests/test_async_read_write.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "218e49e4937acd596c92f6591cb0c9aefa922a3e",
+  "query": "fix(read-write): honor instance defaults (#752)",
+  "files": [
+   "src/filelock/_async_read_write.py",
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "2e973f275630766b63432b9827a6b3e2edf30fac",
+  "time": 1790537665,
+  "tests": [
+   "tests/read_write_helpers.py",
+   "tests/test_async_read_write.py",
+   "tests/test_read_write_unit.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "585e01c96ba5ca984eaf8b820cc369bd444c1042",
+  "query": "fix(marker): preserve live owners (#751)",
+  "files": [
+   "src/filelock/_marker.py"
+  ],
+  "parent": "8ffba8abd8a41d55a9424e01c70a01750acc3667",
+  "time": 1790529206,
+  "tests": [
+   "tests/test_marker_records.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "79a2e8190f7fcb5c7fc7bd2335a919ea794511bf",
+  "query": "\ud83d\udc1b fix(identity): digest the cut tail of long hostnames (#748)",
+  "files": [
+   "src/filelock/_identity.py"
+  ],
+  "parent": "5283806e06da4fb85b6ba9b1b0c3afbaea5b8798",
+  "time": 1790435625,
+  "tests": [
+   "tests/test_process_identity.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "fd10e07710dd560eb14b18573ca65d6a2af0b8df",
+  "query": "\ud83d\udc1b fix(api): skip the fork audit hook on CPython <3.12 (#747)\nOn CPython 3.10 and 3.11, importing filelock could make new threads die\nat startup with `RuntimeError: Cannot install a trace function while\nanother trace function is being installed` whenever a tracer such as\ncoverage or a debugger was active. Those interpreters guard\n`sys.settrace` with one process-wide flag that stays set while audit\nhooks run. filelock's fork-safety audit hook is Python code, so a thread\nswitch inside it let a second thread's `settrace` call hit the flag.\nCoverage calls `settrace` on every thread start. tox's own test suite\nhung on it: the dead worker thread left the run waiting forever.\n\nfilelock now installs that audit hook only where a nested `settrace`\nsurvives: CPython 3.12+ and PyPy. On CPython 3.10 and 3.11 the at-fork\ncallbacks still pin and snapshot lock state across `fork()`. What goes\naway there is the immediate `RuntimeError` when a thread forks, or\nspawns a subprocess, from inside its own lock-state transition, for\nexample from a signal handler. A child forked at the SQLite boundary\nexits with status 70 instead, as it already did when another audit hook\nblocked the guard.",
+  "files": [
+   "src/filelock/_api.py"
+  ],
+  "parent": "2d4530f621dc5fed042fb8e73e5f2bacadb37fbd",
+  "time": 1790206559,
+  "tests": [
+   "tests/test_fork_coordination.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "6c46312e5aaaa3aaf89215668e05fd59e02e886d",
+  "query": "\ud83d\udc1b fix(async-rw): give each task its own hold (#746)",
+  "files": [
+   "src/filelock/_async.py",
+   "src/filelock/_async_read_write.py",
+   "src/filelock/_soft_rw/_async.py"
+  ],
+  "parent": "fe0e99d00f3a98f1df1e7b0d5fa9c4ce79023803",
+  "time": 1790202918,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_async.py",
+   "tests/test_async_read_write.py",
+   "tests/test_async_read_write_cancellation.py",
+   "tests/test_read_write_fork.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "fe0e99d00f3a98f1df1e7b0d5fa9c4ce79023803",
+  "query": "\ud83d\udc1b fix(api): serialize concurrent transitions on shared locks (#745)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_strict.py"
+  ],
+  "parent": "b26beda0d5d0cc0721554f342bc3e6da8df46f30",
+  "time": 1790173435,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "6ee6db68b1511f81eb67491344616423779efea0",
+  "query": "fix: reject invalid poll_interval before sleep (#739)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "7e574366455fdf792dbfc8cc71e5e3c11f31d130",
+  "time": 1789777761,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "e860d3905d369b4753de5759d1cd70d0ca639d1f",
+  "query": "\ud83d\udcdd docs: say acquire() falls back to the lock's blocking attribute (#733)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "c530efec2ee5012eeaa742c196c3623d478888ba",
+  "time": 1789513510,
+  "tests": [],
+  "repo": "filelock"
+ },
+ {
+  "sha": "7b7b7a8b9b10acf826cca246441297468039b0c1",
+  "query": "Fix SoftReadWriteLock state lock timeout (#726)",
+  "files": [
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "f2f7b8696426c518b6828ea10e755c0ba2a4ffe2",
+  "time": 1788906037,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_sync.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "f2f7b8696426c518b6828ea10e755c0ba2a4ffe2",
+  "query": "fix: respect ACL write access when the owner write bit is absent (#728)",
+  "files": [
+   "src/filelock/_util.py"
+  ],
+  "parent": "e947a694fb0da6676c4861c8bfef3650e5656153",
+  "time": 1788904960,
+  "tests": [
+   "tests/test_util.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "da3ae2bca0035fb9e5269257e6f393360866cf88",
+  "query": "fix: preserve exception notes when copying and pickling (#729)",
+  "files": [
+   "src/filelock/_error.py"
+  ],
+  "parent": "ae9cb5b2d66d6a79edd76b292fa7320c11468812",
+  "time": 1788898616,
+  "tests": [
+   "tests/test_error.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "ae9cb5b2d66d6a79edd76b292fa7320c11468812",
+  "query": "\ud83d\udc1b fix(soft-rw): reject non-finite timing options (#724)",
+  "files": [
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "d00f9bbd709fbe92a99a38cb1e32b6690813e5a8",
+  "time": 1788890411,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_intervals.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "82f66d7b0aaa83755f8d71d0b0da88408b58ec4a",
+  "query": "\ud83d\udc1b fix(lease): reject a duration no marker can carry (#723)",
+  "files": [
+   "src/filelock/_lease.py"
+  ],
+  "parent": "1d9e9e7e43a1089c57d7c6f20d6a2268235a4745",
+  "time": 1788278127,
+  "tests": [
+   "tests/test_soft_lease.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "00177c32686e60bc5ef9875b5841867ea08d4558",
+  "query": "\ud83d\udc1b fix(lease): clear token after failed acquire (#721)",
+  "files": [
+   "src/filelock/_lease.py"
+  ],
+  "parent": "5aeb9b6a5fe1e86dcb1c44a927aefffd607b17b0",
+  "time": 1788202260,
+  "tests": [
+   "tests/test_soft_lease.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "5aeb9b6a5fe1e86dcb1c44a927aefffd607b17b0",
+  "query": "\ud83d\udcdd docs: say that mode is read-only in the thread-local section (#716)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "2634dd1dcc597b319770df027491f16d07662952",
+  "time": 1787617589,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "fe07a11a7133ddd104322eb79d3c59f966b4ba15",
+  "query": "escape the hostname every marker publishes (#709)",
+  "files": [
+   "src/filelock/_identity.py",
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "232732f49ed9d230802f527ad60b5d5ad1202a56",
+  "time": 1787506599,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_sync.py",
+   "tests/test_host_name_grammar.py",
+   "tests/test_process_identity.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "13b82a64adf51e768d65180abe05c4934cdca934",
+  "query": "\ud83d\udc1b fix: retry transient denials on open and claim read (#705)",
+  "files": [
+   "src/filelock/_strict.py",
+   "src/filelock/_windows.py"
+  ],
+  "parent": "4aa742ca0992135fe21df290c8e9023f6981bb6f",
+  "time": 1786778044,
+  "tests": [
+   "tests/test_filelock.py",
+   "tests/test_strict_soft_failures.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "fb5ab3eee603f352772d33c01a3a319f10c54959",
+  "query": "\ud83d\udc1b fix(fork): survive audit events during interpreter shutdown (#703)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "35f759c93ec81aecf10d9e3cad5d20ec358f2b96",
+  "time": 1786635909,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_fork_coordination.py",
+   "tests/test_read_write_fork.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "ecf5be040662529d093b1b70dd8ec564666b5a55",
+  "query": "hand back the claim when a heartbeat thread fails to start (#691)",
+  "files": [
+   "src/filelock/_lease.py",
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "ee70d2edff7f9824987758445b51a22d81003017",
+  "time": 1785353917,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_sync.py",
+   "tests/test_soft_lease.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "e764b21af38169dfd589dfb15d2920d7867d1293",
+  "query": "hand back a soft read/write claim when the caller is cancelled (#686)",
+  "files": [
+   "src/filelock/_async.py",
+   "src/filelock/_async_read_write.py",
+   "src/filelock/_soft_rw/_async.py"
+  ],
+  "parent": "76525e6e5ca0fded86809d82096083c6c11b8b16",
+  "time": 1785109485,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_async.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "9824d15e01898b46231c174e06788b7469959079",
+  "query": "\ud83d\udc1b fix(packaging): let an unpacked sdist run the test suite (#685)",
+  "files": [
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "f6c41e9f467dd8483b05e1f9b04f0b0129d07fbe",
+  "time": 1784639064,
+  "tests": [
+   "tests/async_filelock_cancellation_helpers.py",
+   "tests/capability_marks.py",
+   "tests/fork_helpers.py",
+   "tests/process_helpers.py",
+   "tests/read_write_helpers.py",
+   "tests/soft_rw/test_soft_rw_sync.py",
+   "tests/test_async_read_write_cancellation.py",
+   "tests/test_filelock.py",
+   "tests/test_read_write.py",
+   "tests/test_read_write_fork.py",
+   "tests/test_soft_stale.py",
+   "tests/test_strict_soft.py",
+   "tests/test_strict_soft_compat.py",
+   "tests/test_strict_soft_failures.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "f6c41e9f467dd8483b05e1f9b04f0b0129d07fbe",
+  "query": "\ud83d\udc77 ci: add Python 3.15 to the test matrix (#683)",
+  "files": [
+   "src/filelock/_async_read_write.py"
+  ],
+  "parent": "caeb1c92f5eef9068ba8ed55cd2fb033a855ffe5",
+  "time": 1784621518,
+  "tests": [
+   "tests/test_async_read_write.py",
+   "tests/test_async_read_write_cancellation.py",
+   "tests/test_filelock.py",
+   "tests/test_read_write.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "60eda0f9ec8b4b7efdcb429102ea8b3e7f9f9518",
+  "query": "\ud83d\udc1b fix(strict): tolerate an errno without ENOTSUP (#681)",
+  "files": [
+   "src/filelock/_strict.py"
+  ],
+  "parent": "c1b2e6fdbb8f2307e06dbc1543314194e3250139",
+  "time": 1784606566,
+  "tests": [
+   "tests/capability_marks.py",
+   "tests/soft_rw/test_soft_rw_sync.py",
+   "tests/test_async_filelock.py",
+   "tests/test_async_filelock_acquire_cancellation.py",
+   "tests/test_async_filelock_release_cancellation.py",
+   "tests/test_async_filelock_rollback_agnostic.py",
+   "tests/test_async_filelock_runner_shutdown.py",
+   "tests/test_async_filelock_transition_admission.py",
+   "tests/test_async_read_write.py",
+   "tests/test_async_read_write_cancellation.py",
+   "tests/test_async_transition_gate.py",
+   "tests/test_filelock.py",
+   "tests/test_fork_backends.py",
+   "tests/test_fork_coordination.py",
+   "tests/test_fork_ownership.py",
+   "tests/test_fork_registries.py",
+   "tests/test_read_write.py",
+   "tests/test_read_write_fork.py",
+   "tests/test_read_write_unit.py",
+   "tests/test_soft_lease.py",
+   "tests/test_soft_stale.py",
+   "tests/test_strict_soft.py",
+   "tests/test_strict_soft_failures.py",
+   "tests/test_strict_soft_paths.py",
+   "tests/test_strict_soft_stress.py",
+   "tests/test_subclass_options.py",
+   "tests/test_unix_fallback.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "9fd7de55e1109fee751173ad3842cf909349ce9f",
+  "query": "scope a lease's claim to the context that acquired it (#680)",
+  "files": [
+   "src/filelock/_lease.py"
+  ],
+  "parent": "2b3ad2c561889f340975bc62a48969e1fb4109d6",
+  "time": 1784517125,
+  "tests": [
+   "tests/test_soft_lease.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "fc277001fb6abaea57986dc52d9844d48a9ef2f6",
+  "query": "asyncio: scope the reentrant-deadlock registry to the owning task (#676)\nAn attempt to fix https://github.com/tox-dev/filelock/issues/675\n\n---------",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "8699861c86445e3a46ac185dc206a44183cd681a",
+  "time": 1784300075,
+  "tests": [
+   "tests/test_async_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "0dfa1b20fb9d85051e3304d3674787bea297b2d1",
+  "query": "Document every lock type, and stop evicting a marker we cannot read (#672)\n## Documentation\n\nThe tutorials and how-to guides never reached several public classes, so\nthis covers `MarkerSoftFileLock` and its `OwnerRecord`, `LockOptions`,\n`SoftFileLease(heartbeat_interval=)`, the async read/write kwargs, and\n`get_lock()`. Examples now come from projects that actually use\nfilelock, so readers can check the pattern against real code:\nvirtualenv's interpreter-info cache, huggingface_hub's\nlock-beside-the-blob, restic's refresh-to-stale ratio, conda's\nbyte-range descriptor lock.\n\nTwo behaviours that were invisible and cost real debugging time are now\nwritten down: an `on_acquired` hook makes `UnixFileLock` fail closed on\na filesystem whose `flock` returns `ENOSYS` (a soft lock has no\ndescriptor to lend, so downgrading would drop the hook silently), and\n`SoftReadWriteLock` is a singleton that quietly ignores\n`heartbeat_interval`, `stale_threshold`, and `poll_interval` on a cache\nhit.\n\n### Claims that no longer matched the code\n\n- `StrictSoftFileLock` has no `owner` property and derives from\n`BaseFileLock`, not `MarkerSoftFileLock`. Code copied from the old text\nraised `AttributeError`. It",
+  "files": [
+   "src/filelock/_lease.py",
+   "src/filelock/_marker.py",
+   "src/filelock/_read_write.py",
+   "src/filelock/_strict.py"
+  ],
+  "parent": "47d435f9458a70da803001ebbd424ca03f1afe41",
+  "time": 1784229709,
+  "tests": [
+   "tests/test_marker_records.py",
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "9b7b3b14027a385f8c636b7ee2ecfd3d052bdca0",
+  "query": "reject non-finite lease duration in marker records (#670)\n_build_record parses a marker's lease duration with float(), which also\naccepts \"nan\" and \"inf\"; the following duration <= 0 guard lets both\nthrough, since neither compares as non-positive. A peer sharing the\nfilesystem that plants a lease marker carrying duration=nan is then read\nas a valid claim rather than a malformed one, so every contender raises\nLeaseSettingsMismatch (nan compares unequal to any configured duration)\nand the stale marker is never reclaimed, wedging acquisition on that\npath. Rejecting a non-finite duration lets such a marker fall through to\nthe malformed path and self-heal, the same way an out-of-range pid\nalready does.\n\n---------",
+  "files": [
+   "src/filelock/_marker.py"
+  ],
+  "parent": "cfafd70e9118ded6bda9d643ebbedfff12ae46f2",
+  "time": 1784220348,
+  "tests": [
+   "tests/test_marker_records.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "cfafd70e9118ded6bda9d643ebbedfff12ae46f2",
+  "query": "Match fork-reset protocol on the class object (#671)\nty 0.0.60 turned `main` red with no code change to blame:\n\n```\nsrc/filelock/_read_write.py:276:30: error[invalid-argument-type] Argument to function `_register_fork_class` is incorrect: Expected `type[_ForkResettableClass]`, found `type[Self@__init_subclass__]`\nsrc/filelock/_read_write.py:770:22: error[invalid-argument-type] Argument to function `_register_fork_class` is incorrect: Expected `type[_ForkResettableClass]`, found `<class 'ReadWriteLock'>`\n```\n\nThe check is correct. `_ForkResettableClass` declared\n`_reset_class_after_fork` as a `classmethod`, so a\n`type[_ForkResettableClass]` bound demands that *instances* carry the\nmethod. `ReadWriteLock` gets it from `_ReadWriteLockMeta` instead, so\nthe class object has it and instances do not. `BaseFileLock` satisfied\nthe old bound only because it declares a real classmethod.\n\nDeclare the protocol as a plain method and match the class object\nagainst it directly, dropping the `type[...]` wrapper at each use. The\nregistry only ever calls `cls._reset_class_after_fork()`, so nothing\nneeded the `type[...]` bound.\n\nThe protocol lives under `TYPE_CHECKING` and the change is\nannotation-onl",
+  "files": [
+   "src/filelock/_api.py"
+  ],
+  "parent": "e4c0eb3d3139bba28daeedc42ee1c7686a98d7bd",
+  "time": 1784219699,
+  "tests": [],
+  "repo": "filelock"
+ },
+ {
+  "sha": "e4c0eb3d3139bba28daeedc42ee1c7686a98d7bd",
+  "query": "\ud83d\udc1b fix: tolerate NFSv3 stale handle in strict claim read (#669)\n## Symptom\n\nThe `\ud83d\uddc4\ufe0f NFS mutual exclusion` CI job fails on **NFSv3** while\n`StrictSoftFileLock` reads a peer's `intent-*.claim`:\n\n```\nStrictSoftFileLock   FAIL  held=300/400 overlaps=0\n  SoftFileLockProtocolError: Invalid strict soft-lock state at /mnt/nfs3b/...: claim 'intent-v1-\u2026.claim': cannot read claim: \u2026\n```\n\n`overlaps=0` throughout \u2014 mutual exclusion is never violated;\nacquisition just **aborts**. The same test passes on NFSv4.2, SMB, and\nlocal filesystems.\n\n## Root cause\n\nThe strict lock is a hard-link bakery/doorway: a contender publishes an\n`intent-*` claim, and once it promotes to `held-*` it unlinks its own\n`intent-*` (`_strict.py`, step 5). A concurrent contender scans the\nclaim directory and reads every claim it lists.\n\nOn NFSv3 with `nosharecache`, each mount holds an independent\nattribute/dentry cache, and the client only drops a cached positive\n`LOOKUP` after it observes a change in the parent directory's mtime. So\na scanner that already resolved the peer's `intent-*` name still holds a\n**cached filehandle** for it. When the peer unlinks that file, the\nscanner's `lstat`/`open` reuses the now-stale fileha",
+  "files": [
+   "src/filelock/_strict.py"
+  ],
+  "parent": "d0450d5a32962be1cc2419495392beb90891dbaf",
+  "time": 1784216776,
+  "tests": [
+   "tests/test_strict_soft_failures.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "5f2d6639c652a87cfb081bc4b5e05485a76aa675",
+  "query": "\ud83d\udc77 ci(matrix): add SMB, capability, and matrix docs (#665)\nThis finishes the cross-platform matrix issue 642 tracks, on top of the\nperformance suite that already landed.\n\nTwo capability jobs verify the fallbacks the library documents but never\nexercised in CI. `tasks/capability` holds a `sitecustomize` that hides\none module named by `FILELOCK_BLOCK_MODULE`, using a `None` entry in\n`sys.modules` so it works for a builtin already cached at startup\n(`fcntl`) as well as a first-time import (`sqlite3`). One job hides\n`fcntl` and confirms `FileLock` falls back to the soft lock; the other\nhides `sqlite3` and confirms `ReadWriteLock` becomes `None`. Each then\nruns the lost-update verifier to show mutual exclusion still holds in\nthe degraded build.\n\nThe network-filesystem lanes verify a genuine multi-client case, not one\nclient against one server. Each export is mounted twice with\n`nosharecache`, so the two mounts are independent client caches over one\nserver; the verifier spreads its eight contending processes across both\nand checks a shared counter for lost updates. NFS is verified for v4 and\nv3 across the native, soft, and strict locks. SMB is verified for the\nnative and soft locks; `Stri",
+  "files": [
+   "src/filelock/_api.py"
+  ],
+  "parent": "2345750ae0ee346c9fce9d9ba93cbb089963224c",
+  "time": 1784173012,
+  "tests": [
+   "tests/test_soft_lease.py",
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "9cbcbcc8611e188885ee1fe5301c91eef0b38958",
+  "query": "\ud83d\udd12 fix(soft): fail safe on transient heartbeat errors (#661)",
+  "files": [
+   "src/filelock/_identity.py",
+   "src/filelock/_lease.py",
+   "src/filelock/_soft_rw/_sync.py",
+   "src/filelock/_strict.py"
+  ],
+  "parent": "0f86a94a6b3d7212f3988efbb79e8a191ed6dfbd",
+  "time": 1784121491,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_sync.py",
+   "tests/test_soft_lease.py",
+   "tests/test_strict_soft_failures.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "43277ac72c29adbd5df1944ab215d8405e7b7afe",
+  "query": "\ud83d\udc1b fix(sqlite): isolate forked connections (#657)\nSQLite forbids a process from using or closing a database connection\ninherited through `fork()`. Read-write locks kept one connection for the\nobject's lifetime, so a child could close its parent's handle during\ninterpreter shutdown and corrupt the database. Each outer acquisition\nnow owns its connection, and a forked child abandons inherited handles\naccording to [SQLite's fork\nguidance](https://sqlite.org/howtocorrupt.html#_carrying_an_open_database_connection_across_a_fork_).\nCloses #635.\n\nThe child rejects an active database by canonical path or inode until\n`exec()`. CPython 3.10 and 3.11 keep inherited base connections alive\nthrough a raw-reference escrow; later CPython versions use the guarded\nsubclass finalizer. The implementation follows the [CPython 3.10\n`_sqlite`\nlifecycle](https://github.com/python/cpython/blob/v3.10.20/Modules/_sqlite/connection.c)\nand [current CPython\nsource](https://github.com/python/cpython/blob/main/Modules/_sqlite/connection.c).\nA child forked from a SQLite callback waits for the call to leave\nSQLite, or exits with status 70 if an earlier audit hook prevents\ncoordination. Fork registration uses a reent",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_async_read_write.py",
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "3b1511281a775118f79ad29edbf82989c8c9e106",
+  "time": 1784043117,
+  "tests": [
+   "tests/conftest.py",
+   "tests/test_async_read_write.py",
+   "tests/test_async_read_write_cancellation.py",
+   "tests/test_read_write.py",
+   "tests/test_read_write_fork.py",
+   "tests/test_read_write_unit.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "fe8b46d4ed83639f2d5b7dea25c93dd785392c4d",
+  "query": "\ud83d\udc1b fix(soft): relinquish fd before close (#649)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_soft.py"
+  ],
+  "parent": "b2289d34fe4af73809d9d8e347dcdac12e4a38da",
+  "time": 1784014200,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "f300945a4ddae7d34993ca5843390fa1081f804d",
+  "query": "\ud83d\udc1b fix(descriptor): define unavailable behavior (#650)\nPython builds without `fcntl` selected the soft `FileLock` aliases but\nleft the public caller-owned descriptor helpers bound to an unavailable\nname. Blocking descriptor calls also accepted non-positive and\nnon-finite polling intervals, so invalid input could spin or fail after\na native lock attempt. [Issue\n#629](https://github.com/tox-dev/filelock/issues/629) records both\nportability gaps.\n\nWhen `fcntl` is unavailable, descriptor lock and unlock operations now\nraise\n[`OSError(errno.ENOSYS)`](https://docs.python.org/3/library/errno.html#errno.ENOSYS).\nBlocking calls reject non-finite or non-positive intervals before the\nfirst native attempt. Nonblocking calls retain one attempt and ignore\nthe interval; that path skips\n[`time.sleep()`](https://docs.python.org/3/library/time.html#time.sleep).\n\nValid intervals keep their current behavior, and `FileLock` plus\n`AsyncFileLock` continue to select soft implementations on builds\nwithout `fcntl`. Closes #629.",
+  "files": [
+   "src/filelock/_descriptor.py",
+   "src/filelock/_unix.py"
+  ],
+  "parent": "8ee8e6a96cf46ecb082c588a6424aead94a8b8a2",
+  "time": 1784001992,
+  "tests": [
+   "tests/test_filelock.py",
+   "tests/test_unix_fallback.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "8ee8e6a96cf46ecb082c588a6424aead94a8b8a2",
+  "query": "\ud83d\udc1b fix(api): detach grouped release errors (#648)\nGroup mode produced two leaves that were not siblings. The release leaf\nretained the body as implicit context. Extraction exposed the mismatch.\nRendering that leaf alone showed the body chain again. This closes\n[issue #631](https://github.com/tox-dev/filelock/issues/631).\n\nThe grouping helper removes the context only when it is the exact body\nexception. Explicit causes, tracebacks, group order and type, chain\nmode, single-failure behavior, and callback rollback retain their\nexisting contracts.",
+  "files": [
+   "src/filelock/_api.py"
+  ],
+  "parent": "059cca26ce3bde444411d5d3c0305eb9cc93748e",
+  "time": 1784001947,
+  "tests": [
+   "tests/conftest.py",
+   "tests/test_async_filelock.py",
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "059cca26ce3bde444411d5d3c0305eb9cc93748e",
+  "query": "\ud83d\udc1b fix(api): retain acquisition path identity (#647)\nRelease resolved a mutable parent symlink twice. If its target changed\nwhile held, the original registry record remained, and release could\ndelete a live holder's record at the new target. A finite or nonblocking\nacquisition that raised could also delete its peer's record. This closes\n[issue #632](https://github.com/tox-dev/filelock/issues/632).\n\nThe lock context now stores the path identity owned by the first\nphysical acquisition. Recursive acquisition preserves it, while final\nrelease, forced release, and rollback clear only that identity. Backend\npaths and singleton construction retain their existing behavior, and\nUnix release avoids a second `realpath()` lookup.",
+  "files": [
+   "src/filelock/_api.py"
+  ],
+  "parent": "b954ebe5be1f70e83f1e5ff5218dc499e66478c7",
+  "time": 1784001927,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "b954ebe5be1f70e83f1e5ff5218dc499e66478c7",
+  "query": "\ud83d\udc1b fix(api): reject dropped lock options (#646)\nFilelock discarded non-default safety options when a subclass narrowed\nits `__init__` signature, and subclasses with `**kwargs` did not receive\nbase lock options. Construction returned an instance whose behavior\ndiffered from the requested policy. This closes [issue\n#628](https://github.com/tox-dev/filelock/issues/628).\n\nFilelock now forwards all options to keyword-capable subclasses and\nrejects unsupported non-default options for narrow constructors. A weak,\nlocked per-subclass signature cache preserves dynamic class reclamation\nand cuts repeated construction from 28.3 \u00b5s to 2.31 \u00b5s on Python 3.14.6.",
+  "files": [
+   "src/filelock/_api.py"
+  ],
+  "parent": "a9b30673b36765b0be15b6db40f18e165682b76e",
+  "time": 1784001892,
+  "tests": [
+   "tests/test_subclass_options.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "a9b30673b36765b0be15b6db40f18e165682b76e",
+  "query": "\ud83d\udc1b fix(win32): capture process probe errors (#645)\nWindows `SoftFileLock` process probes read `GetLastError()` through a\nplain ctypes loader. Another ctypes call could overwrite the thread\nerror after `OpenProcess` failed, causing filelock to classify a dead\nPID as live. This closes [issue\n#630](https://github.com/tox-dev/filelock/issues/630).\n\nFilelock now binds kernel32 with `use_last_error=True`, declares each\nfunction signature, and reads `ctypes.get_last_error()` after a failed\nprobe. Access-denied and unverifiable probes continue to treat the\nrecorded holder as live.",
+  "files": [
+   "src/filelock/_soft.py"
+  ],
+  "parent": "f093ee0c19d7f2d41e9462fb7620b333197a9578",
+  "time": 1784001869,
+  "tests": [
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "f093ee0c19d7f2d41e9462fb7620b333197a9578",
+  "query": "\ud83d\udc1b fix(api): validate lifetime values (#644)\nFilelock accepted negative and non-finite `lifetime` values during\nconstruction. Invalid comparisons in stale breaking could then allow two\n`SoftFileLock` holders for one path. This closes [issue\n#627](https://github.com/tox-dev/filelock/issues/627).\n\nFilelock now validates constructor and setter input through one boundary\nbefore singleton lookup or backend handling. Valid native lifetimes keep\ntheir warning-and-ignore behavior; `None` and finite non-negative values\nremain compatible.",
+  "files": [
+   "src/filelock/_api.py"
+  ],
+  "parent": "e3dee5572c1d59d40ef34f3ed5b2fd4f7f301dad",
+  "time": 1784001854,
+  "tests": [
+   "tests/test_lifetime_validation.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "ea78a44faf51214f612a5e5a390f810c7b6a60c3",
+  "query": "\ud83d\udd27 build(release): towncrier changelog pipeline, backfill, and docs (#626)\nReleases 3.29.5, 3.29.6, and 3.29.7 shipped to PyPI with no changelog\nentries. The `release` job that writes `docs/changelog.rst` only runs on\n`workflow_dispatch`, while the `publish` job runs on any tag push, so a\ntag pushed by hand publishes and cuts a GitHub release while nothing\nupdates the changelog. \ud83d\udd12 This PR adopts a fragment-based pipeline that\ncloses that hole and backfills the missing history.\n\nEach PR now drops a `docs/changelog/<pr>.<type>.rst` news fragment\n(types `breaking`, `feature`, `bugfix`, `doc`, `packaging`), and a CI\ngate fails any non-bot PR that lacks one. A `prepare-release` workflow\nfolds the fragments into `docs/changelog.rst` with towncrier, commits,\nand tags; the `publish` job then refuses to release a version the\nchangelog does not document, so a hand-pushed tag can no longer reach\nPyPI un-changelogged. Through `sphinxcontrib-towncrier` the built docs\nrender the pending fragments as an `Unreleased` section, so the latest\ndocumentation shows what is coming. This PR drops the GitHub-API\nchangelog generator in `tasks/changelog.py`, reconstructs the 3.29.5\nthrough 3.29.7 sections fro",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_descriptor.py",
+   "src/filelock/_windows.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "ec3abb591925acd6db84f32995284129fe57aa9e",
+  "time": 1783991110,
+  "tests": [],
+  "repo": "filelock"
+ },
+ {
+  "sha": "e40115d85ae2c877711f3e295e8db8af963bcd2a",
+  "query": "\u2728 feat: add lock_descriptor for a caller-owned descriptor (#620)\nCallers that already hold an open descriptor, for example one shared\nacross a fork or handed in by a framework, had no way to take filelock's\nnative OS lock on it without going through a path and letting `FileLock`\nopen, truncate, and unlink for them. This adds `lock_descriptor(fd, *,\nblocking=True, poll_interval=0.05)` and `unlock_descriptor(fd)`, a\nminimal adapter that locks the descriptor and nothing else: it never\nopens, closes, truncates, unlinks, chmods, canonicalizes, or falls back,\nand the caller owns the descriptor before, during, and after.\n\nTo make the two APIs contend on the *same* lock, each native backend now\nexposes one nonblocking lock attempt and one unlock, and both `FileLock`\nand the descriptor functions call them. On Unix that is `flock(LOCK_EX |\nLOCK_NB)` classifying `EACCES`/`EAGAIN`/`EWOULDBLOCK` as contention. On\nWindows it replaces `msvcrt.locking` with `LockFileEx`/`UnlockFileEx` on\nthe handle from `msvcrt.get_osfhandle`, locking one byte at offset 0. \ud83d\udd12\n`msvcrt.locking` locks relative to the descriptor's *current file\nposition*, so a metadata write or seek between lock and unlock could\ntarget",
+  "files": [
+   "src/filelock/__init__.py",
+   "src/filelock/_descriptor.py",
+   "src/filelock/_unix.py",
+   "src/filelock/_windows.py"
+  ],
+  "parent": "125ce618abd6c06fb76324d23803f2facb8466b7",
+  "time": 1783982498,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "125ce618abd6c06fb76324d23803f2facb8466b7",
+  "query": "\u2728 feat(unix): add fallback_to_soft opt-out for native locks (#622)\nWhen a filesystem reports that it does not implement `flock` (an\n`ENOSYS` error, seen on some network and container mounts),\n`UnixFileLock` quietly rewrites itself into a `SoftFileLock` and locks\nby file existence instead. That trade is right for many callers, but a\nprocess that relies on kernel-enforced mutual exclusion, for example to\nguard a shared device or a cross-user resource, was downgraded to\nadvisory existence locking with no warning it could act on and no way to\nrefuse. Issue #603 asks for that refusal.\n\nThis adds a `fallback_to_soft` argument, defaulting to `True` so\nexisting behavior is unchanged. With `False`, an `ENOSYS` from `flock`\npropagates: the native descriptor closes, the lock class is not swapped,\nno pathname is unlinked, and no fallback warning fires, so the caller\nsees the real error and can decide for itself. \ud83d\udd12 Only `ENOSYS` is\ntreated this way \u2014 permission errors, invalid paths, and other `OSError`\nvalues keep their original meaning, since `ENOSYS` alone means the\noperation is unimplemented rather than that it failed. The argument\nthreads through the base context, the singleton identity ch",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_unix.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "5181337dce88c921578a32b77fdd0a3b7d083867",
+  "time": 1783982124,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "5181337dce88c921578a32b77fdd0a3b7d083867",
+  "query": "\ud83d\udc1b fix(api): canonicalize singleton keys without following a final symlink (#621)\nTwo spellings of one lock path could produce two `is_singleton`\ninstances. The singleton cache keyed on the raw string a caller passed,\nwhile the deadlock registry keyed on `realpath` of the whole path, so\n`FileLock(\"a\", is_singleton=True)` and `FileLock(\"/abs/a\",\nis_singleton=True)` cached separately and their reentrant acquire then\ntripped the cross-instance deadlock check. Registry insertion, deadlock\ndetection, and registry removal each need one canonical key. Issue #599\nreports this.\n\nThe unsafe part of resolving it is `realpath` on the *whole* path: it\nfollows a final symlink, and the path-safety work deliberately rejects a\nfinal symlink as a lock target, so a key that resolved that link would\nalias the rejected path with its target and make the registry identity\ndiffer from what the backend actually locks. The fix resolves only the\nparent directory and re-appends the literal final component, through one\n`_canonical` helper now shared by the cache, the registry, and removal.\nEquivalent spellings \u2014 relative, absolute, `./`, or a symlinked parent\ndirectory \u2014 collapse to one key, while a final symli",
+  "files": [
+   "src/filelock/_api.py"
+  ],
+  "parent": "2208ec081df7b03d34f18be3278401c771d783dc",
+  "time": 1783980578,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "9df23fd15f5f37fdadb7bb46efb7891cdc795886",
+  "query": "\u2728 feat(api): add context_error_policy for dual context failures (#618)",
+  "files": [
+   "src/filelock/__init__.py",
+   "src/filelock/_api.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "94a80aa72b07bf810e5e7fed4b89eed137e8a9f9",
+  "time": 1783974955,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "94a80aa72b07bf810e5e7fed4b89eed137e8a9f9",
+  "query": "\ud83d\udc1b fix(windows): open the lock file through NtCreateFile (#617)",
+  "files": [
+   "src/filelock/_windows.py"
+  ],
+  "parent": "c057370960dad7ab458d8dfb58790a93d1159dd7",
+  "time": 1783968875,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "c057370960dad7ab458d8dfb58790a93d1159dd7",
+  "query": "\ud83d\udc1b fix(soft): make marker writes and cleanup transactional (#614)",
+  "files": [
+   "src/filelock/_soft.py",
+   "src/filelock/_soft_rw/_sync.py",
+   "src/filelock/_util.py"
+  ],
+  "parent": "87f6037269db7bce72870d141cce971c8d257838",
+  "time": 1783967199,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_sync.py",
+   "tests/test_async_filelock.py",
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "87f6037269db7bce72870d141cce971c8d257838",
+  "query": "\ud83d\udc1b fix(api): make native lock release transactional (#615)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_unix.py",
+   "src/filelock/_windows.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "61f9ecc460edfd0014e630e2011e701e19d1db60",
+  "time": 1783966179,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "6bd267ab224c9174545aa78e1d6d5a5e07a07c0a",
+  "query": "\ud83d\udc1b fix(windows): bind reparse-point check to the locked handle (#596)",
+  "files": [
+   "src/filelock/_windows.py"
+  ],
+  "parent": "43566b1362ead1655464dca09c6b1c4318a3b665",
+  "time": 1783961444,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "36eded294adff848ff7343b7384bcbc6862c7a22",
+  "query": "soft: evict a non-regular lock file without reading it (#597)\n_read_lock_file reads the soft lock file straight after opening it,\nwithout first checking it is a regular file. A same-uid peer can plant a\nfifo at the lock path with a writer attached, so the non-blocking read\nraises EAGAIN, which stale detection's suppress() quietly swallows; the\nfile is then never broken and acquire just wedges until timeout (an\nempty non-blocking fifo read also raises EAGAIN on FreeBSD even without\na writer). This mirrors the guard added to the soft read/write marker in\n#588: fstat first, and when the path is not a regular file report it as\na malformed lock with its mtime and inode so the usual age-based\neviction clears it rather than reading from it.",
+  "files": [
+   "src/filelock/_soft.py"
+  ],
+  "parent": "ffed0a8b4e9f51a7f09174f781edba075bd78495",
+  "time": 1783924381,
+  "tests": [
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "ffed0a8b4e9f51a7f09174f781edba075bd78495",
+  "query": "\ud83d\udc1b fix(unix): don't mutate lock file before acquiring flock (#594)\nEach `UnixFileLock` acquisition attempt opened the lock file with\n`O_TRUNC` and applied `fchmod` before it took the `flock`, as reported\nin #591. A process that never acquired the lock could therefore erase\nthe current holder's lock-file contents and change its mode, which\nmatters when callers store PID or diagnostic data in the file or treat\nan explicit mode as part of the lock-file policy.\n\nDropping `O_TRUNC` is safe because the native backend never writes to\nthe lock file, and the explicit-mode `fchmod` moves into the\npost-`flock` success branch next to the existing `st_nlink` check. A\ncontender that loses the race now closes its descriptor without touching\nthe holder's file.\n\nSuccessful acquisition still creates the file with the requested mode\nand normalizes it afterward, so the observable outcome for the winner is\nunchanged.\n\nFixes #591.",
+  "files": [
+   "src/filelock/_unix.py"
+  ],
+  "parent": "13678f67cff251d6828359dd38e56980cda6b174",
+  "time": 1783924371,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "13678f67cff251d6828359dd38e56980cda6b174",
+  "query": "\ud83d\udc1b fix(api): ignore lifetime on native OS locks (#593)\nSetting a non-`None` `lifetime` on a native `FileLock` could break\nmutual exclusion, as reported in #590. When the lock file's modification\ntime aged past the configured lifetime, a waiter would rename and unlink\nthe path and then create and lock a fresh inode, while the original\nprocess still held its `flock`/`msvcrt` lock on the old inode. Two\nprocesses then believed they held the same lock. The inode recheck in\n`break_lock_file` guards against replacing a different file mid-break,\nbut it cannot prove the inode is not currently locked by a live holder.\n\n`lifetime` is a deliberate age-based lease: a lock file older than\n`lifetime` is broken even while its holder is alive. That is safe only\nfor existence locks, where breaking means unlinking a pathname the\nprotocol already treats as reclaimable; a native kernel lock cannot be\nrevoked through the pathname at all. This adds a `_lifetime_supported`\ncapability flag that only `SoftFileLock` sets, and routes every\n`lifetime` through a resolver that drops it for locks which cannot honor\nit. A native lock now warns and ignores a non-`None` `lifetime`, both at\nconstruction and through th",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_soft.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "bc0359e6e4511582140286042eb29cd52292f6f2",
+  "time": 1783924363,
+  "tests": [
+   "tests/test_lock_expiry.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "1efb8932c08789deb08ad93a91d8996cc36bb9cc",
+  "query": "_util: drop the dead st_mtime=0 short-circuit in raise_on_not_writable_file (#589)",
+  "files": [
+   "src/filelock/_util.py"
+  ],
+  "parent": "3547d58a293651fcf6cf8544b0002e6d7b357332",
+  "time": 1783489001,
+  "tests": [
+   "tests/test_filelock.py",
+   "tests/test_util.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "3547d58a293651fcf6cf8544b0002e6d7b357332",
+  "query": "soft_rw: evict a non-regular write marker without reading it (#588)",
+  "files": [
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "616400e382cdc9cc8c95823014e4d2d61a70095c",
+  "time": 1783456264,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_sync.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "616400e382cdc9cc8c95823014e4d2d61a70095c",
+  "query": "asyncio: detect cross-instance reentrant deadlocks before the poll loop (#586)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "f8b0e9341cba0cc12eacf50605f290123f33ca32",
+  "time": 1783443148,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_filelock.py",
+   "tests/test_self_deadlock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "b68be65b941836dce63cba2cf844dc55935ca8ba",
+  "query": "_util: drop the dead st_mtime=0 short-circuit in raise_on_not_writable_file (#582)\nraise_on_not_writable_file guarded its writability and is-dir checks\nbehind `if file_stat.st_mtime != 0`, on the theory that an all-zero stat\nstruct meant the caller's stat call had failed in a way the OS could not\nreport (see the original commit c9b6d90, \"Raise when trying to acquire\nin R/O or missing folder\").\n\nThe guard was useful on the very old NFS / Linux combinations it was\nwritten against. On every Python release filelock supports today the\nresult of `os.lstat` is well-defined and never returns an all-zero\nstruct for a file that exists, so the guard has been dead code for a\nlong time \u2014 and worse, it silences both checks whenever a caller (or a\ntest, or a tool that resets mtime to 0 for unrelated reasons) explicitly\nsets the mtime to 0. The bug only mattered in practice when the lock\npath was a read-only file or a directory: the check would skip both\nguards, the caller's subsequent `os.open` would succeed on non-Windows,\nand the acquire path would either take a lock on a file nothing else can\nwrite to or block forever waiting for an `os.open` that cannot succeed.\n\n`SoftFileLock` with its `EEXI",
+  "files": [
+   "src/filelock/_util.py"
+  ],
+  "parent": "a833dd961e4a1ee569e42c10ca305cd088e14c1b",
+  "time": 1783379032,
+  "tests": [
+   "tests/test_filelock.py",
+   "tests/test_util.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "a833dd961e4a1ee569e42c10ca305cd088e14c1b",
+  "query": "serialise singleton construction in FileLockMeta (#581)\nFileLockMeta.__call__ reads and writes its singleton cache without a\nlock, so two threads constructing the same is_singleton=True lock for a\nfresh path both miss the cache and each build their own instance. That\nquietly breaks the singleton guarantee callers lean on for reentrant\nlocking across instances, so a later reentrant acquire on what should be\nthe same lock can hit the deadlock check in acquire(), and the\nconcurrent writes to the shared WeakValueDictionary are a race in their\nown right. ReadWriteLock and SoftReadWriteLock already take their\n_instances_lock around the get-or-create, so this brings the base\nmetaclass in line.\n\n---------",
+  "files": [
+   "src/filelock/_api.py"
+  ],
+  "parent": "bb2f884c275491222f620b8306d9b9bbc4f406bf",
+  "time": 1783378938,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "be562277636140c26578a98a2a487fdb6f446ee6",
+  "query": "lifetime: reject negative, non-numeric, and bool values at the setter (#573)",
+  "files": [
+   "src/filelock/_api.py"
+  ],
+  "parent": "1f6cde4ab93d30dfe9867d462e3e1055aaba01c5",
+  "time": 1783050520,
+  "tests": [
+   "tests/test_lock_expiry.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "1f6cde4ab93d30dfe9867d462e3e1055aaba01c5",
+  "query": "roll back a read acquire's open transaction when its SELECT fails (#575)",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "c76dee6674011e8ba28a5b2e3285af4a738e4109",
+  "time": 1783050505,
+  "tests": [
+   "tests/test_read_write_unit.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "ea594a5cbca43cec92d62f740a8e510a7db0ceed",
+  "query": "Keep Unix lock files after release (#577)\n## Problem\n\nSince `03b0ab7` (`feat(unix): delete lock file on release`),\n`UnixFileLock._release()` unlinks the path before unlocking and closing\nthe fd. That lets a process that already opened the old inode keep\nwaiting on that deleted file while another process recreates the\nfilename and locks a new inode, so both can believe they hold the same\nlock.\n\nFixes #574.\n\n## Solution\n\n- stop unlinking the Unix lock file on release\n- keep the Unix-specific expectations aligned with the persistent-path\nbehavior\n- add a regression that proves a waiter fd cannot acquire a different\ninode after another lock instance reacquires the same path\n\n## Testing\n\n- `.venv-ci/bin/python -m pytest tests/test_filelock.py\ntests/test_unix_fallback.py tests/test_self_deadlock.py -q`\n- `.venv-ci/bin/python -m ruff check src/filelock/_unix.py\ntests/test_filelock.py tests/test_unix_fallback.py\ntests/test_self_deadlock.py`\n- `.venv-ci/bin/python -m ruff format --check src/filelock/_unix.py\ntests/test_filelock.py tests/test_unix_fallback.py\ntests/test_self_deadlock.py`",
+  "files": [
+   "src/filelock/_unix.py"
+  ],
+  "parent": "7595a7b48738642ace65a8fbe54bc03ae4317708",
+  "time": 1783027670,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "7595a7b48738642ace65a8fbe54bc03ae4317708",
+  "query": "use a private break name in break_lock_file (#576)\nbreak_lock_file renames a stale lock aside before re-checking and\nunlinking it, but the aside name is a fixed `<lock>.break.<pid>`. Two\nbreakers in the same process share that name (a thread pool where each\nworker holds its own lock instance with a lifetime, all contending on\none expired lock), so a second break can rename a freshly recreated live\nlock onto that path in the small window between the re-verify lstat and\nthe unlink, and the first breaker then deletes a live lock the inode\ncheck just approved, letting a second holder in. The soft read/write\nmarker break already appends a random token to its aside name for\nexactly this reason; this makes break_lock_file do the same so no peer\ncan target our break path.",
+  "files": [
+   "src/filelock/_util.py"
+  ],
+  "parent": "0b707fe1a7edf5f5e421d2e0c63acd82017011d4",
+  "time": 1783027665,
+  "tests": [
+   "tests/test_util.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "22ecd6a51dacfad30a96d62f291d2707dccf4efb",
+  "query": "don't complete a writer acquire on a peer's reclaimed marker (#571)\nthe writer acquire is two-phase, and in phase 2 (waiting for readers to\ndrain) it refreshes the .write marker on every scan. if the writer is\npaused longer than stale_threshold a peer can evict that now-stale\nmarker and reclaim the slot with its own token, but phase 2 carried on\ntouching whatever sat at the path and reported success once the readers\nhad gone, so the original writer would finish its acquire on top of the\npeer's live marker and two writers could end up believing they hold the\nexclusive lock at the same time. this re-checks that the marker still\ncarries our token before refreshing it, the same identity check the\nheartbeat refresh and the release path already rely on, and re-claims\nthe slot (waiting behind the peer when it currently holds .write)\ninstead of trusting a foreign marker. the regression test drives the\neviction mid phase-2 and asserts the acquire no longer completes on a\nstranger's marker.",
+  "files": [
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "70ecdb27fedb590ffdb44722c71355d99644148d",
+  "time": 1782755651,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_sync.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "022394c34bb61271a813c038cf11b7e886b8123c",
+  "query": "don't follow symlinks in raise_on_not_writable_file (#567)\nraise_on_not_writable_file is the pre-acquire writability/exists gate\nused by SoftFileLock and WindowsFileLock, and it still uses os.stat\nwhich follows symlinks. If a hostile process plants a symlink at the\nlock path, the check inspects the link target rather than the lock path\nitself, so a symlink to a directory raises IsADirectoryError and a\nsymlink to a read-only file raises PermissionError, turning a normal\ncontended acquire into a misleading hard failure and leaking whether\narbitrary target paths are writable to the caller. The actual open\nalready uses O_NOFOLLOW and refuses a symlinked lock file, and every\nother lock-path op here (the O_NOFOLLOW reads, the lstat in\nbreak_lock_file and the lifetime check) already declines to follow\nsymlinks, so this precheck was the odd one out. Switching it to os.lstat\nreads the link itself; behaviour is unchanged for ordinary lock files,\nand a real read-only file or directory is still rejected.",
+  "files": [
+   "src/filelock/_util.py"
+  ],
+  "parent": "64f0c29219228c46bfa77e3ae8c5f84b6d156a9f",
+  "time": 1782029665,
+  "tests": [
+   "tests/test_util.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "64f0c29219228c46bfa77e3ae8c5f84b6d156a9f",
+  "query": "only unlink the writer marker on release if it is still ours (#566)",
+  "files": [
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "2e20c757801802dcff40c728116c960aabea8a4d",
+  "time": 1781848581,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_sync.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "2e20c757801802dcff40c728116c960aabea8a4d",
+  "query": "don't follow symlinks when refreshing soft read/write lock markers (#565)",
+  "files": [
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "65c3b65ce4d1f500ebcb2b4e2a789a120cd2c378",
+  "time": 1781639534,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_sync.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "897930fb4c10f5070e91e4ae95692bcae151df49",
+  "query": "serialise read/write release rollback against a concurrent acquire (#563)\nReadWriteLock.release() rolls back the transaction on the shared sqlite3\nconnection outside _transaction_lock, even though acquire() runs its own\nBEGIN under that lock. Once release has put lock_level back to 0 inside\nthe internal lock but has not yet rolled back, another thread acquiring\non the same instance sees the level at 0, takes _transaction_lock and\nissues BEGIN against the connection whose transaction is still open,\nwhich raises \"cannot start a transaction within a transaction\"\n(re-raised, since it is not a \"database is locked\" timeout); in the\nreverse ordering the rollback instead ends the new holder's freshly\nstarted transaction and quietly drops the database lock while it still\nthinks it holds it. The added test parks the rollback with the level\nalready at 0 and shows the racing acquirer now waits rather than\nerroring. Wrapping the rollback in _transaction_lock keeps it serialised\nagainst acquire the same way the rest of the transaction work already\nis.\n\n---------",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "f3c11c0b757205631fe121720c75f4c84ecabc09",
+  "time": 1781534575,
+  "tests": [
+   "tests/test_read_write_unit.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "5d663ee178d6affb86d3bb96486d5370bf86cb08",
+  "query": "keep the read/write heartbeat alive on a transient touch error (#562)\nSoftReadWriteLock._refresh_marker only catches FileNotFoundError around\nits heartbeat touch, so a transient ESTALE or EIO (routine on the\nNFS-style filesystems this lock is meant for) escapes as an unhandled\nOSError and kills the heartbeat thread without ever setting\nheartbeat_stop. The holder still believes it holds the lock while the\nmarker stops being refreshed, so it goes stale, a peer evicts it and\nacquires, and two processes end up holding conflicting locks. The\nwriter-drain touch in readers_drained_touching already wraps the same\ncall in suppress(OSError), so this just brings the heartbeat into line:\na transient touch error is swallowed and retried on the next tick, since\nthe read just above has already confirmed the marker is still ours and a\ngenuinely vanished marker is caught by the next iteration's\n_read_marker.\n\n---------",
+  "files": [
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "406d0a25b01c2a371c018a1c3006397c49360c22",
+  "time": 1781365734,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_sync.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "406d0a25b01c2a371c018a1c3006397c49360c22",
+  "query": "verify inode in break_lock_file before unlinking a stale lock (#561)\nbreak_lock_file renames a lock it judged stale aside and then re-checks\nonly the modification time before unlinking it, but on a filesystem with\ncoarse mtime granularity like nfs or fat a peer can break and recreate\nthe lock within the same second, so the live recreation carries the same\nmtime the waiter saw and gets unlinked, letting a second process acquire\nit. the sibling marker break in _soft_rw already re-verifies the marker\ntoken for exactly this reason, so this captures the inode at the stale\ndecision and aborts the break when the renamed file's inode no longer\nmatches. i added a regression test that recreates the lock with a fresh\ninode under an identical mtime, which unlinks the live file before this\nchange and leaves it untouched after.",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_soft.py",
+   "src/filelock/_util.py"
+  ],
+  "parent": "85e73d7f0575e30a3d94a00452255e381c7b8eb3",
+  "time": 1781189230,
+  "tests": [
+   "tests/test_util.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "7a8f74a904cf7d98b6baf24eb37175d128a5f818",
+  "query": "validate pid range in _parse_lock_holder (#556)\na soft lock file lives in a shared directory that a same-uid or\ncross-host peer can write, and _parse_lock_holder turns its first line\ninto a pid with int() but never checks the range, unlike\n_parse_marker_bytes which already rejects anything outside 1..2**31-1. a\nholder line of 0 or -1 parses fine, so _is_process_alive ends up calling\nos.kill(0, 0) or os.kill(-1, 0), and those probe the caller's own\nprocess group rather than a real holder and report success, so a\nlong-dead lock reads as still held and is never reclaimed. a pid too\nlarge for the C pid_t is worse: os.kill raises OverflowError, which is\nneither OSError nor ValueError, so it slips past the suppress() guard\nand aborts acquire() instead of letting the malformed lock self-heal.\n\nthe fix range-checks the parsed pid against the same window the marker\nparser uses, so an out-of-range value is treated as an unparseable\nholder and self-heals after the age threshold like any other malformed\nfile. added a regression covering 0, -1 and an oversized pid.\n\n---------",
+  "files": [
+   "src/filelock/_soft.py"
+  ],
+  "parent": "d1d49a0b232a6d904ff29b22213834df75ffc59b",
+  "time": 1781111224,
+  "tests": [
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "2ff7c3cffc5d872a890783890fd6fd3b9fd27643",
+  "query": "check hostname in is_lock_held_by_us (#553)\nis_lock_held_by_us compares only the pid from the lock file against\nos.getpid() and ignores the hostname stored alongside it, so on a shared\nfilesystem where the same pid is live on two hosts a lock genuinely held\nby another node is reported as held by us, and a caller acting on that\nby releasing or breaking it can drop a lock another host still holds.\nthe lock file already records the hostname for exactly this\ndisambiguation and the stale-break path checks it, so this reads the\nholder through _parse_lock_holder and requires both the pid and the\nhostname to match before returning true. added a regression case to the\nexisting is_lock_held_by_us parametrisation covering a same-pid,\ndifferent-host file.",
+  "files": [
+   "src/filelock/_soft.py"
+  ],
+  "parent": "d244c6dc3aed46a9476b6e87b2ee5c1399c160e4",
+  "time": 1780940466,
+  "tests": [
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "150ba66c0a69406b436e1664b2f2543928785974",
+  "query": "open marker reads non-blocking to refuse attacker-placed fifo (#549)\n_read_marker in the soft read/write lock opens marker files with\nO_RDONLY | O_NOFOLLOW but no O_NONBLOCK, which is the same gap #548\nclosed in _soft._read_lock_file. I was going through the soft_rw markers\nafter that change and noticed O_NOFOLLOW only rejects a symlink, not a\nreal FIFO, so a non-cooperating same-UID process can pre-create a named\npipe at a predictable marker path like foo.lock.write and any peer that\nreads it during stale-break or slot-claim blocks forever on the open,\nall while holding the state SoftFileLock. Adding O_NONBLOCK makes the\nopen return at once so a hostile FIFO reads as a malformed marker and\ngets evicted like any other stale entry.\n\n---------",
+  "files": [
+   "src/filelock/_soft_rw/_sync.py"
+  ],
+  "parent": "438b6fe991411a104a01baa543a9466c73f1fc79",
+  "time": 1780582784,
+  "tests": [
+   "tests/soft_rw/test_soft_rw_sync.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "bfbfa76c1b5069a7af1cbcddafe22fbf3f1a1aae",
+  "query": "\ud83d\udc1b fix(soft): refuse to follow symlinks when reading the lock file (#548)",
+  "files": [
+   "src/filelock/_soft.py"
+  ],
+  "parent": "c51a72cb4913a1e451f892d238b81e39f4f64340",
+  "time": 1780499721,
+  "tests": [
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "cc05fd7f91030bc7f93c1467e3d7fbd3d401d624",
+  "query": "[pre-commit.ci] pre-commit autoupdate (#546)",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_read_write.py",
+   "src/filelock/_soft_rw/_sync.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "cb947e58c22d8f352abe8ae02078596eeb33fd2f",
+  "time": 1779906179,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "f9dd949b1976c9d124e9cd6b15102bfb8340ba4d",
+  "query": "chore: improve filelock maintenance path (#542)\nSummary:\n- Tighten typing and add an edge-case unit test for Timeout exception:\nensure Timeout.__reduce__ round-trips via pickle and that\nstr(Timeout(lock_file)) format is stable; add explicit return type\nannotations where missing in _error.py.\n- Keep the change narrow so it is straightforward to review.\n\nNotes:\n- I kept this scoped to the relevant implementation and tests.\n\n---------",
+  "files": [
+   "src/filelock/_error.py"
+  ],
+  "parent": "9200f1f53d924d6425cc663af03f9835bf53382a",
+  "time": 1779895416,
+  "tests": [
+   "tests/test_error.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "9200f1f53d924d6425cc663af03f9835bf53382a",
+  "query": "docs: clarify per-thread scope of FileLock configuration (#543)\nClarifies that when `thread_local=True` (the default for sync\n`FileLock`/ `SoftFileLock`), every field of the internal\n`FileLockContext` lives on `threading.local`, including the\nconfiguration values `poll_interval`, `timeout`, `blocking`, `mode`, and\n`lifetime` \u2014 not only the lock counter and file descriptor that the\nexisting docs name.\n\nUpdates:\n\n- `BaseFileLock.__init__` and `BaseAsyncFileLock.__init__` docstrings.\n- `docs/concepts.rst` \"Thread-local vs shared state\" section.\n- Two behaviour-pinning tests in `tests/test_filelock.py` covering\nsetter visibility under both `thread_local=True` and\n`thread_local=False`.\n\nNo behaviour change; documentation and tests only.\n\n## Test plan\n\n- [x] `tox run` / `pytest tests/` passes locally (440 passed, 25 skipped\non Python 3.12 / Linux).\n- [x] `pre-commit run --all-files` passes.\n- [x] New tests `test_thread_local_setter_visibility` and\n`test_non_thread_local_setter_visibility` pass for both `FileLock` and\n`SoftFileLock`.",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "9d8985fc953d1301a56a74bc58d8a6b580bce5fa",
+  "time": 1779508411,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "7d1f48ccef189397896e55e4121d0fa74edb3be2",
+  "query": "docs: fix API docs of `release()` (#540)\nA tiny follow-up for #408.",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "4cdda88070c6ceea5c10d8ad4dd9f43dbd8320d9",
+  "time": 1778859186,
+  "tests": [],
+  "repo": "filelock"
+ },
+ {
+  "sha": "e85d07281987e0855ba67c03dfdef342ec1097d5",
+  "query": "\u2728 feat(soft): enable stale lock detection on Windows (#534)",
+  "files": [
+   "src/filelock/_soft.py"
+  ],
+  "parent": "f5ee1712ced6916b2768812ee378183319339944",
+  "time": 1776613023,
+  "tests": [
+   "tests/test_lock_expiry.py",
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "f5ee1712ced6916b2768812ee378183319339944",
+  "query": "\ud83d\udc1b fix(async): use single-thread executor for lock consistency (#533)",
+  "files": [
+   "src/filelock/_async_read_write.py"
+  ],
+  "parent": "2a954588cdf462a786835eeb102240ce79fecc8b",
+  "time": 1776602333,
+  "tests": [],
+  "repo": "filelock"
+ },
+ {
+  "sha": "734c9f26e8107ad24886129fc68865f0b46cf71f",
+  "query": "\ud83d\udc1b fix(asyncio): add __exit__ to BaseAsyncFileLock and fix __del__ loop handling (#518)",
+  "files": [
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "c9f9cb4c63b69d1bcfbcf98fe7c8dc439f51d473",
+  "time": 1775697893,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_read_write_unit.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "f8a9849d63f256229d7c6481081c5df58f63e2ba",
+  "query": "\u2728 feat(soft): add PID inspection and lock breaking (#524)\nUsers migrating from the deprecated `lockfile` library's `PIDLockFile`\nneed equivalent functionality in filelock. `SoftFileLock` already writes\nthe PID and hostname to the lock file for stale lock detection, but\nthere was no public API to read that information or forcibly break a\nlock. This addresses #521.\n\n\u2728 Three new public members on `SoftFileLock`: a `pid` property that\nreads the lock holder's PID from the lock file, an `i_am_locking`\nproperty that checks whether the current process holds the lock, and a\n`break_lock()` method that unconditionally removes the lock file. These\nmap directly to the `PIDLockFile` API that users are familiar with,\nusing properties instead of methods where appropriate.\n\n\ud83d\udd27 The metaclass `__call__` return type was also changed from a concrete\n`BaseFileLock` to a `TypeVar` bound to the base class. This means\n`SoftFileLock(...)` is now correctly typed as returning `SoftFileLock`\nrather than `BaseFileLock`, which allows type checkers to see\nsubclass-specific attributes without casts. A [ty\nbug](https://github.com/astral-sh/ty/issues/3231) with `super()` in\nTypeVar-typed metaclass methods was discove",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_soft.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "fc53a83fa16c748b687e598f12540b876c642fce",
+  "time": 1775518046,
+  "tests": [
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "8cd6bd939cbbf7f6db63bc20cc7426ecc8a16eda",
+  "query": "\ud83d\udd12 ci(workflows): add zizmor security auditing (#517)\nGitHub Actions workflows were vulnerable to several security issues\nincluding template injection, credential exposure, and permission\nover-scoping. These vulnerabilities could allow attackers to execute\narbitrary code or access sensitive tokens.\n\nThis change adds `zizmor` as a pre-commit hook to continuously audit\nworkflow security and fixes all existing vulnerabilities. The fixes\ninclude pinning actions to commit hashes, moving secrets to dedicated\nenvironments, isolating GitHub context from shell execution, and\nrestricting permissions to the minimum required scope.\n\nAll workflows now pass security audit with zero findings. Future\nworkflow changes will be automatically checked before commit.",
+  "files": [
+   "src/filelock/__init__.py"
+  ],
+  "parent": "1127934e9eb628a126cf5bf462c2fb4f6f758392",
+  "time": 1774532760,
+  "tests": [
+   "tests/conftest.py",
+   "tests/test_read_write.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "42b740aa076e81332402a16244c7cea60ac78851",
+  "query": "\ud83d\udc1b fix(unix): suppress EIO on close in Docker bind mounts (#513)\nSince 3.20.4, releasing a `UnixFileLock` inside Docker on macOS with\nbind-mounted filesystems raises `OSError: [Errno 5] Input/output error`\non `os.close(fd)`. \ud83d\udc1b The root cause is the `unlink \u2192 flock unlock \u2192\nclose` sequence in `_release()`: some FUSE-backed bind-mount drivers\nreturn `EIO` when closing an fd whose directory entry was already\nremoved.\n\nThe `unlink` must stay before `unlock` to prevent a race where a\nconcurrent acquirer locks the old inode while a new file is created, so\nreordering is not an option. Instead, `os.close(fd)` is now wrapped in\n`suppress(OSError)`, matching the existing treatment of `unlink`. At\nthat point the lock is already released and POSIX guarantees the fd is\ninvalidated regardless of the `close` return value, so suppressing the\nerror is safe.\n\nFixes #512",
+  "files": [
+   "src/filelock/_unix.py"
+  ],
+  "parent": "d8b04b5018932f53b3d2743fadac507dd616af5c",
+  "time": 1773261755,
+  "tests": [
+   "tests/test_unix_fallback.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "7f2247d81bc8eab802821cd40437a61c40368d17",
+  "query": "\ud83d\udc1b fix(win): restore best-effort lock file cleanup on release (#511)\nVersion 3.25.0 introduced a regression on Windows where lock files were\nno longer cleaned up after release, leaving orphaned `.lock` files on\ndisk. \ud83d\uddd1\ufe0f Users upgrading from 3.18.0 reported that their single-threaded\napplications now leave persistent lock files, breaking the expected\nbehavior and diverging from how Unix platforms work (where lock files\nare cleaned up).\n\nThe regression came from PR #484, which removed the `unlink()` call to\nfix threading race conditions. While that fix correctly addressed\nmulti-threaded scenarios where Windows cannot delete files with open\nhandles, it sacrificed cleanup for the common single-threaded use case\nwhere deletion would succeed.\n\nThis fix restores opportunistic cleanup by attempting to unlink the lock\nfile after closing it, with errors suppressed via `suppress(OSError)`. \u2728\nIn single-threaded scenarios, the file deletes successfully and users\nget the expected behavior. In multi-threaded scenarios where other\nthreads hold handles, the deletion fails silently and the lock file\npersists, preserving the thread-safety guarantees from PR #484.\n\nThe test suite is updated to remove t",
+  "files": [
+   "src/filelock/_unix.py",
+   "src/filelock/_windows.py"
+  ],
+  "parent": "5ae1c4e36548fc0ff6e24a26cb4187b65f2cdccb",
+  "time": 1773085013,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "df2754eb4ea2e6e8b7d6fb54896d17163dcd2745",
+  "query": "\u2728 feat(async): add AsyncReadWriteLock (#506)\nThe library has `AsyncFileLock` for async file locking and\n`ReadWriteLock` for sync shared-read/exclusive-write locking, but no way\nto use read/write locks from async code. This was requested in #505.\n\nSince Python's `sqlite3` module has no async API, `AsyncReadWriteLock`\nwraps the existing `ReadWriteLock` and dispatches all blocking SQLite\noperations to a thread pool via `loop.run_in_executor()` \u2014 the same\npattern already used by `BaseAsyncFileLock`. \ud83d\udd04 The class uses\ncomposition rather than inheritance because `ReadWriteLock` has a\nfundamentally different hierarchy from `BaseFileLock`. All reentrancy,\nupgrade/downgrade, and singleton semantics are delegated to the inner\n`ReadWriteLock` instance.\n\nThe async context managers `read_lock()` and `write_lock()` mirror the\nsync API, and a custom executor can be passed for applications that need\ncontrol over the thread pool. \u2728 The Sphinx `PatchedPythonDomain` was\nextended to map internal stdlib paths\n(`asyncio.events.AbstractEventLoop`,\n`concurrent.futures._base.Executor`) to their public equivalents, which\nbenefits any future code using these types in documented signatures.\n\nCloses #505",
+  "files": [
+   "src/filelock/__init__.py",
+   "src/filelock/_async_read_write.py"
+  ],
+  "parent": "8a359c54746ae8252b27b0198c125b741908d88e",
+  "time": 1772377324,
+  "tests": [
+   "tests/test_async_read_write.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "721b37bcbdb4c431441fa8e5d9377cf9f0e059f2",
+  "query": "Fix ValueError in _acquire_transaction_lock when blocking=False with timeout (#498)\n* Fix ValueError in _acquire_transaction_lock when blocking=False with timeout\n\nthreading.Lock.acquire() raises ValueError when called with\nblocking=False and a timeout argument, since Python does not allow\nspecifying a timeout for a non-blocking call.\n\nHandle blocking=False as a separate branch that never passes a\ntimeout, regardless of the timeout parameter value.\n\n* Add test and fix lint for non-blocking with timeout\n\n---------",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "a960747d9e9efa069a91b020d4346a99fe9d2f62",
+  "time": 1771853983,
+  "tests": [
+   "tests/test_read_write_unit.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "a960747d9e9efa069a91b020d4346a99fe9d2f62",
+  "query": "Suppress ValueError in _try_break_stale_lock for corrupted lock files (#496)\nThe suppress(OSError) context manager doesn't catch ValueError, which\nis raised by int(pid_str) when the lock file content is corrupted or\ncontains non-numeric data on the PID line. This crashes the lock\nacquisition instead of gracefully skipping the stale lock check.\n\nA corrupted lock file should be treated the same as any other\nunreadable lock file \u2014 the stale lock check should be skipped\nand acquisition should proceed normally.",
+  "files": [
+   "src/filelock/_soft.py"
+  ],
+  "parent": "b34b3df34b8a6a6c7739483283ef40891d5ddbda",
+  "time": 1771642265,
+  "tests": [],
+  "repo": "filelock"
+ },
+ {
+  "sha": "e266937a96be84181c8e7464ad1f567b70cf99b6",
+  "query": "\ud83d\udc1b fix(unix): handle ENOENT race on FUSE/NFS during acquire (#495)\n* \ud83d\udc1b fix(unix): handle ENOENT race on FUSE/NFS during acquire\n\nOn FUSE/NFS, os.open(O_CREAT) is not atomic. Another\nprocess's unlink() in _release can remove the lock file\nbetween LOOKUP and CREATE, causing ENOENT. Catch this\nand return to let the retry loop handle the contention.\n\nFixes #494\n\n* test: add FUSE/NFS FileNotFoundError race test\n\nTest that FileNotFoundError during os.open(O_CREAT)\nis handled gracefully by the retry loop, simulating\nthe FUSE/NFS race condition from issue #494.",
+  "files": [
+   "src/filelock/_unix.py"
+  ],
+  "parent": "e65c3b836a90e09d27abfe3855bba4984b85a115",
+  "time": 1771462041,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "ab6b90e809ebd9187ee77ce09f97bd5dce102a39",
+  "query": "\ud83d\udc1b fix(rw): close sqlite3 cursors and skip SoftFileLock Windows race (#491)\nReadWriteLock._configure_and_begin creates cursors via\nConnection.execute() without closing them. On CPython refcounting\ndestroys them immediately, but on PyPy cursors accumulate until\nnon-deterministic GC collects them. If Connection.__del__ runs first\nand calls sqlite3_close, a later Statement.__del__ calls\nsqlite3_finalize on freed memory \u2014 segfault. Fix by chaining .close()\non every execute() call.\n\nSkip test_threaded_shared_lock_obj for SoftFileLock on Windows.\nSoftFileLock uses file-existence locking where unlink can silently fail\nunder heavy thread contention when an antivirus scanner or search\nindexer momentarily holds the handle after close(). This orphans the\nlock file with no recovery path since stale-lock detection is disabled\non Windows and PID-based detection cannot distinguish same-process\nthreads. This is the same known limitation already documented by the\nskip in test_threaded_lock_different_lock_obj.",
+  "files": [
+   "src/filelock/_read_write.py"
+  ],
+  "parent": "98b4ee96a46514beea08a2c90eca4ee5e1a4c5b2",
+  "time": 1771210155,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "abccdba2fb1532245625139f28dabf42b31a19a3",
+  "query": "\ud83d\udc1b fix(soft): resolve Windows deadlock and test race condition (#488)\nWindows SoftFileLock was deadlocking under high concurrency because file\nhandles aren't immediately released after close, causing EACCES/EPERM errors\nwhen threads try to unlink lock files. Added exponential backoff retry logic\n(1ms to 512ms) to allow the file system time to release handles.\n\nAlso fixed test_write_non_starvation flakiness on macOS pypy3.11 by signaling\nall readers to release instead of only the last one, eliminating dependency on\nchain propagation timing.",
+  "files": [
+   "src/filelock/_soft.py"
+  ],
+  "parent": "2de9380712d41617729d1cfabab13a4684861d3f",
+  "time": 1771192006,
+  "tests": [
+   "tests/test_filelock.py",
+   "tests/test_read_write.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "d429e18f159ae26432579d0394b0f6cd460d9f1f",
+  "query": "\u2728 feat(lock): add lifetime parameter for lock expiration (#68) (#486)\nStale lock files left behind by crashed processes can block other\nprocesses indefinitely. The new `lifetime` parameter lets callers\ndeclare the maximum age of a lock file before it is considered expired.\n\nOn each acquisition attempt the lock file's mtime is compared against\nthe configured lifetime. When expired, the file is atomically renamed\nthen unlinked so only one competing process wins the break. All errors\nduring the check are suppressed to avoid disrupting normal operation.",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_read_write.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "6c75bf7832d0039f54dfb193ad3bd6a4bea2d94f",
+  "time": 1771058606,
+  "tests": [
+   "tests/conftest.py",
+   "tests/test_lock_expiry.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "6c75bf7832d0039f54dfb193ad3bd6a4bea2d94f",
+  "query": "\u2728 feat(lock): add cancel_check to acquire (#309) (#487)\nLock acquisition can now be cancelled for arbitrary reasons beyond simple\ntimeouts. The new cancel_check callable parameter is polled each iteration\nof the retry loop and raises Timeout when it returns True.\n\nThis allows callers to wire up threading.Event, shutdown flags, or any\nother cancellation mechanism without coupling filelock to a specific\nlibrary.",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "fa6a27b84043e9611f551673364185a9b5d2d49f",
+  "time": 1771056239,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "fa6a27b84043e9611f551673364185a9b5d2d49f",
+  "query": "\ud83d\udc1b fix(api): detect same-thread self-deadlock (#481)\nAdd a per-thread registry that tracks which canonical\nlock paths are held. When a second FileLock instance\non the same path attempts a blocking acquire in the\nsame thread, raise RuntimeError instead of hanging.\n\nUse os.path.abspath on Windows for canonical paths\nsince os.path.realpath opens handles via CreateFileW\nwith share_mode=0, which blocks concurrent unlink and\nlivelocks SoftFileLock under threaded contention.",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/_soft.py"
+  ],
+  "parent": "57251e9f311caa9098325f21e498fa6f7a1d983e",
+  "time": 1771055165,
+  "tests": [
+   "tests/test_self_deadlock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "23b797c42841fc4c9fb9df2da899e3a35fe7da70",
+  "query": "\ud83d\udc1b fix(win): eliminate lock file race in threaded usage (#484)\nOn Windows, _release() called unlink() after close(), but between those\ncalls another thread would already hold an open handle via os.open(),\npreventing deletion (Windows can't delete files with open handles).\nThe suppressed unlink added a syscall that widened the race window for\nno benefit. Additionally, O_TRUNC in _acquire() mapped to CREATE_ALWAYS\nwhich caused EACCES when truncating a file with open handles from other\nthreads, pushing them into the retry loop at the os.open level.\n\nRemove unlink() from _release() \u2014 the lock file persists on disk but\n_acquire() already handles existing files via O_CREAT. Remove O_TRUNC\nfrom _acquire() \u2014 lock file content is irrelevant, only the msvcrt\nbyte-range lock matters. This lets the threaded tests run at full\nUnix-equivalent intensity on Windows.",
+  "files": [
+   "src/filelock/_windows.py"
+  ],
+  "parent": "79ca84f47294f5da93284b51b66fde5da763cc84",
+  "time": 1771048250,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "79ca84f47294f5da93284b51b66fde5da763cc84",
+  "query": "\u2728 feat(lock): add poll_interval to constructor (#482)\nPreviously poll_interval was hardcoded to 0.05s in acquire() and could\nnot be configured when using locks as context managers since __enter__\ncalls acquire() without arguments.\n\nThis follows the existing pattern for timeout and blocking: store the\ndefault on FileLockContext, accept it in __init__, expose a property,\nand fall back to it in acquire() when None is passed. Both sync and\nasync lock variants are updated.\n\nCloses #400",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "7dfdb02ceb51982802a555dba8daa7d4203ae0c0",
+  "time": 1771045843,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "7dfdb02ceb51982802a555dba8daa7d4203ae0c0",
+  "query": "\ud83d\udc1b fix(unix): auto-fallback to SoftFileLock on ENOSYS (#480)\nOn platforms like Android/Termux and network filesystems (NFS, CIFS),\nfcntl imports fine but flock() fails at runtime with ENOSYS. Previously\nthis raised NotImplementedError, leaving users no recourse except\nmonkey-patching filelock.FileLock before any other imports.\n\nNow UnixFileLock catches ENOSYS, cleans up the leftover lock file, and\nswaps __class__ to SoftFileLock (or AsyncSoftFileLock for async\ninstances). Both classes share the same BaseFileLock layout with no\nextra instance state, so the swap is safe and preserves all context.\nSubsequent acquire/release calls go straight through the soft path.\n\nFixes #289, fixes #349",
+  "files": [
+   "src/filelock/_unix.py"
+  ],
+  "parent": "f2c4095aa8e997dcaf225cdba68a3d0755f37f04",
+  "time": 1771039764,
+  "tests": [
+   "tests/test_filelock.py",
+   "tests/test_unix_fallback.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "533196686d3930eb9bb8922fc7b2c86ef22e4cbc",
+  "query": "\ud83d\udc1b fix(soft): skip stale detection on Windows (#477)\nPython's _wopen() cannot set FILE_SHARE_DELETE, so any read handle on\nthe lock file blocks DeleteFileW in _release, causing a livelock under\nthreaded contention. On Windows EACCES already signals the holder is\nalive (fd still open) and EEXIST means the releasing thread will clean\nup shortly, so stale detection adds no value there.\n\nRemoves the CreateFileW/FILE_SHARE_DELETE read path and the mtime-based\nthreshold, both of which were insufficient. Stale detection now runs\nonly on Unix/macOS where unlink succeeds regardless of open handles.",
+  "files": [
+   "src/filelock/_soft.py"
+  ],
+  "parent": "e35c3afac473893cb7096a150205d3aebdc1ac74",
+  "time": 1771036425,
+  "tests": [
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "e35c3afac473893cb7096a150205d3aebdc1ac74",
+  "query": "\u2728 feat(soft): detect and break stale locks (#476)\nSoftFileLock leaves orphaned lock files when the holding process\ncrashes. Other processes then block forever waiting for a lock that\nwill never be released.\n\nNow the lock file stores the holder's PID and hostname. On contention,\nif the holder is on the same host and its PID no longer exists, the\nstale lock is atomically renamed away and removed, allowing acquisition\nto proceed on the next retry. All detection errors are suppressed to\npreserve backward compatibility with empty or foreign lock files.",
+  "files": [
+   "src/filelock/_soft.py"
+  ],
+  "parent": "9678acca3c47674074324b784b395ad6c5c09ea8",
+  "time": 1771033993,
+  "tests": [
+   "tests/test_soft_stale.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "4194182236ac862e78709be966095d0f90b2f85d",
+  "query": "\ud83d\udc1b fix: catch ImportError for missing sqlite3 C library (#475)\nThe previous fix caught ModuleNotFoundError, which only covers the case\nwhere the Python sqlite3 module is entirely absent. In minimal Docker\nimages the Python package exists but the underlying libsqlite3.so.0 is\nmissing, raising ImportError instead. Since ModuleNotFoundError is a\nsubclass of ImportError, catching the parent handles both scenarios.",
+  "files": [
+   "src/filelock/__init__.py"
+  ],
+  "parent": "9b2d0865b00292ac866efcb23fe961ee2732e58f",
+  "time": 1770945940,
+  "tests": [
+   "tests/conftest.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "eff399137d664969ff4fa3ef493bba9199b10bd2",
+  "query": "\ud83d\udc1b fix: gracefully handle missing `sqlite3` when importing `ReadWriteLock` (#473)\n* \ud83d\udc1b fix: gracefully handle missing `sqlite3` when importing `ReadWriteLock`\n\n`filelock 3.21.0` added `ReadWriteLock` backed by SQLite and imported it\nunconditionally in `__init__.py`. This broke `import filelock` on Python\ninstallations where `_sqlite3` was not compiled (e.g. pyenv-built Python\nwithout `libsqlite3-dev`), even when `ReadWriteLock` was never used.\n\nWrap the import in a try/except so that `ReadWriteLock` is set to `None`\nwhen `sqlite3` is unavailable, allowing all other lock types to work as\nbefore.\n\n* \ud83d\udcdd docs(ReadWriteLock): document sqlite3 requirement and skip tests when unavailable\n\nVersion 3.21.0 introduced ReadWriteLock backed by SQLite, but the import would\nfail on Python installations built without sqlite3 support (e.g. pyenv-built\nPython without libsqlite3-dev). While the previous commit made the import\ngraceful by setting ReadWriteLock to None when sqlite3 is missing, users and\ntest infrastructure needed clear guidance on this limitation.\n\nAdded documentation notes explaining that ReadWriteLock requires sqlite3 and\nwill be None if unavailable. Updated ReadWriteLock tests to use\np",
+  "files": [
+   "src/filelock/__init__.py"
+  ],
+  "parent": "3692417115db446168bcec4dd75b750264649297",
+  "time": 1770935254,
+  "tests": [
+   "tests/conftest.py",
+   "tests/test_read_write.py",
+   "tests/test_read_write_unit.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "03b0ab7ea566b1d1385274d185e5e590cdaa6872",
+  "query": "\u2728 feat(unix): delete lock file on release (#408)\nLock files are now cleaned up when released, preventing orphan .lock\nfiles from accumulating. The acquire/release cycle handles three\nrace conditions:\n\n- Sticky-bit directories (#317): O_CREAT on a file owned by another\n  user raises PermissionError, so we fall back to opening without\n  O_CREAT when the file already exists.\n- Deleted-before-open: if the file vanishes between exists() and\n  os.open(), the caller's retry loop recreates it.\n- Deleted-before-flock: if another process unlinks the file between\n  our open() and flock(), st_nlink==0 detects the stale inode and\n  the retry loop starts fresh.\n\nFixes #31.",
+  "files": [
+   "src/filelock/_unix.py"
+  ],
+  "parent": "cfd4446e7b993ca7feb06b22bfe5a79c229b64ec",
+  "time": 1770874526,
+  "tests": [
+   "tests/test_filelock.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "4ed0ca2a83fdb574672289d9202afe0c568e8100",
+  "query": "\ud83d\udd27 chore: modernize tooling and bump deps (#470)\nReplace mypy with ty for type checking as it provides faster feedback\nand simpler configuration. Adopt pytest 9's native TOML config format\n([tool.pytest] with dotted keys). Drop the unused prettier xml plugin\nand configure print-width/prose-wrap to match project conventions.\n\nRemove the outdated black code style badge since the project uses ruff.\nFix release.yml bot author exclusion patterns to use the [bot] suffix.\nBump all dev dependencies to their latest releases.",
+  "files": [
+   "src/filelock/_api.py",
+   "src/filelock/asyncio.py"
+  ],
+  "parent": "c45841d1da22a307ad7de5ec2673643f9085a7f5",
+  "time": 1770852560,
+  "tests": [
+   "tests/test_async_filelock.py",
+   "tests/test_filelock.py",
+   "tests/test_virtualenv.py"
+  ],
+  "repo": "filelock"
+ },
+ {
+  "sha": "41b42dd2c72aecf7da83dbda5903b8087dddc4d5",
+  "query": "Fix TOCTOU symlink vulnerability in SoftFileLock (#465)",
+  "files": [
+   "src/filelock/_soft.py"
+  ],
+  "parent": "f2e7d4046b6a2b375a573bcfbad21827b99f8939",
+  "time": 1767981230,
+  "tests": [],
+  "repo": "filelock"
+ },
+ {
+  "sha": "50888548eb2f008d372e71f2835a47851ab83836",
+  "query": "Support Unix systems without O_NOFOLLOW (#463)\nAcquiring a lock uses the `O_NOFOLLOW` flag when calling `open`.\nHowever, this flag is not available on all platforms, such as GraalPy,\ncausing an `AttributeError` to be raised when attempting to acquire a\nlock. According to the Python docs:\n\n> The above constants are extensions and not present if they are not\n> defined by the C library.\n\nThis handles such platforms by checking for the presence of the\n`O_NOFOLLOW` flag first.",
+  "files": [
+   "src/filelock/_unix.py"
+  ],
+  "parent": "377f62251d7cdf30768cc9ee1eb31cea1551c71b",
+  "time": 1767366968,
+  "tests": [],
+  "repo": "filelock"
+ },
+ {
+  "sha": "4724d7f8c3393ec1f048c93933e6e3e6ec321f0e",
+  "query": "Fix TOCTOU symlink vulnerability in lock file creation (#461)",
+  "files": [
+   "src/filelock/_unix.py",
+   "src/filelock/_windows.py"
+  ],
+  "parent": "cb69414a2327cf0a9887e12054d1dc112ee700af",
+  "time": 1765842732,
+  "tests": [],
+  "repo": "filelock"
+ }
+]

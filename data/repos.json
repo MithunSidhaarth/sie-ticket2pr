@@ -1,0 +1,6 @@
+[
+ {"name": "skillshield", "url": "https://github.com/obielin/skillshield", "head": "f82c8e18e8d4c2b57ed1a24365d4e5533a2d37f9", "prefix": "src/", "tests": "tests/", "limit": 400, "license": "MIT"},
+ {"name": "click", "url": "https://github.com/pallets/click", "head": "08b803cf32ceb2ae6a772c62d5da42757a897d44", "prefix": "src/", "tests": "tests/", "limit": 600, "license": "BSD-3-Clause"},
+ {"name": "packaging", "url": "https://github.com/pypa/packaging", "head": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b", "prefix": "src/", "tests": "tests/", "limit": 600, "license": "Apache-2.0 OR BSD-2-Clause"},
+ {"name": "filelock", "url": "https://github.com/tox-dev/filelock", "head": "e9b0463c7a8f1771d406cfb8d5944e60c0be033f", "prefix": "src/", "tests": "tests/", "limit": 600, "license": "MIT"}
+]

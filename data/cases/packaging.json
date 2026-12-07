@@ -1,0 +1,4181 @@
+[
+ {
+  "sha": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+  "query": "Reject backslashes in marker values (#1403)",
+  "files": [
+   "src/packaging/_parser.py"
+  ],
+  "parent": "04270c6e246d430d1241afc5eec9b78b011b2fc7",
+  "time": 1796221841,
+  "tests": [
+   "tests/test_markers.py",
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "56402fd893884645375adffedd54a765779f4040",
+  "query": "perf(specifiers): avoid canonicalize_version in Specifier (#1571)\nThe specifier version is already a parsed Version, so trim it directly.\nThis removes the packaging.utils (and packaging.tags) import from\nspecifiers.\n\n\nAssisted-by: ClaudeCode:claude-opus-5-5",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "641a31f7efd76256de24c35a7dd4be53048acfb1",
+  "time": 1795457613,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "efc0071b27d206d1b41f5a490ddaa60ea1c4001f",
+  "query": "perf(ranges): use binary search for version filtering and membership checks (#1568)",
+  "files": [
+   "src/packaging/_ranges.py",
+   "src/packaging/ranges.py",
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "a6308d48ab469499d9cb617501876132255dc7be",
+  "time": 1795408925,
+  "tests": [
+   "tests/test_ranges.py",
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "a6308d48ab469499d9cb617501876132255dc7be",
+  "query": "perf(ranges): store the plain flag on VersionRange (#1564)\nCompute the flag once at build time. The set relation methods read\nit on every call.\n\nAssisted-by: ClaudeCode:claude-fable-5-2",
+  "files": [
+   "src/packaging/ranges.py"
+  ],
+  "parent": "126bc239ab46477f18f2344f03300a0aa20867c1",
+  "time": 1795405907,
+  "tests": [
+   "tests/property/test_ranges_set_relations.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "b8ecefd3f425c09d0e843b9263314a5d51a3e276",
+  "query": "perf(ranges): reuse the least version above a boundary (#1563)",
+  "files": [
+   "src/packaging/_ranges.py",
+   "src/packaging/ranges.py"
+  ],
+  "parent": "dbddf5b01212e6aa431554f22320832bf3e48d2b",
+  "time": 1795214488,
+  "tests": [
+   "tests/property/strategies.py",
+   "tests/test_ranges.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "dbddf5b01212e6aa431554f22320832bf3e48d2b",
+  "query": "perf(ranges): skip unused local boundaries in specifier conversion (#1562)",
+  "files": [
+   "src/packaging/_ranges.py"
+  ],
+  "parent": "98f4f0222baf952260dbf99bc2c7a0bba06caa1a",
+  "time": 1795214346,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "98f4f0222baf952260dbf99bc2c7a0bba06caa1a",
+  "query": "perf(ranges): skip canonicalization for non-dev singletons (#1556)\nOnly a dev release can be the 0.dev0 floor or a least successor, so\nother singletons are already canonical and can skip _build.\n\nAssisted-by: ClaudeCode:claude-fable-5-2",
+  "files": [
+   "src/packaging/ranges.py"
+  ],
+  "parent": "1ea6d93143ce6c89509ecac967d2ca249bba2db9",
+  "time": 1795210466,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "1ea6d93143ce6c89509ecac967d2ca249bba2db9",
+  "query": "perf(ranges): fast path empty range checks by using version cached keys when available (#1558)",
+  "files": [
+   "src/packaging/_ranges.py"
+  ],
+  "parent": "cf2cdf099375f7e208168cd2d8880699aeef0583",
+  "time": 1795207527,
+  "tests": [
+   "tests/test_ranges.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "cf2cdf099375f7e208168cd2d8880699aeef0583",
+  "query": "fix: free-threaded wheel tags when a generic ABI comes first (#1555)\n* Fix free-threaded wheel tags when a generic ABI comes first\n\n* fix(tags): treat a standalone abi3t ABI as free-threaded\n\nWith abis=[\"abi3t\"], abi3t tags were only given for the current version\nand GIL-only abi3 tags filled the older versions. Also precompile the\nCPython ABI regex.\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n* test(tags): check same-minor abi3t tag for threaded interpreters\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n---------",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6",
+  "time": 1795123954,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6",
+  "query": "fix: defer formatting parse exception messages (#1554)\n* fix: defer formatting parse exception messages\n\nPreserve ValueError construction for subclasses and arguments that cannot be formatted during initialization. Compute the fallback message on first access while keeping the parser-supplied diagnostics.\n\nAssisted-by: OpenAI Codex\n\n* Match functools import style in requirements\n\n---------",
+  "files": [
+   "src/packaging/markers.py",
+   "src/packaging/requirements.py"
+  ],
+  "parent": "dec6213e562b69ffb680d5b9a82a899fafe4dc02",
+  "time": 1795031258,
+  "tests": [
+   "tests/test_markers.py",
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "6a69a83d8d89c6a01d554a8ad1b420cbb45fb4bc",
+  "query": "perf(ranges): keep closures out of VersionRange._build (#1551)\n* perf(ranges): keep closures out of VersionRange._build\n\nThe admit filter added in #1511 used a walrus and read\nprereleases_configured inside a generator. This made several _build\nlocals cell variables, which slowed every call, also when there was\nnothing to filter. Move both filters into module-level helpers.\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n* refactor(ranges): yield from the _build filter helpers\n\nAssisted-by: ClaudeCode:claude-opus-5-5",
+  "files": [
+   "src/packaging/ranges.py"
+  ],
+  "parent": "2a23b52ea95a064fb0183523d542486dfc2f86a7",
+  "time": 1794937385,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "f1c57155f97329b1723b3c088dd664f9294f3d25",
+  "query": "fix: load 26.3 pickles of pylock and direct_url dataclasses (#1548)",
+  "files": [
+   "src/packaging/_structures.py",
+   "src/packaging/direct_url.py",
+   "src/packaging/pylock.py"
+  ],
+  "parent": "0efe21aa398df645c259ee31e54a8a4400b1fc6b",
+  "time": 1794875190,
+  "tests": [
+   "tests/test_direct_url.py",
+   "tests/test_pylock.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "0efe21aa398df645c259ee31e54a8a4400b1fc6b",
+  "query": "feat: expose syntax error details on InvalidRequirement and InvalidMarker (#1547)\nAdd message, source, and span attributes, copied from the internal\nParserSyntaxError. Users no longer need to import it from a private\nmodule and inspect __cause__.\n\nAssisted-by: ClaudeCode:claude-opus-5-5",
+  "files": [
+   "src/packaging/markers.py",
+   "src/packaging/requirements.py"
+  ],
+  "parent": "46167dcdb1c8ae42c2dd72d3fdb91564be65a0db",
+  "time": 1794865400,
+  "tests": [
+   "tests/test_markers.py",
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "46167dcdb1c8ae42c2dd72d3fdb91564be65a0db",
+  "query": "Support copying and pickling VersionRange objects (#1504)\n---------",
+  "files": [
+   "src/packaging/ranges.py"
+  ],
+  "parent": "ecf963ad0dccf246d1e774c7ede599241e9205b0",
+  "time": 1794864792,
+  "tests": [
+   "tests/test_ranges.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "72f951fde68ca849f2ad5f2db819ba26fae7d76d",
+  "query": "perf(parser): skip repeated requirement whitespace checks (#1545)\nWith the default rules, one whitespace check consumes the full run, so\na second check at the same position does nothing. The requirement\nparser now skips those repeats after the extras, around the version\nspecifier, and after the marker. Other rule sets keep the same calls\nas before.\n\nWhitespace rule calls drop by 41% on the benchmark sample, and\nRequirement construction is 7-10% faster.\n\nAssisted-by: ClaudeCode:claude-fable-5-2",
+  "files": [
+   "src/packaging/_parser.py"
+  ],
+  "parent": "72475e5f85c951804ac3273f13e0541edb1ec512",
+  "time": 1794863423,
+  "tests": [
+   "tests/test_tokenizer.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "72475e5f85c951804ac3273f13e0541edb1ec512",
+  "query": "perf(specifiers): use possessive regex on 3.11+ (#1544)\n* perf(specifiers): use possessive regex on 3.11+\n\nAll quantifiers in the specifier regex are now possessive on\ninterpreters that support them, and the two unused capture groups are\nnon-capturing. The regex match is about 40% faster. Specifier\nconstruction is about 25% faster, SpecifierSet about 20%, and\nRequirement about 4%.\n\nThe interpreter fallback logic from the version regex is now a private\nhelper, _adapt_possessive(), that both regexes use.\n\nAssisted-by: ClaudeCode:claude-fable-5-2\n\n* refactor(version): use if statements in _adapt_possessive\n\nEach interpreter takes only one path through the function, so it is\nexcluded from coverage.\n\nAssisted-by: ClaudeCode:claude-fable-5-2",
+  "files": [
+   "src/packaging/specifiers.py",
+   "src/packaging/version.py"
+  ],
+  "parent": "882c95dccf1228673a10d81ab4d4ed398d942ed4",
+  "time": 1794863395,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "882c95dccf1228673a10d81ab4d4ed398d942ed4",
+  "query": "perf(ranges): reuse cached version keys when filtering (#1542)",
+  "files": [
+   "src/packaging/_ranges.py"
+  ],
+  "parent": "f4c6fa754a59f757492d13caab039dc7b0b006fb",
+  "time": 1794858367,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "3a124d720dcad5d47183ff64503ac1335507fce2",
+  "query": "perf(version): use posessive regex on 3.11+ (#1538)\n* perf(version): make remaining regex quantifiers possessive\n\nThe five optional quantifiers that were still greedy now use \"?+\" on\nPython 3.11+. Version construction is about 3% faster for versions\nthat reach the regex.\n\nAssisted-by: ClaudeCode:claude-fable-5-2\n\n* perf(version): use possessive ++ in the version regex\n\nDigit and alphanumeric runs now use \"++\" on CPython 3.11.5+ and\nPyPy 7.3.22+. Older PyPy releases have a \"++\" bug (pypy/pypy#5504)\nand keep the pattern without it. Version construction is about 5%\nfaster on CPython and 10% faster on PyPy for versions that reach the\nregex.\n\nAssisted-by: ClaudeCode:claude-fable-5-2\n\n\n---------",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "1a62128470d7489b8ad7c643d3a3e6ba02f90711",
+  "time": 1794847543,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "1a62128470d7489b8ad7c643d3a3e6ba02f90711",
+  "query": "refactor(specifiers): cache the spec Version without a key (#1539)\nThe cached string was always this specifier's own version, so the key\ncheck did nothing. The spec version accessors now derive the string from\n_spec, removing \".*\" for all operators except \"===\".\n\nAssisted-by: ClaudeCode:claude-opus-5-5",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "154b7c8759cf9e601a43a5fbea09406fae4a19e0",
+  "time": 1794847133,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "154b7c8759cf9e601a43a5fbea09406fae4a19e0",
+  "query": "perf(specifiers): compare keys directly in the contains fast path (#1536)\n* perf(specifiers): compare keys directly in the contains fast path\n\nCompare the cached comparison keys in _fast_match and read private\nVersion fields. Answer <V and >V for a version with the same release\nas V without building ranges; only <V.postN still needs the range path.\n\nThe resolver loop benchmark is about 40% faster.\n\nAssisted-by: ClaudeCode:claude-fable-5-2\n\n* fix(specifiers): defer === to the range path in _fast_match\n\nUnknown operators fell through to the \">\" branch. Add unit tests for the\ndeferral cases and the cmpkey layout _fast_match depends on, and a\nproperty test that checks _fast_match against the range path, including\nversions that share the specifier's release.\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n* perf(specifiers): use key comparison for >V bounds and local contains\n\nCompare keys directly in the AFTER_POSTS lower bound predicate, and let\nlocal versions use the cached bounds in SpecifierSet.contains instead of\nthe filter path.\n\nAssisted-by: ClaudeCode:claude-fable-5-2",
+  "files": [
+   "src/packaging/_ranges.py",
+   "src/packaging/specifiers.py",
+   "src/packaging/version.py"
+  ],
+  "parent": "5a7d3386d2777180a381eb947f21293124ce8df5",
+  "time": 1794846045,
+  "tests": [
+   "tests/property/test_specifier_fast_match.py",
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "5a7d3386d2777180a381eb947f21293124ce8df5",
+  "query": "fix(requirements): parse === followed by a spaced specifier (#1531)\nThe SpecifierSet fast path skipped any specifier list containing ===, so\nthe token loop parsed it and the === token took the comma and the next\noperator. SpecifierSet splits on commas in both paths, so the exclusion\nis not needed.\n\nFixes #1500\n\nAssisted-by: ClaudeCode:claude-fable-5-2",
+  "files": [
+   "src/packaging/_parser.py"
+  ],
+  "parent": "a00861f4cb12f5705a95e277862cdcd7387abfde",
+  "time": 1794607694,
+  "tests": [
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "a00861f4cb12f5705a95e277862cdcd7387abfde",
+  "query": "perf(specifiers): speed up Specifier str, hash, and equality (#1529)\nConcatenate the operator and version in __str__, and read the canonical\nspec cache directly in __hash__ and __eq__.\n\nAssisted-by: ClaudeCode:claude-fable-5-2",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "4d7875f85e64aa9d56fe69af5eb017e796659fd1",
+  "time": 1794604150,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "4d7875f85e64aa9d56fe69af5eb017e796659fd1",
+  "query": "fix(markers): raise InvalidMarker for deeply nested markers (#1450)\n* fix(markers): raise InvalidMarker for deeply nested markers\n\nParenthesized marker groups are parsed recursively, so a marker nested\nabout 500 levels deep exhausted the recursion limit and leaked a raw\nRecursionError out of Marker, Requirement, Metadata.from_email and\nresolve_dependency_groups. Cap the nesting depth and report anything\ndeeper as a syntax error, which surfaces as InvalidMarker /\nInvalidRequirement like any other malformed marker.\n\nFixes #1449\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n* fix(markers): match CPython's limit of 200 nested parentheses",
+  "files": [
+   "src/packaging/_parser.py"
+  ],
+  "parent": "7f97c257563e57a85627bb7e2d6b165ccee67fbf",
+  "time": 1794602534,
+  "tests": [
+   "tests/test_markers.py",
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "a48d678b3cf6a8bb26abc1a0d91830a25257f420",
+  "query": "perf(licenses): validate expressions without compiling Python (#1527)",
+  "files": [
+   "src/packaging/licenses/__init__.py"
+  ],
+  "parent": "8b564133a5add5c6117d656329c202c000fa2d14",
+  "time": 1794600717,
+  "tests": [
+   "tests/test_licenses.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "8efde605cc2666f4ab75e028b578b395ba288401",
+  "query": "fix(dependency-groups): report self-inclusion for unnormalized spellings (#1519)\n_validate() normalizes the include name before testing it against the\ninclude stack, but passed the raw item.include_group to\nCyclicDependencyGroup. The exception branches on include_group == group\nwhere group is already normalized, so a self-include spelled differently\n(e.g. \"A\" for group \"a\", or \"A_B\" for \"a.b\") fell into the two-node\ntemplate and reported a cycle between two names that are one group.\n\nPass the normalized name so the diagnostic matches the cycle actually\ndetected.",
+  "files": [
+   "src/packaging/dependency_groups.py"
+  ],
+  "parent": "8e21512a575ff7cab33e15f77d5f67f278271f07",
+  "time": 1794597504,
+  "tests": [
+   "tests/test_dependency_groups.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "8e21512a575ff7cab33e15f77d5f67f278271f07",
+  "query": "perf(parser): skip repeated marker whitespace checks (#1525)",
+  "files": [
+   "src/packaging/_parser.py"
+  ],
+  "parent": "268e4549b500117d8af5d0a11c1b9a2e8a0d06bb",
+  "time": 1794597179,
+  "tests": [
+   "tests/test_tokenizer.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "268e4549b500117d8af5d0a11c1b9a2e8a0d06bb",
+  "query": "perf(version): replace _TrimmedRelease with Version._trim_release (#1523)\n* perf(version): store trimmed release in _TrimmedRelease\n\nVersion.__str__ and base_version can now read _release directly.\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n* perf(version): replace _TrimmedRelease with _trim_release\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n* refactor(version): make _trim_release a Version method\n\nAssisted-by: ClaudeCode:claude-opus-5-5",
+  "files": [
+   "src/packaging/utils.py",
+   "src/packaging/version.py"
+  ],
+  "parent": "799d70f457e7e50323a372d5eb90e5473e90c33e",
+  "time": 1794595736,
+  "tests": [
+   "tests/test_version.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "799d70f457e7e50323a372d5eb90e5473e90c33e",
+  "query": "perf(version): validate release with a loop (#1524)\n* perf(version): validate release with a loop\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n* Apply suggestion from @henryiii",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "71de7cb379c8b08efb46f099a3b0447ef914a348",
+  "time": 1794594993,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "71de7cb379c8b08efb46f099a3b0447ef914a348",
+  "query": "fix(pylock): Don't accept different major prereleases (#1522)",
+  "files": [
+   "src/packaging/pylock.py"
+  ],
+  "parent": "5fc2cf50f2dad5e6fef06be4927ee4cc1e94e313",
+  "time": 1794594749,
+  "tests": [
+   "tests/test_pylock.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "5fc2cf50f2dad5e6fef06be4927ee4cc1e94e313",
+  "query": "perf(version): read private fields in Version.__str__ (#1520)\n* perf(version): read private fields in Version.__str__\n\n* perf(version): read private fields for local and base_version\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n---------",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "284ff8900e59115dc86f85ca4e9d87d95e7dbc75",
+  "time": 1794594071,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "284ff8900e59115dc86f85ca4e9d87d95e7dbc75",
+  "query": "fix(parser): correct padded specifier return type (#1517)",
+  "files": [
+   "src/packaging/_parser.py"
+  ],
+  "parent": "b32ed54d81d3986dc440d855d382e01d95309603",
+  "time": 1794538706,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "b32ed54d81d3986dc440d855d382e01d95309603",
+  "query": "perf(requirements): reuse validated specifier tokens (#1495)\n* perf(requirements): reuse validated specifier tokens\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* perf(requirements): parse specifier list with public SpecifierSet\n\nTry SpecifierSet on the whole specifier list in the parser and fall back to\nthe token loop when it does not match the grammar. This removes the private\n_from_validated constructors.\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n---------",
+  "files": [
+   "src/packaging/_parser.py",
+   "src/packaging/_tokenizer.py",
+   "src/packaging/requirements.py"
+  ],
+  "parent": "20d631af92bc027d4727b893f9e32d1c0fda0a6c",
+  "time": 1794524340,
+  "tests": [
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "20d631af92bc027d4727b893f9e32d1c0fda0a6c",
+  "query": "perf(parser): parse ordinary marker items in one match (#1494)\n* perf(parser): avoid discarded tokens and unneeded contexts\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* perf(parser): recognize ordinary marker items in one match\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* perf(parser): recognize marker items before atom token checks\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* refactor(parser): simplify the marker item fast path\n\nCompile the marker item pattern on first use, and build it from the\ndefault rules with their flags and the WS rule. Process all quoted\nstrings in the fast path with the same code as the token path. Move\nthe position change into Tokenizer.match_pattern, and use the fast\npath only with the default rules.\n\nMake enclosing_tokens require a checked open token, which removes\nthe unused no-open-token branch and the second match of the token.\n\nAssisted-by: ClaudeCode:claude-fable-5-2\n\n* fix(markers): type join operator as MarkerLogical\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n---------",
+  "files": [
+   "src/packaging/_parser.py",
+   "src/packaging/_tokenizer.py"
+  ],
+  "parent": "d53a4f888667b6301b3ceb083f25dfd3a330f5cb",
+  "time": 1794524191,
+  "tests": [
+   "tests/test_markers.py",
+   "tests/test_tokenizer.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "d53a4f888667b6301b3ceb083f25dfd3a330f5cb",
+  "query": "docs: fix duplicated words in comments and docstrings (#1516)",
+  "files": [
+   "src/packaging/direct_url.py",
+   "src/packaging/metadata.py",
+   "src/packaging/pylock.py"
+  ],
+  "parent": "ba519f13051254c1a3e1636ea1e41703bb4abee4",
+  "time": 1794458809,
+  "tests": [
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "ba8c80de88a2b961e9a54fc0e87d884cdb74726c",
+  "query": "test: skip GC freezing for property tests (#1514)\n* test: skip GC freezing for property tests\n\n* fix(markers): type logical operators precisely",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "7d0611d420c80d4da99eb5c254e7c4acdbabbe30",
+  "time": 1794456876,
+  "tests": [
+   "tests/conftest.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "7d0611d420c80d4da99eb5c254e7c4acdbabbe30",
+  "query": "feat: allow set of extras (#1438)\n* feat(markers): evaluate extra markers against a set of extras\n\nAssisted-by: ClaudeCode:claude-fable-5-1\nAssisted-by: ClaudeCode:claude-opus-5-5\n\nClaudeCode:claude-opus-5-5\n\n* docs: clean up and shorten\n\n\n\n* fix(markers): evaluate empty extra set like the empty string\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n---------",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "491af5d517cdf6d72c2cf754f6eafd247ab8f559",
+  "time": 1794456740,
+  "tests": [
+   "tests/test_markers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "491af5d517cdf6d72c2cf754f6eafd247ab8f559",
+  "query": "fix(markers): keep chained & and | markers flat (#1510)\n* fix(markers): keep chained & and | markers flat\n\nCombining markers with & or | wrapped both sides in a new group each\ntime, so long chains nested one level per operation. str(), hash(),\nevaluate() and pickling then hit RecursionError. Now a side that only\nuses the same operator is spliced in, and mixed groups keep their\nparentheses.\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n* test(markers): cover splicing a parenthesized group\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n* refactor(markers): move splice helper to module level\n\nAssisted-by: ClaudeCode:claude-opus-5-5",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "a03bde12d560b16b175c336c373040347773ce03",
+  "time": 1794441080,
+  "tests": [
+   "tests/test_markers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "a03bde12d560b16b175c336c373040347773ce03",
+  "query": "fix: Requirement pickle handle inner prereleases (#1462)",
+  "files": [
+   "src/packaging/requirements.py"
+  ],
+  "parent": "cd91074b050056e2013c08611370abb4138165e7",
+  "time": 1794440938,
+  "tests": [
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "cd91074b050056e2013c08611370abb4138165e7",
+  "query": "fix(ranges): preserve overlapping literal pre-release opt-in (#1511)\n* fix(ranges): preserve overlapping literal pre-release opt-in\n\nPreserve the explicit filter opt-in of named prerelease literals inside ordinary bounds. Do not turn restored exclusions into explicit opt-ins, and cover both operation orders and later narrowing.\n\nAssisted-by: OpenAI Codex\n\n* Avoid repeated version coercion in range admission\n\nPass parsed versions into the structural admission helper and reuse the parsed value during range canonicalization, as requested in review.\n\nAssisted-by: OpenAI Codex",
+  "files": [
+   "src/packaging/ranges.py"
+  ],
+  "parent": "15d35165020680d21772aea2a552c00dab30ed11",
+  "time": 1794436511,
+  "tests": [
+   "tests/test_ranges.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "15d35165020680d21772aea2a552c00dab30ed11",
+  "query": "fix(markers): type the marker tree precisely so mypy checks it (#1513)\n* fix(markers): type the marker tree precisely so mypy checks it\n\n* fix(markers): tighten _format_marker type and fix tree comment\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n---------",
+  "files": [
+   "src/packaging/_parser.py",
+   "src/packaging/markers.py"
+  ],
+  "parent": "8c37b0476f9406aa4578b853bbbcf7af1967d703",
+  "time": 1794436383,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "8c37b0476f9406aa4578b853bbbcf7af1967d703",
+  "query": "fix(licenses): Reject non-ASCII LicenseRefs before normalization (#1481)\n* fix(licenses): Reject non-ASCII LicenseRefs before normalization\n\n* test(licenses): move non-ASCII LicenseRef tests and clarify error\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n---------",
+  "files": [
+   "src/packaging/licenses/__init__.py"
+  ],
+  "parent": "7f843b213ba9a19b6d2d45be5c1be2397443996b",
+  "time": 1794436243,
+  "tests": [
+   "tests/test_licenses.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "7f843b213ba9a19b6d2d45be5c1be2397443996b",
+  "query": "docs: convert packaging.tags INTERPRETER_SHORT_NAMES to autodoc (#567) (#1491)\n* docs(tags): document INTERPRETER_SHORT_NAMES with autodoc\n\nReplaced INTERPRETER_SHORT_NAMES attribute with autodata directive.\n\n* docs(tags): document INTERPRETER_SHORT_NAMES with autodoc\n\n* Apply batched suggestions from code review\n\n\n\n---------",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "9afc187996400b417b7109b1b3452d7fdcfe7696",
+  "time": 1794432196,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "9afc187996400b417b7109b1b3452d7fdcfe7696",
+  "query": "fix(specifiers): parse plain strings in the SpecifierSet iterable form (#1485)\n* fix(specifiers): parse plain strings in the SpecifierSet iterable form\n\nSpecifierSet's documented iterable form is \"an iterable of Specifier\ninstances, which will be used as is\", but nothing checked the element\ntype, so a list of plain strings silently built a broken object:\n\n    good = SpecifierSet([Specifier('>=1.0')])\n    bad  = SpecifierSet(['>=1.0'])\n\n    str(bad)          # '>=1.0' - indistinguishable from a valid set\n    good == bad       # True  (Specifier.__eq__ accepts str)\n    hash(good) == hash(bad)  # False - breaks the eq/hash invariant\n    bad.contains(...)  # AttributeError: 'str' object has no attribute '_spec'\n\nThe equality-with-different-hash pair corrupts dict/set membership keyed\nby specifier sets, and every semantic entry point (contains, filter,\nto_range, prereleases, is_unsatisfiable) crashes on the raw strings.\nThe __init__ code even carried a comment acknowledging that setuptools\npasses lists of strings, while only hardening the _has_arbitrary flag.\n\nParse str elements as Specifiers at the boundary, so the iterable form\nproduces the same object as the equivalent string form; r",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "b17055e9f2a56d08a8df6913c237871077f8d79b",
+  "time": 1794349157,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "b1c439b0f1fb1a8c541a5f0770946983c5d38b8c",
+  "query": "fix: inherited metadata class field validation and serialization (#1454)\nUse the core Metadata class as the field schema so that subclasses do not\nreject inherited fields or omit their headers when writing RFC822 metadata.\nKeep instance attribute access for validation and value retrieval.\n\nCover both factories and both validation modes with subclass round trips.\n\nAssisted-by: OpenAI Codex",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "984e438362464a05da2a4fa31f0497ad7654c4db",
+  "time": 1794328623,
+  "tests": [
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "984e438362464a05da2a4fa31f0497ad7654c4db",
+  "query": "feat(markers): add prepared environment APIs and use them in Pylock.select() (#1469)",
+  "files": [
+   "src/packaging/markers.py",
+   "src/packaging/pylock.py"
+  ],
+  "parent": "843887fd431f8b3c10f1b39e1d4066ba3516147c",
+  "time": 1794326094,
+  "tests": [
+   "tests/property/test_markers_prepared_environment.py",
+   "tests/test_markers.py",
+   "tests/test_pylock_select.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "31b2d0131910196c9ef494a6ce2d0b12354efad6",
+  "query": "fix(dependency-groups): collect includes from malformed groups (#1492)",
+  "files": [
+   "src/packaging/dependency_groups.py"
+  ],
+  "parent": "bddb69038b25b974bdf27d06d500dc05b1f8f97e",
+  "time": 1794277633,
+  "tests": [
+   "tests/test_dependency_groups.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "bddb69038b25b974bdf27d06d500dc05b1f8f97e",
+  "query": "fix(markers): reject strings for extras and dependency_groups (#1507)\n* fix(markers): reject strings for extras and dependency_groups\n\n* test(markers): cover set-valued marker compatibility",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "80fe325abd60f27b7879efe7caef115ca65a76d7",
+  "time": 1794275417,
+  "tests": [
+   "tests/test_markers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "80fe325abd60f27b7879efe7caef115ca65a76d7",
+  "query": "perf(ranges): skip unused version formatting when filtering (#1506)\n* perf(ranges): skip unused version formatting when filtering\n\n* test(ranges): simplify filter tests and remove the benchmark",
+  "files": [
+   "src/packaging/ranges.py"
+  ],
+  "parent": "713d0d78924ab2686c513dde058ce6aafc63e766",
+  "time": 1794275237,
+  "tests": [
+   "tests/test_ranges.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "2d57ce2b15a85be2c2b07ad5831ed4921429edcb",
+  "query": "refactor(dependency-groups): validate includes before resolving (#1439)\nResolution now has two phases. A depth-first pass parses each reachable\ngroup once and collects parse errors and include cycles. Resolution then\nruns only on valid data. Path state for cycle detection is local to each\ncall, so a cycle error no longer reports a stale path from an earlier\ncall. This removes the ancestor map and the seen-error set.\n\nAssisted-by: ClaudeCode:claude-opus-5-5",
+  "files": [
+   "src/packaging/dependency_groups.py"
+  ],
+  "parent": "6973aafb53dd00ae0e0bd767f884996bb11d2e99",
+  "time": 1793827623,
+  "tests": [
+   "tests/test_dependency_groups.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "b189e64224a01159ae440fb6937bac5ede8bf29f",
+  "query": "chore: remove unused constants in metadata (#1488)",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "14323fc12e3aef787413bf4e37eb3a4c6e8345df",
+  "time": 1793823395,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "14323fc12e3aef787413bf4e37eb3a4c6e8345df",
+  "query": "feat(ranges): add VersionRange.from_bounds (#1475)\n* feat(ranges): add VersionRange.from_bounds\n\n* docs(ranges): clarify filtering of raw bounds",
+  "files": [
+   "src/packaging/ranges.py"
+  ],
+  "parent": "a17c28bd75075468493cd5d9500b2ab1e5acef16",
+  "time": 1793821317,
+  "tests": [
+   "tests/property/test_ranges_set_algebra.py",
+   "tests/test_ranges.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "eb7b2cbb5c65ef537e60bb512af610100d59f263",
+  "query": "feat(ranges): add VersionRange.snap_bounds (#1477)",
+  "files": [
+   "src/packaging/ranges.py"
+  ],
+  "parent": "ae4946b30f8ae5226e92500722e55618e91f9864",
+  "time": 1793809121,
+  "tests": [
+   "tests/property/test_ranges_set_algebra.py",
+   "tests/test_ranges.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "78d8673da4d275bb7aee0126a5edc3cf90976af1",
+  "query": "feat(ranges): answer containment and disjointness together (#1473)",
+  "files": [
+   "src/packaging/ranges.py"
+  ],
+  "parent": "b635dc5e60d6fb8020416c6bab9421964bfa342a",
+  "time": 1793299240,
+  "tests": [
+   "tests/property/test_ranges_set_relations.py",
+   "tests/test_ranges.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "b635dc5e60d6fb8020416c6bab9421964bfa342a",
+  "query": "perf(ranges): stop disjointness queries at the first overlap (#1471)",
+  "files": [
+   "src/packaging/_ranges.py",
+   "src/packaging/ranges.py"
+  ],
+  "parent": "01fc80c47251ca5fead213e588d15b5d4b83b824",
+  "time": 1793117161,
+  "tests": [
+   "tests/property/test_ranges_set_relations.py",
+   "tests/test_ranges.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "f124fb7f2a18e41a5593f4c5c47d63db6f49f0d1",
+  "query": "perf(specifiers): cache a Specifier's canonical form (#1372)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "c1d2a9d8f5ca7cc11b7d2e902ed5ee3e255e8560",
+  "time": 1792870179,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "1a62a26afe0f4881593e31bed4f7753bd1c8fe27",
+  "query": "perf(ranges): subtract version intervals directly (#1460)",
+  "files": [
+   "src/packaging/ranges.py"
+  ],
+  "parent": "ffced26d0a30557a0e181dbaca561a0432ddec53",
+  "time": 1792532155,
+  "tests": [
+   "tests/property/test_ranges_set_algebra.py",
+   "tests/test_ranges.py",
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "ffced26d0a30557a0e181dbaca561a0432ddec53",
+  "query": "feat(specifiers): add `__replace__` to Specifier and SpecifierSet (#1457)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "fc613377731e5211ab6e08e6fd6163f09ae67ce8",
+  "time": 1792531079,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "fc613377731e5211ab6e08e6fd6163f09ae67ce8",
+  "query": "perf(ranges): compare cached version keys (#1458)",
+  "files": [
+   "src/packaging/_ranges.py"
+  ],
+  "parent": "5706b87c213ab3171a6dfbd5e9ff91259d19931c",
+  "time": 1792523555,
+  "tests": [
+   "tests/property/test_ranges_set_algebra.py",
+   "tests/test_ranges.py",
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "5706b87c213ab3171a6dfbd5e9ff91259d19931c",
+  "query": "perf(markers): cache formatted marker strings (#1459)",
+  "files": [
+   "src/packaging/markers.py",
+   "src/packaging/requirements.py"
+  ],
+  "parent": "4b243af94ff6885c89b8acd7a22fc5714b18cb96",
+  "time": 1792523432,
+  "tests": [
+   "tests/test_markers.py",
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "4b243af94ff6885c89b8acd7a22fc5714b18cb96",
+  "query": "feat(requirements): add Requirement.__replace__ (#1377)\n* feat(requirements): add __replace__ to Requirement\n\nEnables copy.replace() on Python 3.13+ and gives a supported way to\nbuild a modified copy of a requirement. The result is validated and\nnormalized by re-parsing its string form, matching Version.__replace__.\n\nAssisted-by: ClaudeCode:claude-fable-5\n\n* fix(requirements): return Self from __replace__\n\nAnnotate __replace__ as returning Self and build the result with\nself.__class__, so a subclass gets back its own type.\n\nAssisted-by: ClaudeCode:claude-opus-5\n\n* fix(requirements): build __replace__ temporary as base Requirement\n\nA subclass can require arguments in __new__ or state from __init__ in\n__str__, so the temporary object must be a plain Requirement. The\nreturned object still uses the subclass.\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n* fix(requirements): keep specifier prereleases in __replace__\n\nThe requirement string cannot represent a prereleases override on an\ninner Specifier, so re-parsing dropped it. Use a deep copy of the\nreplacement SpecifierSet instead.\n\nAssisted-by: ClaudeCode:claude-opus-5-5",
+  "files": [
+   "src/packaging/requirements.py"
+  ],
+  "parent": "7464e38990e0e140206051d8ebadd1c2f83239e6",
+  "time": 1792464115,
+  "tests": [
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "ae9d39c13b5f5485b6295eb100b08ef9c3dde852",
+  "query": "fix: require the complete pylock filename to match (#1446)\n* Require the complete pylock filename to match\n\n* Remove redundant pylock filename comments",
+  "files": [
+   "src/packaging/pylock.py"
+  ],
+  "parent": "332d716676eb934b67ede4054a3e3e0d4022b2d3",
+  "time": 1791880575,
+  "tests": [
+   "tests/test_pylock.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "332d716676eb934b67ede4054a3e3e0d4022b2d3",
+  "query": "refactor(version): use explicit keywords in __replace__ (#1378)\nReplace the **kwargs / Unpack[TypedDict] signature with explicit\nkeyword-only parameters and a sentinel default. Unknown keyword\narguments now raise TypeError instead of being silently ignored, the\nsignature is introspectable, and the _VersionReplace TypedDict and\ntyping_extensions Unpack import are no longer needed. None keeps its\nmeaning of clearing a field.\n\nAssisted-by: ClaudeCode:claude-fable-5",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "ea25b7d2befd0068fb3d46b375f6f926f4473472",
+  "time": 1791495242,
+  "tests": [
+   "tests/test_version.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "fa52d7237a74effdadd4ad2627d4ca413234cac2",
+  "query": "Fix pylock filenames with mixed Windows path separators (#1436)\nAssisted-by: OpenAI Codex",
+  "files": [
+   "src/packaging/pylock.py"
+  ],
+  "parent": "2aada00b158feb36109d77dc91d62baa91f7d400",
+  "time": 1791384020,
+  "tests": [
+   "tests/test_pylock.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "2aada00b158feb36109d77dc91d62baa91f7d400",
+  "query": "fix: reject empty arbitrary versions in requirements (#1430)\n* Reject empty arbitrary versions in requirements\n\n* fix(specifiers): reject empty arbitrary version in the specifier regex\n\nThe arbitrary-equality branch of the specifier regex matched zero\ncharacters, so Specifier(\"===\") and SpecifierSet(\"===\") were accepted.\nRequire at least one character there instead of special-casing\nRequirement, so every entry point rejects it.\n\nAssisted-by: ClaudeCode:claude-fable-5-1\nClaudeCode:claude-fable-5-1\n\n---------",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "2c87a33f665828b7aa0f650b1b50243b3ab95695",
+  "time": 1791296605,
+  "tests": [
+   "tests/test_requirements.py",
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "2c87a33f665828b7aa0f650b1b50243b3ab95695",
+  "query": "fix(licenses): canonicalize_license_expression mangling case-distinct LicenseRef identifiers (#1412)\n* Fix canonicalize_license_expression mangling case-distinct LicenseRef identifiers\n\n* fix(licenses): canonicalize LicenseRef case variants to first spelling\n\nThe idstring of a LicenseRef- is case-insensitive in SPDX, so case\nvariants refer to the same license and use one spelling.\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n---------",
+  "files": [
+   "src/packaging/licenses/__init__.py"
+  ],
+  "parent": "0625596e502163179b9a82796aee82c178efc16d",
+  "time": 1791230965,
+  "tests": [
+   "tests/test_licenses.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "0625596e502163179b9a82796aee82c178efc16d",
+  "query": "fix: anchor the wheel build tag regex to the end of the part (#1427)\n* fix: anchor the wheel build tag regex to the end of the part\n\n_build_tag_regex was unanchored, and '.' does not match a newline, so a\nbuild part like '1\\nabc' matched with the suffix silently cut at the\nnewline: parse_wheel_filename() returned build=(1, '') for\n'foo-1.0-1\\nabc-py3-none-any.whl' and discarded the rest of the part\nwithout raising. The caller only checks that the regex matched, so a\ntruncated build tag is indistinguishable from a valid one.\n\nThis is the same defect class that #1341 fixed for the name component of\nthe same function, where _wheel_name_regex was changed from '$' to '\\Z';\nthe build tag was left unanchored. Anchoring it makes the two components\nconsistent, and the name and version positions already reject every line\nboundary.\n\nCo-Authored-By: opencode <opencode@users.noreply.github.com>\n\n* Apply batched suggestions from code review\n\n\n\n---------",
+  "files": [
+   "src/packaging/utils.py"
+  ],
+  "parent": "959bb79c06cb883bf1ecd1ddc94a079294907e0f",
+  "time": 1791227738,
+  "tests": [
+   "tests/test_utils.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "959bb79c06cb883bf1ecd1ddc94a079294907e0f",
+  "query": "fix(dependency-groups): collect errors from sibling includes after a first parse error (#1411)\n* fix(dependency-groups): collect errors from sibling includes after a first parse error\n\n* Apply review suggestion for the parse error comment\n\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>\n\n* fix(dependency-groups): report each failing group once per resolve\n\nTrack groups that already failed in the current resolve call, so a\ndiamond-shaped include graph does not give duplicate errors. Move the\nregression test into test_dependency_groups.py.\n\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n---------",
+  "files": [
+   "src/packaging/dependency_groups.py"
+  ],
+  "parent": "d17cfaf0b77a5690f03087359e7c8d665a3c728d",
+  "time": 1791224900,
+  "tests": [
+   "tests/test_dependency_groups.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "d17cfaf0b77a5690f03087359e7c8d665a3c728d",
+  "query": "perf(parser): avoid literal_eval for plain marker strings (#1429)\n* perf(parser): avoid literal_eval for plain marker strings\n\n* Apply suggestion from @henryiii\n\n---------",
+  "files": [
+   "src/packaging/_parser.py"
+  ],
+  "parent": "f7c930eb18b556930564c1131fde78e576352ddc",
+  "time": 1791214094,
+  "tests": [
+   "tests/test_markers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "f7c930eb18b556930564c1131fde78e576352ddc",
+  "query": "docs: sphinx.ext.autodoc for pylock and requirements (#1393)\n* Move documentation to use sphinx.ext.autodoc\n\n* docs: align autodoc with module pattern\n\n* docs: remove ivar blocks from autodoc conversion\n\n* docs: hide __init__ and deduplicate Requirement docstring\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n---------",
+  "files": [
+   "src/packaging/pylock.py",
+   "src/packaging/requirements.py"
+  ],
+  "parent": "4a920d632a0e81ef2b06dc94d9048eee9e569c8d",
+  "time": 1791206952,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "022ae6c6fe5c2ef9615875d0ecfab1ae4024720f",
+  "query": "fix: reject drive-relative license-file paths in metadata validation (#1382)\n* reject drive-relative license-file paths\n\n* fixup! reject drive-relative license-file paths\n\n---------",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "1f334c04c6918789974207733f194e11a47698f5",
+  "time": 1790907316,
+  "tests": [
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "2602dd07d8bd5d6c54a3ce0e212f52eb2e127f3e",
+  "query": "fix(parser): reject whitespace in the URL token (#1379)\n* fix(parser): reject whitespace in the URL token\n\n* test: add regression test for URL line-break injection\n\n* fixup! fix(parser): reject whitespace in the URL token\n\nAssisted-by: ClaudeCode:claude-opus-5-5\n\n---------",
+  "files": [
+   "src/packaging/_tokenizer.py"
+  ],
+  "parent": "23669b1b69fb5fffbc773a68fc099166fc847356",
+  "time": 1790862452,
+  "tests": [
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "23669b1b69fb5fffbc773a68fc099166fc847356",
+  "query": "feat(pylock.select): fail on unknown extras and dependency groups (#1376)\n* pylocl.select: fail on unknown extras and dependency groups\n\n* pylock.select: also consider default_groups when testing if selected groups exist\n\nThe spec says membes of default-groups should not be listed in\ndependency-groups.\n\n* pylock: apply simplification suggested in code review",
+  "files": [
+   "src/packaging/pylock.py"
+  ],
+  "parent": "7b898d9f0b343ca06993157fc328d7caad51d5c2",
+  "time": 1790862431,
+  "tests": [
+   "tests/test_pylock_select.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "9483cb8a744606bdbad0438f01d3026a1ce4826f",
+  "query": "perf(markers): speed up _format_marker and benchmark str(Marker) (#1371)\n* perf(markers): speed up _format_marker and benchmark str(Marker)\n\n* Update src/packaging/markers.py\n\n\n\n* Keep the list branch last so mypy narrows\n\n---------",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "46980084996620ed1606765f7c5946c99d3c0618",
+  "time": 1790375637,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "55cbf1b9426f44455fa1a9e0836f1fc082cc8452",
+  "query": "fix(ranges): stop unbounded bounds sorting above each other (#1392)",
+  "files": [
+   "src/packaging/_ranges.py"
+  ],
+  "parent": "4840c3a6817fbd0831f7e520c9a55367472a4a08",
+  "time": 1787026031,
+  "tests": [
+   "tests/test_ranges.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "f14a0933259121eb9b986bc1b7924910755d535d",
+  "query": "fix(specifiers): scope ~= groups with (?a:...) (#1384)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "de6580e6f077a82b2b10161fd2e80e57b8d52854",
+  "time": 1786591207,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "f8630ea2b7c810de81841459dcdb481d5b7a1318",
+  "query": "refactor(tags): make _generic_abi and _cpython_abis iterators (#1347)\nYield ABI tags lazily instead of building lists, so a consumer that\nonly needs the first tag (e.g. next(iter(...))) can stop early. Internal\ncallers wrap the result in list() as before.\n\nAssisted-by: ClaudeCode:claude-opus-4.8",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "902ca322a745e135c3d49af5ab66eca4fce084c5",
+  "time": 1786484587,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "ef91ddbe6891b87f687e95628224901bf06da58d",
+  "query": "refactor(parser): replace the last typing.Union with PEP 604 syntax (#1369)",
+  "files": [
+   "src/packaging/_parser.py",
+   "src/packaging/markers.py"
+  ],
+  "parent": "4794f1c9b43e8e49eeb36d730329a6f8282ce7b5",
+  "time": 1786201469,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "4794f1c9b43e8e49eeb36d730329a6f8282ce7b5",
+  "query": "refactor: use dataclass slots=True instead of manual __slots__ (#1368)",
+  "files": [
+   "src/packaging/_tokenizer.py",
+   "src/packaging/errors.py"
+  ],
+  "parent": "3c6e2aabd76bacb3f6b08a356074ce4662fd4506",
+  "time": 1786201410,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "3c6e2aabd76bacb3f6b08a356074ce4662fd4506",
+  "query": "chore: simplify dataclasses constructors (#1367)\n* Simplify direct URL dataclasses constructors\n\n* Simplify pylock dataclasses constructors",
+  "files": [
+   "src/packaging/direct_url.py",
+   "src/packaging/pylock.py"
+  ],
+  "parent": "2d90d060e3e3170f95b85f3cc88fc314df186058",
+  "time": 1786194788,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "c5675838046cf8b7cf93787f9e3e1d16fcdc24ef",
+  "query": "refactor(tags): use match statement for platform dispatch (#1365)",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "d1ebe59dedf03ba8248d3205dcc1db6275582384",
+  "time": 1786162609,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "d1ebe59dedf03ba8248d3205dcc1db6275582384",
+  "query": "refactor: add slots=True to frozen dataclasses (#1366)",
+  "files": [
+   "src/packaging/direct_url.py",
+   "src/packaging/pylock.py"
+  ],
+  "parent": "4e79787a31c99348649bb0dafee2a5078d3595be",
+  "time": 1786162076,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "4e79787a31c99348649bb0dafee2a5078d3595be",
+  "query": "fix(tags): preserve explicitly empty platform iterables (#1360)",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "b097450461523502ada842f98274449ad74ff1ff",
+  "time": 1786153193,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "b80e6eb0a6c0f61dcaa9b1587f3aab370263dc65",
+  "query": "fix(pylock): respect explicitly empty environments in select() (#1362)",
+  "files": [
+   "src/packaging/pylock.py"
+  ],
+  "parent": "3db4261366eebeb802574458dd037b3e13515e2e",
+  "time": 1785966687,
+  "tests": [
+   "tests/test_pylock_select.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "2d873eb6002021a8c007c933fbdab58b37a5079b",
+  "query": "fix(metadata): fold every line boundary when writing headers (#1356)\n* fix(metadata): fold every line boundary when writing headers\n\n* fix(metadata): clarify fold rationale, add end-to-end regression test\n\nThe header injection only happens on CPython releases without the\nCVE-2024-6923 fix; patched releases raise HeaderWriteError for a bare\ncarriage return instead. Reword the comment and changelog to say so, add\nthe PR reference, and test the fold through Metadata.as_rfc822() and the\nexotic-boundary rejection in Summary validation.\n\nAssisted-by: ClaudeCode:claude-fable-5\n\n* docs: reduce changelog entry\n\n\n\n---------",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "413d006fadf5b9b14d78ad444201d8189bff8c64",
+  "time": 1785546858,
+  "tests": [
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "4eb0753dba8fcaaac8eb75463374e448f0931558",
+  "query": "docs(metadata): explain selective field validation (#1342)\n* docs(metadata): explain selective field validation\n\n* docs(metadata): reword selective validation intro\n\nAssisted-by: ClaudeCode:claude-fable-5\n\n* docs(metadata): document lazy validation\n\n---------",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "77e9ed42b6db9c5c011a5148047a356ebe42692a",
+  "time": 1785245787,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "77e9ed42b6db9c5c011a5148047a356ebe42692a",
+  "query": "feat(tags): add pure Python tag generator (#1346)",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "7cea5e88671ed14016e9ab3dd08eab064f596564",
+  "time": 1785245707,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "26fa1d42ccd98010d5fcf701dd10069e761b034c",
+  "query": "fix: reject invalid interpreter tags (#1351)\n* Reject invalid interpreter tags\n\nValidate interpreter components as identifiers so malformed wheel filenames such as 2.7.6 no longer expand into numeric tags.\n\n* Clarify interpreter tag validation docs\n\nDescribe the exact validation boundary: interpreter components must be identifiers, while other non-empty tag components remain accepted.",
+  "files": [
+   "src/packaging/tags.py",
+   "src/packaging/utils.py"
+  ],
+  "parent": "826426fc88773515fab149a5f6bde85761e57fbb",
+  "time": 1785210028,
+  "tests": [
+   "tests/test_tags.py",
+   "tests/test_utils.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "826426fc88773515fab149a5f6bde85761e57fbb",
+  "query": "fix(pylock): respect an explicitly empty tag sequence in select() (#1349)",
+  "files": [
+   "src/packaging/pylock.py"
+  ],
+  "parent": "b62954b62d04f58a939d2856c67ebe4de32cdb5d",
+  "time": 1784981593,
+  "tests": [
+   "tests/test_pylock_select.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "ba0188d4f1e3a376f37b6264d9aa8ce378f42dd5",
+  "query": "feat(specifiers): add accepted-version relation helpers (#1313)\n* feat(specifiers): add set relation helpers\n\n* Refine SpecifierSet relation helper names\n\n* Revert \"Refine SpecifierSet relation helper names\"\n\nThis reverts commit 6d141822b187e3a3805d7210b9dcab274b46d1ae.\n\n* chore: drop unused type ignore\n\n\n\n* docs: clarify relation helper error cases\n\n---------",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "189a76d54d64899adbca907c2a3efa5b6befdb28",
+  "time": 1784645792,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "189a76d54d64899adbca907c2a3efa5b6befdb28",
+  "query": "fix(parser): require true end of input (#1345)",
+  "files": [
+   "src/packaging/_tokenizer.py"
+  ],
+  "parent": "0bfc3cea4f9fe1b1b0c80ce06f02bd2433500c81",
+  "time": 1784634199,
+  "tests": [
+   "tests/test_markers.py",
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "fe18f139c5b3d73cd9fdd9b25f1eda1b6fd7ba15",
+  "query": "fix(requirements): normalize invalid specifier errors (#1332)",
+  "files": [
+   "src/packaging/requirements.py"
+  ],
+  "parent": "9c652e4b4ced3c94f133a1b91c726023f0950b4f",
+  "time": 1784566401,
+  "tests": [
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "9c652e4b4ced3c94f133a1b91c726023f0950b4f",
+  "query": "feat(pylock): allow select() to prefer source distributions (#1334)\n* feat(pylock): allow select() to prefer source distributions\n\n* test(pylock): preserve fallback coverage for sdist preference\n\n* Apply review suggestion for sdist predicate\n\n* Cover sdist-only predicate calls\n\n* test(pylock): clarify distribution fixture name\n\n---------",
+  "files": [
+   "src/packaging/pylock.py"
+  ],
+  "parent": "8af75907bf1140071a6a706874fcf1d73cc39c71",
+  "time": 1784563116,
+  "tests": [
+   "tests/test_pylock_select.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "8af75907bf1140071a6a706874fcf1d73cc39c71",
+  "query": "fix: wheel filename regex for \\n at end of string (#1341)",
+  "files": [
+   "src/packaging/utils.py"
+  ],
+  "parent": "9c6f09ba6b313a561d6a64d988647ff3115e82ae",
+  "time": 1784562297,
+  "tests": [
+   "tests/test_utils.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "9c6f09ba6b313a561d6a64d988647ff3115e82ae",
+  "query": "docs(utils): clarify is_normalized_name roundtrip only holds for valid names (#1291)\nis_normalized_name documented itself as 'canonicalize_name roundtrips to\nthe same value', but canonicalize_name does not enforce that a name starts\nand ends with an alphanumeric, so a name like '-not-legal' roundtrips\nwithout being a normalized (valid) name. Note the valid-name caveat and\nadd doctests showing the leading-hyphen case.",
+  "files": [
+   "src/packaging/utils.py"
+  ],
+  "parent": "206834025040aca6f8a2fdfc4039dbfa2a9861a6",
+  "time": 1784523369,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "206834025040aca6f8a2fdfc4039dbfa2a9861a6",
+  "query": "fix(metadata): aggregate from_email validation errors (#1268)\n* fix(metadata): aggregate from_email validation errors\n\n* fix(metadata): repair from_email aggregation CI\n\n* refactor(metadata): simplify from_email error aggregation\n\nfrom_raw(validate=True) always raises ExceptionGroup (never a bare\nInvalidMetadata), so drop the dead except branch and the two tests that\nmonkeypatched from_raw to exercise it. The required-field dedup check\nreduces to membership in unparsed plus absence from raw, since from_raw\nonly reports fields from raw or the required set. Also hoist the\nrepeated message string in _process_description_content_type.\n\nAssisted-by: ClaudeCode:claude-fable-5\n\n* chore: very minor simplification\n\n\n\n* refactor(metadata): drop Description-Content-Type tightening from this PR\n\nThe malformed Description-Content-Type validation is being split out\ninto its own PR, leaving only the from_email error aggregation here.\n\nAssisted-by: ClaudeCode:claude-fable-5\n\n* refactor(metadata): use _ErrorCollector.on_exit in from_email\n\nThe explicit raise with 'from None' is unneeded: finalize raises after\nthe except block has exited, so no exception context is chained.\n\nAssisted-by: ClaudeCode:",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "5b583e309996a085ad3b5b045f3bf50a09c11b58",
+  "time": 1784523254,
+  "tests": [
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "5b583e309996a085ad3b5b045f3bf50a09c11b58",
+  "query": "fix: preserve marker quote semantics when serializing values (#1213)",
+  "files": [
+   "src/packaging/_parser.py"
+  ],
+  "parent": "2497782b2bb03812d2a12ae882a4390c61ec5061",
+  "time": 1784523046,
+  "tests": [
+   "tests/test_markers.py",
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "abf000549c2ec5b31357046498d6e4f0f9d7d743",
+  "query": "fix(metadata): accept UTF-8 charset case-insensitively (#1330)\n* fix(metadata): accept UTF-8 charset case-insensitively\n\n* Use lower for ASCII charset comparison\n\n---------",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "58c6cd700bdfd33cb3ebfbb9ad5d8cfde4e82f08",
+  "time": 1784521462,
+  "tests": [
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "58c6cd700bdfd33cb3ebfbb9ad5d8cfde4e82f08",
+  "query": "Add `VersionRange.to_specifier_set` (#1270)",
+  "files": [
+   "src/packaging/ranges.py"
+  ],
+  "parent": "09cd322453d90bc234d08c8e32e1fb6a41786ee7",
+  "time": 1784332142,
+  "tests": [
+   "tests/property/strategies.py",
+   "tests/property/test_ranges_cross_epoch.py",
+   "tests/property/test_ranges_to_specifier_set.py",
+   "tests/test_ranges.py",
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "6f52c6b62e4d79551a2b99fb5a5ff99e12196ba4",
+  "query": "Percent-decode pylock file names derived from url (#1314)\nLocal versions like 2.12.1+cu130 are encoded as 2.12.1%2Bcu130 in a url; decode the basename so the resulting wheel/sdist file name is\nvalid.",
+  "files": [
+   "src/packaging/pylock.py"
+  ],
+  "parent": "9d0ec47b36a1bcdf705b397b84cd89272410a00d",
+  "time": 1784313981,
+  "tests": [
+   "tests/test_pylock.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "9d0ec47b36a1bcdf705b397b84cd89272410a00d",
+  "query": "fix(metadata): reject malformed Description-Content-Type values (#1329)\n* fix(metadata): reject malformed Description-Content-Type values\n\nSurface email-parser exceptions and header defects for\nDescription-Content-Type as InvalidMetadata instead of leaking\nIndexError (e.g. \"text/plain; x*\") or silently accepting\ndefective values.\n\nExtracted from #1268.\n\n\nAssisted-by: ClaudeCode:claude-fable-5\n\n* fix(metadata): accurate message for defective Description-Content-Type\n\nThe parse-error and header-defect paths reused the \"must be one of\"\nmessage, which is wrong when the content type itself is valid but a\nparameter is malformed. Say the value is not a valid content type\ninstead, including the defect text when there is one.\n\nAssisted-by: ClaudeCode:claude-fable-5\n\n* chore: clean up formatting a little\n\n\n\n---------",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "1a9c4cb6b6aac7fb6137fcdc4f440af912d8d87f",
+  "time": 1783774739,
+  "tests": [
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "1a9c4cb6b6aac7fb6137fcdc4f440af912d8d87f",
+  "query": "fix: make InvalidMetadata and CyclicDependencyGroup picklable (#1328)\nBoth exceptions have __init__ signatures that don't match self.args, so\nthe default exception reduction failed with a TypeError when unpickling.\nAdd __reduce__ implementations that reconstruct from the original\nconstructor arguments.\n\nAssisted-by: ClaudeCode:claude-fable-5",
+  "files": [
+   "src/packaging/dependency_groups.py",
+   "src/packaging/metadata.py"
+  ],
+  "parent": "458b0ae53e5a4261df851657d147e590b4546eb2",
+  "time": 1783744730,
+  "tests": [
+   "tests/test_dependency_groups.py",
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "458b0ae53e5a4261df851657d147e590b4546eb2",
+  "query": "fix(metadata): don't rewrite user values containing '{field}' in errors (#1327)\n_invalid_metadata() ran a deferred placeholder substitution\n(str.format_map) over the fully interpolated message, so a user value\ncontaining braces crashed with KeyError/ValueError and a value with the\nliteral text '{field}' was replaced by the field name. Drop the\nplaceholder mechanism and interpolate the field name directly at each\ncall site.\n\nAssisted-by: ClaudeCode:claude-opus-4.8",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "30824d9e3b33372a81af5e7a1d7e2ceb95e348c6",
+  "time": 1783741413,
+  "tests": [
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "30824d9e3b33372a81af5e7a1d7e2ceb95e348c6",
+  "query": "fix(dependency_groups): collect InvalidRequirement instead of leaking it (#1302)",
+  "files": [
+   "src/packaging/dependency_groups.py"
+  ],
+  "parent": "cf100d20e09c270cb6e19e72edbd0d40728de501",
+  "time": 1783688774,
+  "tests": [
+   "tests/test_dependency_groups.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "cf100d20e09c270cb6e19e72edbd0d40728de501",
+  "query": "perf(markers): cache the default environment (#1250)\n* perf(markers): avoid rebuilding default environment on every evaluate\n\nProfiling showed default_environment() accounted for ~25% of\nMarker.evaluate() time. Its values are derived from process-constant\ndata (the running interpreter and host platform), so rebuilding them on\nevery call is wasteful.\n\nAdd a private functools.lru_cache wrapper, _cached_default_environment,\nused only by Marker.evaluate(). The public default_environment() is\nunchanged and still returns a fresh dict on every call so callers may\nmutate the result. evaluate() shallow-copies the cached dict before\napplying context, environment overrides, and _repair_python_full_version\nso the shared cache is never mutated; a shallow copy suffices because all\nvalues are immutable strings.\n\ntest_python_full_version_untagged patches platform.python_version and\ncalls evaluate(), so it now clears the cache around the patch to keep it\nvisible regardless of test order. A new regression test pins that an\nevaluate() call with overrides does not leak into the cached environment.\n\nAssisted-by: ClaudeCode:claude-opus-4-8\n\n* perf(markers): cache default_environment itself, not just eva",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "4c663c9ef5e1ec4f64b01ea9a61c981890a56407",
+  "time": 1783658294,
+  "tests": [
+   "tests/conftest.py",
+   "tests/test_markers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "4c663c9ef5e1ec4f64b01ea9a61c981890a56407",
+  "query": "fix(markers): normalize extras/dependency_groups membership values at parse time (#1310)\n`_normalize_extras` (run in `Marker.__init__`) canonicalized only the singular `extra == \"X\"` form. The plural set-valued membership forms `\"X\" in extras` and `\"X\" in dependency_groups` were left un-normalized at parse time, so `__str__`/`__eq__`/`__hash__` disagreed with `evaluate()` (whose `_normalize` canonicalizes both operands for these keys) and with PEP 685 (extras) / PEP 735 (dependency groups), which mandate PEP 503 normalization. Extend the parse-time normalizer to canonicalize the membership literal, mirroring the existing extra guards, and add\nregression tests for str/eq/hash consistency (both `in` and `not in`).",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "c411a96fea8dd0091db7044c52d26bfb2e70cfa8",
+  "time": 1783619518,
+  "tests": [
+   "tests/test_markers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "c411a96fea8dd0091db7044c52d26bfb2e70cfa8",
+  "query": "feat(ranges): clip pre-release opt-in to bounds to prevent pre-release leaks (#1311)",
+  "files": [
+   "src/packaging/_ranges.py",
+   "src/packaging/ranges.py",
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "9377ef40591513b0de635a9607491f32daf6d13f",
+  "time": 1783562093,
+  "tests": [
+   "tests/property/strategies.py",
+   "tests/property/test_ranges_pep440_extended.py",
+   "tests/property/test_ranges_set_algebra.py",
+   "tests/property/test_ranges_set_relations.py",
+   "tests/test_ranges.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "f0620a997147fefd6844af9745c7bf28b43cce29",
+  "query": "fix(tags): raise InvalidTag for malformed tag field counts (#1238)\n* fix: raise InvalidTag for malformed tag field counts\n\n* Use EAFP for tag component unpacking\n\n* docs(tags): note wrong-component-count case in InvalidTag docstrings\n\nBroaden the InvalidTag class docstring, the parse_tag :raises InvalidTag:\nentry, and the unreleased 26.3 versionadded note to also cover tags that\ndo not have exactly three components (per review).\n\n---------",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "a33b2941bf334823ab48b059611158d37da5846e",
+  "time": 1783473758,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "a33b2941bf334823ab48b059611158d37da5846e",
+  "query": "fix(version): set _hash_cache when copying a Version in _TrimmedRelease (#1242)\nThe fast path in `_TrimmedRelease.__init__` copied all Version slots from\nthe source object except `_hash_cache`, leaving that slot uninitialized.\nCalling `hash()` on the resulting instance raised `AttributeError` because\n`Version.__hash__` reads the slot unconditionally.\n\nThe fix copies `_hash_cache` unconditionally, mirroring `_key_cache`;\nevery Version construction path initializes the slot, so it is always\npopulated on the source object.  Two regression tests cover both the\nfresh-Version and pre-hashed-Version cases.\n\nAssisted-by: ClaudeCode:claude-sonnet-4-6\nAssisted-by: ClaudeCode:claude-fable-5",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "9d4927b661d44a5a74d31890c9a777838fe31760",
+  "time": 1783473730,
+  "tests": [
+   "tests/test_version.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "9d4927b661d44a5a74d31890c9a777838fe31760",
+  "query": "fix(version): raise InvalidVersion for non-str pre letters in from_parts (#1241)\n`_validate_pre` normalized the letter with `.lower()` before any type\ncheck, so a non-string first element escaped as `AttributeError` instead\nof `InvalidVersion`: `Version.from_parts(release=(1,), pre=(1, 1))`.\nThe letter is now type-checked before it is normalized, matching how the\nsibling validators report bad types.\n\nAssisted-by: ClaudeCode:claude-opus-4-8\nAssisted-by: ClaudeCode:claude-fable-5",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "d5fedc90bba333ed0962ba5dfb7072d38f2c1d84",
+  "time": 1783473706,
+  "tests": [
+   "tests/test_version.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "d5fedc90bba333ed0962ba5dfb7072d38f2c1d84",
+  "query": "perf: add __slots__ to Requirement (#1320)",
+  "files": [
+   "src/packaging/requirements.py"
+  ],
+  "parent": "2b6726cec7bd55fd3adda07054d0a41288d44eba",
+  "time": 1783467920,
+  "tests": [
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "2b6726cec7bd55fd3adda07054d0a41288d44eba",
+  "query": "fix(_musllinux): pass archs as a list in the __main__ debug block (#1280)",
+  "files": [
+   "src/packaging/_manylinux.py",
+   "src/packaging/_musllinux.py"
+  ],
+  "parent": "a0661b5f5c8838af81c5098b2a564e62852decb4",
+  "time": 1783447786,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "a0661b5f5c8838af81c5098b2a564e62852decb4",
+  "query": "fix(direct_url): require absolute file URLs for local directories (#1297)\n* fix: require absolute file URLs for dir_info\n\n* Avoid reparsing direct_url file URLs\n\n* Update src/packaging/direct_url.py\n\n\n\n---------",
+  "files": [
+   "src/packaging/direct_url.py"
+  ],
+  "parent": "d3e7f5d96da0c27103324cb9fb349b54e753a877",
+  "time": 1783441169,
+  "tests": [
+   "tests/test_direct_url.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "d3e7f5d96da0c27103324cb9fb349b54e753a877",
+  "query": "fix(version): reject non-string versions consistently (#1319)\n* fix(version): reject non-string versions consistently\n\n* fix(version): handle non-string fast-path errors lazily\n\n---------",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "9a11fba3d53215dc2ff08d8e9d0d5780c08fbe8f",
+  "time": 1783440899,
+  "tests": [
+   "tests/test_specifiers.py",
+   "tests/test_version.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "9a11fba3d53215dc2ff08d8e9d0d5780c08fbe8f",
+  "query": "fix(pylock): reject bools where TOML integers are expected (#1244)\n* fix(pylock): reject bools where TOML integers are expected\n\nBecause bool is a subclass of int in Python, isinstance(True, int) is true,\nso the _get helper accepted a boolean wherever an integer was expected. This\nmeant a lockfile with, for example, size = true would validate and set\nPackageWheel.size to True. TOML distinguishes booleans from integers, so _get\nnow rejects a boolean when the expected type is int, raising the usual\nPylockValidationError with the field context, following the existing\nstr-versus-Sequence special case.\n\nAssisted-by: ClaudeCode:claude-opus-4-8",
+  "files": [
+   "src/packaging/pylock.py"
+  ],
+  "parent": "c34f81d244cbbc679d2b5a238f485afa214385ae",
+  "time": 1783429207,
+  "tests": [
+   "tests/test_pylock.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "c34f81d244cbbc679d2b5a238f485afa214385ae",
+  "query": "docs(requirements): backfill API version directives (#1317)",
+  "files": [
+   "src/packaging/requirements.py"
+  ],
+  "parent": "2c688aa15f65da80defa27e8c91d3bb82a4b5dd6",
+  "time": 1783404327,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "2c688aa15f65da80defa27e8c91d3bb82a4b5dd6",
+  "query": "fix(markers): raise UndefinedComparison for set-valued variables used outside the membership form (#1265)",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "1b00eeffc6bec070c10e7e6ecf03c03f9789eed2",
+  "time": 1783404076,
+  "tests": [
+   "tests/test_markers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "1b00eeffc6bec070c10e7e6ecf03c03f9789eed2",
+  "query": "fix(metadata): route multipart payloads to unparsed instead of asserting (#1247)\n* fix(metadata): route multipart payloads to unparsed instead of asserting\n\nA multipart/mixed METADATA payload makes email's get_payload() return a\nlist (str input) or None (bytes input), tripping the bare assert in\n_get_payload with an AssertionError -- and under python -O the asserts\nare stripped, silently storing a list/None as the description.\n\nRaise the catchable ValueError the caller already handles, so the body\nfalls into unparsed like other unparsable data, with no contract change.\nSurfaced by the Fable review in #1239.\n\n* Address review: trim test and drop crash-framing comments\n\nhenryiii: tests had too many comments and the test could be shorter; the\n'instead of crashing' framing isn't meaningful (an assert is an exception\ntoo \u2014 the point is it vanishes under -O). Trimmed the regression test and\nthe inline comments; kept the catchable ValueError.\n\n---------",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "e808c8aa0ed5d471f524d648904322ccd1c420e4",
+  "time": 1783401165,
+  "tests": [
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "391a25e6c39a7e43f13f25ac805279104430f3e7",
+  "query": "fix(tags): raise SystemError for malformed cpython EXT_SUFFIX in _generic_abi (#1301)\nA cpython-prefixed soabi with no version component (e.g. EXT_SUFFIX\n\".cpython.so\") passes the top-of-function guard and the len(parts) < 3\ncheck, but then hits soabi.split(\"-\")[1] and raises an opaque IndexError\nthat escapes the public generic_tags()/sys_tags() API. Every other\ninterpreter branch uses split(\"-\")[0] or a slice and never indexes past\nthe end, so only the cpython branch leaks.\n\nThis is the same wrong-exception-leak class fixed in #1271 (empty\nEXT_SUFFIX), just one branch deeper in the same function. Guard the\ncpython soabi split and raise the documented SystemError instead, and\nadd a regression test.",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "0a85b41e24c9b55b83f05ae696d73e8294a5b094",
+  "time": 1783399157,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "0a85b41e24c9b55b83f05ae696d73e8294a5b094",
+  "query": "fix(markers): keep parentheses of a nested group when serializing (#1316)",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "c4fb81ff6eba16fdd24d50e9d9d002fdbece6dd4",
+  "time": 1783341767,
+  "tests": [
+   "tests/test_markers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "c4fb81ff6eba16fdd24d50e9d9d002fdbece6dd4",
+  "query": "fix(ranges): require matching pre-release policy in difference (#1306)\n* fix(ranges): require matching pre-release policy in difference\n\nintersection and union raise on operands with different configured\npre-release policies; difference did not, so a - b silently succeeded\nwhere a & ~b raised, dropping a pre-release the subtrahend's policy\nexcludes. Add the same _check_policy_compat guard.\n\n* fix(ranges): correct is_subset for === literals",
+  "files": [
+   "src/packaging/ranges.py"
+  ],
+  "parent": "2af7404a8fc03b74e778d0a4d8aa90cb9fafdbf3",
+  "time": 1783021464,
+  "tests": [
+   "tests/test_ranges.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "c7d859d1333887226f521f59b1304257c04eeca2",
+  "query": "docs(requirements): note normalized Requirement comparisons (#1300)",
+  "files": [
+   "src/packaging/requirements.py"
+  ],
+  "parent": "4c362e39d4834d2973cd9b02a6f42a4cc6b937cf",
+  "time": 1782781369,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "4c362e39d4834d2973cd9b02a6f42a4cc6b937cf",
+  "query": "feat: add parse_tag limit for compressed tags (#1224)\n* Add parse_tag limit for compressed tags\n\n* Update src/packaging/tags.py\n\n\n\n* Fix parse_tag docstring\n\n---------",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "84833cc16be84bc7f1d9f64e2818afe0dd48aade",
+  "time": 1782760623,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "84833cc16be84bc7f1d9f64e2818afe0dd48aade",
+  "query": "fix(utils): reject empty project name in wheel/sdist filename parsers (#1305)",
+  "files": [
+   "src/packaging/utils.py"
+  ],
+  "parent": "fb82782df51f9a33bf9d2a489361a3784bb739ff",
+  "time": 1782755976,
+  "tests": [
+   "tests/test_utils.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "fb82782df51f9a33bf9d2a489361a3784bb739ff",
+  "query": "docs(ranges): add versionadded 26.3 to public VersionRange class (#1303)",
+  "files": [
+   "src/packaging/ranges.py"
+  ],
+  "parent": "0019d113dfc2db08c80e5ee73100ff6cab1dfe92",
+  "time": 1782676308,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "0019d113dfc2db08c80e5ee73100ff6cab1dfe92",
+  "query": "Add set relations and difference to VersionRange (#1298)",
+  "files": [
+   "src/packaging/ranges.py"
+  ],
+  "parent": "fbea07c1f23f182141ca4e2aacf5f82d1c6c9f45",
+  "time": 1782578249,
+  "tests": [
+   "tests/property/test_ranges_pubgrub.py",
+   "tests/property/test_ranges_set_relations.py",
+   "tests/test_ranges.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "fbea07c1f23f182141ca4e2aacf5f82d1c6c9f45",
+  "query": "fix(requirements): clarify post-release prefix wildcard errors (#1299)\n* Clarify post-release prefix wildcard errors\n\n* style: apply ruff format to post-release prefix test\n\n---------",
+  "files": [
+   "src/packaging/_parser.py"
+  ],
+  "parent": "d2fa92384821919d48eab89bae087b950637d52a",
+  "time": 1782532517,
+  "tests": [
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "d2fa92384821919d48eab89bae087b950637d52a",
+  "query": "fix(ranges): preserve autodetected prerelease policy when union collapses to full (#1295)\n* fix: preserve prerelease policy in full range unions\n\n* refactor: drop vestigial union collapse branch\n\n---------",
+  "files": [
+   "src/packaging/ranges.py"
+  ],
+  "parent": "dec2caffa063d77dd40627fd9baf7a0f9cff227a",
+  "time": 1782437016,
+  "tests": [
+   "tests/test_ranges.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "fbd0d4b4b83ba492ec9d5dd4eaa8e8df33288b1f",
+  "query": "requirement: Normalize requested extra names for comparison and hashing (#1278)\n* requirement: Normalize requested extra names for comparison and hashing\n\nThis is required since PEP 685 was adopted. Notably, this doesn't handle\nextra _markers_.\n\n* Update src/packaging/requirements.py\n\n\n\n---------",
+  "files": [
+   "src/packaging/requirements.py"
+  ],
+  "parent": "5d3d16451e77e2e4b7f5224c9812f308b6ac3cb0",
+  "time": 1782357885,
+  "tests": [
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "e80f70f8b164ee4b0ef7634aafe8c6cc4ce00ca3",
+  "query": "fix(direct_url): parse URL scheme case-insensitively when checking for file URLs (#1240)",
+  "files": [
+   "src/packaging/direct_url.py"
+  ],
+  "parent": "0d799f1ae4ae15be8636ffb514dc014aa81c0b8e",
+  "time": 1782302324,
+  "tests": [
+   "tests/test_direct_url.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "0d799f1ae4ae15be8636ffb514dc014aa81c0b8e",
+  "query": "feat: add public PEP 440 compliant `VersionRange` class (#1267)",
+  "files": [
+   "src/packaging/_ranges.py",
+   "src/packaging/ranges.py",
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "0cc1cc8eea11da73a3ae540b92c51255d7d1d690",
+  "time": 1782277932,
+  "tests": [
+   "tests/property/strategies.py",
+   "tests/property/test_ranges_cross_epoch.py",
+   "tests/property/test_ranges_pep440_extended.py",
+   "tests/property/test_ranges_pubgrub.py",
+   "tests/property/test_ranges_set_algebra.py",
+   "tests/test_ranges.py",
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "0cc1cc8eea11da73a3ae540b92c51255d7d1d690",
+  "query": "Fix invalid license expression forms (#1266)",
+  "files": [
+   "src/packaging/licenses/__init__.py"
+  ],
+  "parent": "b19df947aa03658c776e44c3005b9c860d5b5c8d",
+  "time": 1782235996,
+  "tests": [
+   "tests/test_licenses.py",
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "b19df947aa03658c776e44c3005b9c860d5b5c8d",
+  "query": "fix(markers): raise UndefinedEnvironmentName (a KeyError subclass) for missing env keys (#1276)\nPer @henryiii's review on #1239: make UndefinedEnvironmentName a KeyError\nsubclass (was ValueError) and actually raise it from Marker.evaluate(), so the\nexported exception becomes meaningful and the documented :raises: is true again.\n\nMissing environment keys previously surfaced as a bare KeyError straight from\nthe dict lookup in _evaluate_markers; tests pinned that KeyError. Because\nUndefinedEnvironmentName now subclasses KeyError, that contract is preserved\n(existing 'with pytest.raises(KeyError)' assertions still pass and external\n'except KeyError' keeps working) while callers can catch the specific type.\n\nrefs #1239",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "d406cb4dd392d883beb8f25f83dd8f7179b6d504",
+  "time": 1782184701,
+  "tests": [
+   "tests/test_markers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "d406cb4dd392d883beb8f25f83dd8f7179b6d504",
+  "query": "docs: render __all__ exports BuildTag/BaseSpecifier/AppleVersion/PythonVersion in the API reference (#1277)\n* docs: render __all__ aliases that lack docstrings\n\nBuildTag, BaseSpecifier, AppleVersion and PythonVersion are in their\nmodules' __all__ but had no docstrings, so Sphinx autodoc rendered them\nempty or dropped them. Add one-line docstrings (mirroring the existing\nNormalizedName alias-doc pattern) and, for the two tags aliases that no\ndirective referenced, add autodata directives in docs/tags.rst.\n\nDocs only; no behavior change. Item from #1239.\n\n* Apply suggestion from @henryiii\n\n---------",
+  "files": [
+   "src/packaging/specifiers.py",
+   "src/packaging/tags.py",
+   "src/packaging/utils.py"
+  ],
+  "parent": "b61e85eafa19e247fc8161a25cdcad5e30fc5b83",
+  "time": 1782184686,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "b61e85eafa19e247fc8161a25cdcad5e30fc5b83",
+  "query": "docs(markers): add docstrings to Marker.__and__/__or__ (#1274)\nThey shipped in 26.1 (#1146) but had no docstrings, so autodoc dropped\n__and__ from the API Reference and rendered __or__ with the inherited\nobject.__or__ text. Refs #1239.",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "256686340e6b9247fae23045715d54bac9b3204c",
+  "time": 1781928937,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "256686340e6b9247fae23045715d54bac9b3204c",
+  "query": "fix(tags): raise SystemError for empty EXT_SUFFIX in _generic_abi (#1271)\nAn empty-string EXT_SUFFIX passed the isinstance guard and then raised a\ncryptic IndexError via ext_suffix[0] instead of the intended SystemError.\nUse not ext_suffix.startswith(\".\") so the empty case raises the actionable\nSystemError on the public sys_tags()/generic_tags() path.",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "1ecb191ad00037cf4d2ae9d468ef1ac594521127",
+  "time": 1781879809,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "6115033aa6469c0d0f78e53be5cc47b1fbd4b3e7",
+  "query": "fix(markers): wrap malformed string literal errors (#1249)",
+  "files": [
+   "src/packaging/_parser.py"
+  ],
+  "parent": "adc6f21199435de1903585f98c0277af66ec02f0",
+  "time": 1781878539,
+  "tests": [
+   "tests/test_markers.py",
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "adc6f21199435de1903585f98c0277af66ec02f0",
+  "query": "docs(utils): annotate parse_wheel_filename 26.3 change + sdist :raises (#1273)\nparse_wheel_filename gained empty-tag-component rejection in 26.3 (#1234)\nbut only parse_tag got the matching annotation; add .. versionchanged:: 26.3.\nparse_sdist_filename's :raises list omitted the invalid-version case (the\nVersion() call is wrapped as InvalidSdistFilename); add it. Both from #1239.",
+  "files": [
+   "src/packaging/utils.py"
+  ],
+  "parent": "82ca37d936dfcfa4d64f57d52d0a24ccfbf1be61",
+  "time": 1781876106,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "82ca37d936dfcfa4d64f57d52d0a24ccfbf1be61",
+  "query": "fix(tags): forward warn to generic_tags() in sys_tags (#1264)\n* fix(tags): forward warn to generic_tags() in sys_tags\n\n* test(tags): assert sys_tags forwards warn to generic_tags",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "07265129295b4b95b9143b50e3ce4709f31a8c49",
+  "time": 1781875318,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "07265129295b4b95b9143b50e3ce4709f31a8c49",
+  "query": "fix: normalize nested extra marker values (#1246)\n* Normalize nested extra marker values\n\n* test(markers): variable-vs-variable extra atom is not normalized\n\nAdd a regression test for the case where extra is compared to another\nenvironment variable rather than a string literal. The isinstance guards\nensure such atoms are left untouched instead of being rewritten into a\nnormalized string literal.\n\nAssisted-by: ClaudeCode:claude-opus-4.8\n\n---------",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "349abfad0688f42eb835ed8a10380d6cbf6940e7",
+  "time": 1781612971,
+  "tests": [
+   "tests/test_markers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "349abfad0688f42eb835ed8a10380d6cbf6940e7",
+  "query": "fix: dependency group malformed parse caching (#1248)\n* Fix dependency group malformed parse caching\n\n* style: format dependency group include\n\n* Address review: assign message to a variable before errors.error()\n\nhenryiii: prefer the 'msg = ...; errors.error(TypeError(msg))' form (PR #981\nstyle) for the include-group type error.\n\n* Return () instead of partial tuple in the error path (the value is discarded by the raising caller; clearer per review)\n\n---------",
+  "files": [
+   "src/packaging/dependency_groups.py"
+  ],
+  "parent": "e64c20eb7a854c72710d4c962bc8a95f343230e6",
+  "time": 1781582646,
+  "tests": [
+   "tests/test_dependency_groups.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "e64c20eb7a854c72710d4c962bc8a95f343230e6",
+  "query": "perf(specifiers): keep range caches across canonicalization (#1253)\n* perf(specifiers): keep range caches across canonicalization\n\nSpecifierSet._canonical_specs() deduplicated and sorted self._specs and\nthen reset both self._is_unsatisfiable and self._ranges. Canonicalization\nis semantics-preserving: it only changes the order and removes exact\nduplicates of the spec tuple, never the set of constraints.\n\nBoth caches depend only on the multiset-as-set of specifiers:\n\n- _ranges is the intersection of every spec's individual ranges. Each\n  spec's _to_ranges() depends only on that single spec, and\n  intersect_ranges implements set intersection, which is commutative,\n  associative, and idempotent. Reordering the fold or dropping a\n  duplicate spec (A intersect A == A) cannot change the result.\n- _is_unsatisfiable derives from _get_ranges() plus the arbitrary-equality\n  and prerelease-only checks, all of which are order- and\n  duplicate-insensitive.\n\nResetting the caches therefore discarded valid, expensive work: calling\ncontains() (which builds ranges) followed by str()/hash()/== forced the\nnext contains() to recompute the intersection. Leaving the caches intact\nkeeps them warm. The prer",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "26b89a05f6f404dbfd808f6ac60d744e8a5e0386",
+  "time": 1781579947,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "d8e08df11bfa50e987375546eda1f0ee3f27bd41",
+  "query": "fix(requirements): make Requirement.__hash__ consistent with __eq__ (#1232)\nEqual Requirements with trailing-zero-equivalent specifiers (e.g.\nfoo==1.0.0 and foo==1.0.0.0) compared equal but hashed differently,\nso they failed to deduplicate in sets and dicts. __hash__ hashed the\nnon-canonical str(self.specifier) via _iter_parts, while __eq__ compares\nthe canonical SpecifierSet. Hash the same components __eq__ uses.",
+  "files": [
+   "src/packaging/requirements.py"
+  ],
+  "parent": "664f049980f1873c458de72a449003b83173f445",
+  "time": 1781567352,
+  "tests": [
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "664f049980f1873c458de72a449003b83173f445",
+  "query": "Push PEP 440 logic into the range engine (#1259)",
+  "files": [
+   "src/packaging/_ranges.py",
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "155760e37acbe24bf82444f21e805006ef0b58c8",
+  "time": 1781489824,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "684427106cfbb3eae8f4ee9f4489c4d22757a9d2",
+  "query": "perf(manylinux): cache _manylinux module lookup process-wide (#1254)",
+  "files": [
+   "src/packaging/_manylinux.py"
+  ],
+  "parent": "0b8f100bbe5bc79920d4a0a2ee5712f86175893c",
+  "time": 1781403966,
+  "tests": [
+   "tests/test_manylinux.py",
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "0b8f100bbe5bc79920d4a0a2ee5712f86175893c",
+  "query": "fix: duplicate explicit abi3t tags (#1245)\n* Fix duplicate explicit abi3t tags\n\n* test(tags): loop abi3t expected tags per review\n\nReplace the explicit cp314..cp32 abi3t Tag list in the (3, 15)\ncp315t+abi3t case with a comprehension, per @henryiii's review\nsuggestion. range(14, 1, -1) reproduces cp314..cp32 exactly, so the\nasserted tag set is unchanged.\n\n* test(tags): rerun formatter on the abi3t comprehension\n\nCollapse the abi3t comprehension onto one line per the formatter; no\nchange to the asserted tag set.\n\n---------",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "bce44a178e0033b51200880de3a1cb9bfadfb849",
+  "time": 1781327268,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "bce44a178e0033b51200880de3a1cb9bfadfb849",
+  "query": "perf: add __slots__ to token classes (#1258)",
+  "files": [
+   "src/packaging/_tokenizer.py"
+  ],
+  "parent": "e7f0351352783a8a2f17f8fe15d8504f604468eb",
+  "time": 1781322263,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "e7f0351352783a8a2f17f8fe15d8504f604468eb",
+  "query": "Fix post-release boundary intersections and unsatisfiable cases (#1257)",
+  "files": [
+   "src/packaging/_ranges.py"
+  ],
+  "parent": "d2ac6ba3f819cb5c81d79f4820db205d6f8bc126",
+  "time": 1781321317,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "d2ac6ba3f819cb5c81d79f4820db205d6f8bc126",
+  "query": "perf(utils): precompile the wheel project-name pattern (#1256)\nEvery other pattern in this module is compiled at import time; the\nproject-name check in parse_wheel_filename was the one inline re.match\nleft. The redundant \\d inside \\w is also dropped; the match behavior\nis unchanged.\n\nAssisted-by: ClaudeCode:claude-fable-5",
+  "files": [
+   "src/packaging/utils.py"
+  ],
+  "parent": "54c697714e19da8659b67b5e96eb12a1f8250f9d",
+  "time": 1781320347,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "54c697714e19da8659b67b5e96eb12a1f8250f9d",
+  "query": "perf(tags): skip platform.mac_ver() when version and arch are given (#1255)\nWhen both `version` and `arch` are supplied to `mac_platforms()`, the\ncall to `platform.mac_ver()` (which re-reads SystemVersion.plist) was\nunconditional and unnecessary. Defer it behind `version is None or arch\nis None` so cross-targeting calls pay no system I/O. The existing\n`(10, 16)` subprocess fallback for SDK-compat mode is preserved inside\nthe `version is None` branch. Adds a regression test asserting zero\ncalls to `platform.mac_ver()` when both arguments are provided.\n\nAssisted-by: ClaudeCode:claude-sonnet-4-6",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "515396b33254952b3f9763fad9a4c0a7ac6aa350",
+  "time": 1781320306,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "515396b33254952b3f9763fad9a4c0a7ac6aa350",
+  "query": "docs(direct_url): render ArchiveInfo, DirInfo, VcsInfo fields via autoclass (#1225)\n* docs(direct_url): use autoclass for ArchiveInfo, DirInfo, VcsInfo\n\n* docs(direct_url): add class docstrings so autoclass renders cleanly\n\nThe bare `autoclass` directives emitted the dataclasses' auto-generated\nsignature as the docstring (`ArchiveInfo(*, ...)`), which docutils parsed\nas an unterminated inline-emphasis marker and failed the -W docs build.\nGive each class a one-line docstring and exclude __init__/__new__ to match\nthe DirectUrl directive, so the field tables render without warnings.\n\n* docs(direct_url): apply formatter to autoclass docstrings\n\n---------",
+  "files": [
+   "src/packaging/direct_url.py"
+  ],
+  "parent": "9cef9d088d142160b7b13705be191ce69c4e160d",
+  "time": 1781227059,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "9cef9d088d142160b7b13705be191ce69c4e160d",
+  "query": "fix: raise correct exception on invalid license (#1219)",
+  "files": [
+   "src/packaging/licenses/__init__.py"
+  ],
+  "parent": "1529771b80cf6a327afdf33a8a0e7a96ac3f428f",
+  "time": 1781209815,
+  "tests": [
+   "tests/test_licenses.py",
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "1529771b80cf6a327afdf33a8a0e7a96ac3f428f",
+  "query": "perf: simply work done in parse_tag a bit (#1236)",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "e6cd4be75370b9730d70c7397ca2f873dae18f54",
+  "time": 1781018072,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "bf9e2d3ebecdf2d5617ea631039b8ddaf8501b4d",
+  "query": "docs(requirements): mirror `.. versionchanged:: 26.3` into requirements.rst (#1208)\n* docs(requirements): mirror `.. versionchanged:: 26.3` into requirements.rst\n\nThe Requirement docstring gained a `.. versionchanged:: 26.3` note in #1206;\nthe hand-written docs/requirements.rst reference mirrors these blocks (26.2\npresent) but was not synced.\n\n* docs(requirements): reframe 26.3 note as a 26.2 pickle-format regression fix (per review)\n\n* docs(requirements): sync 26.3 docstring note to the regression framing (match requirements.rst, per review)",
+  "files": [
+   "src/packaging/requirements.py"
+  ],
+  "parent": "ba17fcea2367a70cba21d6bfb0931ae476ee8583",
+  "time": 1780933092,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "ba17fcea2367a70cba21d6bfb0931ae476ee8583",
+  "query": "fix(utils): is_normalized_name rejects collapsed double-hyphen names (a--b) (#1230)",
+  "files": [
+   "src/packaging/utils.py"
+  ],
+  "parent": "283811bffee5da95bda6d5332cb88f8b231187a2",
+  "time": 1780932363,
+  "tests": [
+   "tests/test_utils.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "283811bffee5da95bda6d5332cb88f8b231187a2",
+  "query": "docs(dependency_groups): add `.. versionadded:: 26.1` to DependencyGroupInclude (#1223)",
+  "files": [
+   "src/packaging/dependency_groups.py"
+  ],
+  "parent": "c5b253b24ba5d4c242a73ff19b02ef0833ba5859",
+  "time": 1780931405,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "c5b253b24ba5d4c242a73ff19b02ef0833ba5859",
+  "query": "fix(utils): reject empty tag components in parse_wheel_filename/parse_tag (#1234)\nparse_wheel_filename/parse_tag silently built nonsense Tag('', 'none',\n'any') instances from filenames with an empty interpreter/ABI/platform\ncomponent. An empty component can never match a real sys_tags() entry, so\naccepting it masks upstream filename corruption.\n\nRaise a new InvalidTag(ValueError) from parse_tag and wrap it as\nInvalidWheelFilename, mirroring the UnsortedTagsError handling from #1150.\nNarrow on purpose: rejects only empty components, not the broader\ninterpreter-format grammar left unresolved in #577.",
+  "files": [
+   "src/packaging/tags.py",
+   "src/packaging/utils.py"
+  ],
+  "parent": "ffb76f30eb15753142d6c4b95c693f3e909cf135",
+  "time": 1780930217,
+  "tests": [
+   "tests/test_tags.py",
+   "tests/test_utils.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "ffb76f30eb15753142d6c4b95c693f3e909cf135",
+  "query": "docs(licenses): fix InvalidLicenseExpression docstring example error message (#1235)",
+  "files": [
+   "src/packaging/licenses/__init__.py"
+  ],
+  "parent": "b34d12acb28c9ad3a6b0b3cc82f03a4b0b98c8c0",
+  "time": 1780924928,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "08bb047794f4e70b157dacef4538b3a6e3492743",
+  "query": "fix: DirectUrl auth stripping with @ in passwords (#1218)",
+  "files": [
+   "src/packaging/direct_url.py"
+  ],
+  "parent": "28c299e8a823600dd66d4adeb7c7cc98e11089d2",
+  "time": 1780700890,
+  "tests": [
+   "tests/test_direct_url.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "28c299e8a823600dd66d4adeb7c7cc98e11089d2",
+  "query": "docs: add canonicalize_name version annotations (#1217)",
+  "files": [
+   "src/packaging/utils.py"
+  ],
+  "parent": "9d142069caf7a6e74f75e1c0a8a5fad674c7bc40",
+  "time": 1780694500,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "9d142069caf7a6e74f75e1c0a8a5fad674c7bc40",
+  "query": "docs(specifiers): note the key filter parameter was added in 26.1 (#1211)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "9db74ec23829f99e225479ccd52ffebcd2bbced0",
+  "time": 1780576538,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "618e8516a85eb3c44b60ba389254ccb7bb1fadd0",
+  "query": "docs(tags): add `.. versionchanged:: 26.3` for native linux_* tag ordering (#160) (#1216)",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "ffe717e22a6936d634fc2f5309cde79c64ab4543",
+  "time": 1780539743,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "0030fb8c17d60f7735d56cf004dbd455defe81d7",
+  "query": "docs: add `.. versionadded:: 26.1` to the new direct_url and dependency_groups modules (#1209)",
+  "files": [
+   "src/packaging/dependency_groups.py",
+   "src/packaging/direct_url.py"
+  ],
+  "parent": "5c163f5382fb6cba408b7c42efb8a03ffa041f4b",
+  "time": 1780401827,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "5c163f5382fb6cba408b7c42efb8a03ffa041f4b",
+  "query": "fix: preserve Requirement specifier prereleases across pickle (#1206)\nThe stable pickle format introduced in 26.2 stored only the requirement\nstring, which does not encode the specifier's explicit prereleases\noverride. Setting r.specifier.prereleases and pickling dropped it back to\nNone on load.\n\n__getstate__ now returns a (requirement_string, prereleases) tuple, and\n__setstate__ restores the override while still accepting the 26.2\nstring-only format and the pre-26.2 __dict__ format. Adds round-trip\ntests plus embedded 26.1 and 26.3 pickle binaries covering the override.\n\nCloses #1204\n\nAssisted-by: ClaudeCode:claude-opus-4.8",
+  "files": [
+   "src/packaging/requirements.py"
+  ],
+  "parent": "20262cf73c9a3b55eea0ce305fb5a8111911ef3c",
+  "time": 1780286743,
+  "tests": [
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "20262cf73c9a3b55eea0ce305fb5a8111911ef3c",
+  "query": "docs: add `.. versionadded:: 26.1` to remaining 26.1 public API (#1207)\n* docs(specifiers): add versionadded 26.1 to is_unsatisfiable\n\n* docs(pylock): add versionadded 26.1 to Pylock.select and PylockSelectError",
+  "files": [
+   "src/packaging/pylock.py",
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "401c583fcd515532888cd73999b4c0cc72a498fd",
+  "time": 1780277211,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "401c583fcd515532888cd73999b4c0cc72a498fd",
+  "query": "docs(tags): add  to UnsortedTagsError docstring (#1205)",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "cf5dc921b4e1e85b50e3146f94e69d0268d5543d",
+  "time": 1780233474,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "cf5dc921b4e1e85b50e3146f94e69d0268d5543d",
+  "query": "fix(pylock): add PylockSelectError to __all__ (#1202)",
+  "files": [
+   "src/packaging/pylock.py"
+  ],
+  "parent": "bd0e98d7ffec69f366b24b03a9b8f090b46dd60f",
+  "time": 1780064191,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "bd0e98d7ffec69f366b24b03a9b8f090b46dd60f",
+  "query": "fix versionchanged for abi3t (27.0 -> 26.1) (#1201)",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "605aef8e346a02eca2f261879dea4322f11985f5",
+  "time": 1780062922,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "45d15309ac4a2411196e800378f257ade132483d",
+  "query": "Fix tag typo of \"fat32\" to \"fat3\" (#1199)\nThis was introduced in #156 and appears to originate in CPython via\ndistutils via https://github.com/python/cpython/commit/bea37aee6b2d.\nAfaict this was likely a Windows-user Freudian file-system slip but\nnever was an issue since the PR was in 2019 which was well past the\n~2009 3-way fat binary era.\n\nC.F.:\n+ Assume packaging was right and this was a spec bug 1st:\n  https://github.com/pypa/packaging.python.org/pull/2062#pullrequestreview-4376292982\n+ Original CPython Issue introducing fat3:\n  https://bugs.python.org/issue6245",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "68cdb4d400823b401c1a40969964f509636a8094",
+  "time": 1779994976,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "68cdb4d400823b401c1a40969964f509636a8094",
+  "query": "Prefer native linux tags before manylinux (#1187)",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "403df75052a9f7adc3c867956fbcdb12323b3da8",
+  "time": 1779913718,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "9f5249fba27e63745cc9a6bc3f2a7b8f47220a8f",
+  "query": "feat: add METADATA 2.6 support (PEP 808) (#1194)\n* feat: add METADATA 2.6 support (PEP 808)\n\nAdd support for METADATA 2.6 as defined by PEP 808 - Including static values in\ndynamic metadata. This PEP relaxes constraints on dynamic metadata by allowing\nstatic portions of list/table fields to be defined alongside dynamic metadata.\n\nSince PEP 808 does not introduce any new metadata fields (only changes the\nsemantic behavior of the Dynamic field in source distributions), the library only\nneeds to recognize 2.6 as a valid metadata version.\n\nChanges:\n- Add \"2.6\" to _VALID_METADATA_VERSIONS and _MetadataVersion\n- Add Metadata 2.6 comment in RawMetadata\n- Update test fixtures and examples to use 2.6\n- Update docs example to reference current version\n\nAssisted-by: OpenCode:NRP/kimi\n\n* tests: add a test for dynamic metadata entries\n\nAssisted-by: OpenCode:Kimi-K2.6\n\n\n---------",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "b1b483c2863b11d31d7353a3c6b27070ba1687ea",
+  "time": 1779827475,
+  "tests": [
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "b1b483c2863b11d31d7353a3c6b27070ba1687ea",
+  "query": "fix: add missing TYPE_CHECKING guard in tests (#1197)\n* fix: add missing TYPE_CHECKING guard in tests\n\n`typing_extensions` is not part of the test dependency group. When re-using an existing environment for Python 3.9 tests (default with the current noxfile), tests might fail at collection time because of the missing `typing_extensions` module.\n\n* chore: move `TypeGuard` import in TYPE_CHECKING block",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "a824c8a038ce615b172544e4716ac07b277694d0",
+  "time": 1779771220,
+  "tests": [
+   "tests/test_dependency_groups.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "a824c8a038ce615b172544e4716ac07b277694d0",
+  "query": "docs: enable nitpicky mode (#1196)\nBuild the docs with -n so unresolved cross-references fail the build instead of rendering silently as plain text. Fix the genuine broken references and allowlist the private types and TypeVars that have no documentation target.",
+  "files": [
+   "src/packaging/metadata.py",
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "9d8f2a540702725a29978a427b9a416bf31ed964",
+  "time": 1779680016,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "40d76fbedf22519d73229bc8c4c6a6dbfddea44e",
+  "query": "Implement Specifiers and SpecifierSets filtering using ranges (#1120)",
+  "files": [
+   "src/packaging/_ranges.py",
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "ff14df979f865165553999d9d1a111feec6f4843",
+  "time": 1778815755,
+  "tests": [
+   "tests/test_specifiers.py",
+   "tests/test_version.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "58aaa7fbe800087a7b7fca08e4d4a304f37c3178",
+  "query": "pylock support for Python pre-releases (#1179)",
+  "files": [
+   "src/packaging/markers.py",
+   "src/packaging/pylock.py"
+  ],
+  "parent": "e7b42de39c79a2d7cada1b7a4f9ce124905bf9c4",
+  "time": 1777328573,
+  "tests": [
+   "tests/test_pylock_select.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "48a8a069805291186522de3eff73ea80a8ca96ad",
+  "query": "fix: make Requirements/Markers pickle-safe (#1171)\n* fix: make Requirements/Markers pickle-safe\n\n\n\n* tests: restore full coverage\n\nAssisted-by: OpenCode:Qwen3.6-27B\n\n\n* fix: address copilot review\n\nAssisted-by: Copilot:Kimi-K2.6\n\n\n* docs: fix mentioned version number\n\n\n\n---------",
+  "files": [
+   "src/packaging/_parser.py",
+   "src/packaging/markers.py",
+   "src/packaging/requirements.py"
+  ],
+  "parent": "823b44ed1f904084a77ae3adf0ef130af6365f84",
+  "time": 1777038264,
+  "tests": [
+   "tests/test_markers.py",
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "823b44ed1f904084a77ae3adf0ef130af6365f84",
+  "query": "fix: make Tags pickle-safe (#1170)\n* fix: make Tags pickle-safe\n\n\nAssisted-by: Copilot:claude-hauku-4.5\n\n* fix: address copilot review\n\nAssisted-by: Copilot:Kimi-K2.6\n\n\n---------",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "4bed32d920ca7211dd65fdf0a1ee06376e9c4733",
+  "time": 1777036395,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "4bed32d920ca7211dd65fdf0a1ee06376e9c4733",
+  "query": "fix: make Specifier / SpecifierSet pickle-safe (#1168)\n* fix: Specifier pickling\n\n\n\n* tests: generate and test older Packaging version tuples\n\nAssisted-by: Copilot:claude-sonnet-4.6\n\n\n* tests: get one more branch covered\n\nAssisted-by: OpenCode:Kimi-K2.5\n\n\n* chore: drop unused code\n\n\n\n* tests: make sure cache is cleared with setstate\n\nAssisted-by: Copilot:claude-sonnet-4.6\n\n\n* fix: specifiers store as tuple\n\n\n\n* fix: protect against malformed pickle\n\n\n\n* Add validation for prereleases in specifiers\n\n---------",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "963118e37caae97bc8b72f72956c7fb4ca9857ec",
+  "time": 1776915275,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "963118e37caae97bc8b72f72956c7fb4ca9857ec",
+  "query": "fix: re-export ExceptionGroup for now (#1164)\n* fix: re-export ExceptionGroup for now\n\n\n\n* Update src/packaging/metadata.py\n\n---------",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "66e34a80256c96dea11da143682950c84b8133bb",
+  "time": 1776910438,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "b82413d6a1e5037b65aabc44154a97f0b2d63766",
+  "query": "fix: make Version pickle-safe and backward-compatible with pre-26.1 pickles (#1163)\n* fix: make Version pickle-safe with __reduce__\n\nImplement __reduce__ on Version so it pickles as (Version, ('1.2.3',)),\nalways reconstructing via __init__. This prevents internal types and\ncached values from leaking into the pickle stream.\n\nAdd parametrized pickle round-trip tests covering simple, pre-release,\npost-release, dev, epoch, and local version strings.\n\n* fix: add backward-compatible shim for pre-26.1 Version pickles\n\nAdd a minimal _structures.py shim that provides InfinityType and\nNegativeInfinityType  the exact class names referenced in pickles\ncreated with packaging <= 25.x.\n\nImplement __setstate__ on Version to restore only core version fields\nand discard the stale _key cache, which may contain old _structures\nobjects. Handles both the old dict format (packaging <= 25.x) and the\nnew __slots__ tuple format (packaging 26.x).\n\nAdd tests using real pickle bytes generated with packaging 25.0 that\nverify old pickles load correctly, produce correct comparisons, and\nre-pickle cleanly without _structures references.\n\n* fix: rename pickle constants for clarity and consistency with packaging ver",
+  "files": [
+   "src/packaging/_structures.py",
+   "src/packaging/version.py"
+  ],
+  "parent": "9ac29c01860f5732de260326f272da2346c50003",
+  "time": 1776369345,
+  "tests": [
+   "tests/test_version.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "37b023285c27bc51940f33e50c1ebf692acf92c5",
+  "query": "Fix incorrect sysconfig var name for pyemscripten (#1160)\n* Fix incorrect sysconfig var name for pyemscripten\n\n* lint",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "b51fc198071f5ee5ea84a84ed8efc7b7d46c0edd",
+  "time": 1776249971,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "3f4f5d46808f51709aba8341d4121f20752b3235",
+  "query": "Implement `is_unsatisfiable` on `SpecifierSet` using ranges (#1119)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "06c6555f44f0f7b84459c876375c5b1d52ee7fef",
+  "time": 1776006956,
+  "tests": [
+   "tests/property/test_specifier_extended.py",
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "06c6555f44f0f7b84459c876375c5b1d52ee7fef",
+  "query": "Propagate int-max-str-digits ValueError (#1155)",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "905c90c1eb8c77dede11899194ca4b0f5eaf188d",
+  "time": 1775940829,
+  "tests": [
+   "tests/test_specifiers.py",
+   "tests/test_version.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "905c90c1eb8c77dede11899194ca4b0f5eaf188d",
+  "query": "feat: option to validate compressed tag set sort order in `parse_wheel_filename` (#1150)\n* fix(utils): validate compressed tag set sort order per PEP 425 (closes #909)\n\n* tests(utils): add tests for compressed tag set sort order validation\n\n* tests(utils): add tests for compressed tag set sort order validation\n\n* refactor: move compressed tag set sorted-order check into parse_tag\n\nPer review suggestion from pradyunsg: the PEP 425 sorted-order invariant\nis now enforced at the parse_tag level, raising ValueError when a\ncompressed tag set component is not sorted. parse_wheel_filename catches\nthis and re-raises as InvalidWheelFilename with the full filename for\nbetter error context.\n\n* refactor: move compressed tag set sorted-order check into parse_tag\n\nPer review suggestion from pradyunsg: the PEP 425 sorted-order invariant\nis now enforced at the parse_tag level, raising ValueError when a\ncompressed tag set component is not sorted. parse_wheel_filename catches\nthis and re-raises as InvalidWheelFilename with the full filename for\nbetter error context.\n\n* refactor: move compressed tag set sorted-order check into parse_tag\n\nPer review suggestion from pradyunsg: the PEP 425 sorted-order i",
+  "files": [
+   "src/packaging/tags.py",
+   "src/packaging/utils.py"
+  ],
+  "parent": "af0026cff97a8f28d165d6ac4afb58b2cdc8ffc5",
+  "time": 1775763728,
+  "tests": [
+   "tests/test_tags.py",
+   "tests/test_utils.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "668da8662a112036e4850b68980790cb2d10dae9",
+  "query": "Rename format_full_version to _format_full_version to make it visibly private (#1125)",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "f294d529e2634798a98fd9cee6708307a5c1792c",
+  "time": 1775711865,
+  "tests": [
+   "tests/test_markers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "f294d529e2634798a98fd9cee6708307a5c1792c",
+  "query": "tests: do not reload the tags module (#1152)",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "2c6c7dfa2d406e44b91f3f8d26eeed72437c9435",
+  "time": 1775687710,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "2c6c7dfa2d406e44b91f3f8d26eeed72437c9435",
+  "query": "feat: add handling for Emscripten wheels tags per PEP 783 (#804)\n* Add handling for Emscripten wheels tags per PEP 783\n\nThese are the changes to packaging specified in PEP 783.\n\nPEP 783 is now accepted per dstufft\nhttps://discuss.python.org/t/pep-783-emscripten-packaging/86862/104\n\n* Apply suggestions from code review\n\n\n\n---------",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "6762eea4de40da02c119d02cc77c907c6b446b86",
+  "time": 1775668551,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "e892020b3721179bbf097c3083b8aa424d50b6c9",
+  "query": "feat: add support for abi3.abi3t tag from PEP 803 (#1099)",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "15fdefcb0db954d3288e03773d439d22bf6922a9",
+  "time": 1775535786,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "98b4bfb6828baaf01081aa3a123302fe3020b63a",
+  "query": "feat: marker & and | (#1146)\n* feat: add and/or support for Marker\n\n\n\n* refactor: build from marker list\n\n\n\n* feat(markers): support & and |\n\n\n\n---------",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "76cc6298254887e17d6b39df0425a4b6c2f1714a",
+  "time": 1775402556,
+  "tests": [
+   "tests/test_markers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "04a7600a21febca084022d88c6684f1aedf81c8a",
+  "query": "Narrow >V post-release exclusion to match spec (#1141)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "774047612eb8314d1d22d894eb7a6f1b4c7ce519",
+  "time": 1775399674,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "774047612eb8314d1d22d894eb7a6f1b4c7ce519",
+  "query": "Narrow <V.postN pre-release exclusion (#1140)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "c901ded1a6b97acee3b6b1eb17526228129c4645",
+  "time": 1775396808,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "69307a312b3e4a3d989fd46abc6cbc0acf70adba",
+  "query": "fix(specifiers): === uses original string, not normalized (#1124)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "e9385363dcbdc4494cd1b2438e1f945b42a49422",
+  "time": 1774570625,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "da059040fb33edb26e45e399f16900d034778d52",
+  "query": "Add compatible tags selector utility (#1110)",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "ce2ab9ead402a54c68148038101f13ebf2a3636b",
+  "time": 1774546713,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "ce2ab9ead402a54c68148038101f13ebf2a3636b",
+  "query": "chore: remove sphinx-toolbox (#1135)\n* chore: remove sphinx-toolbox\n\n\n\n* docs: fix TypedDict keys without autotypeddict\n\n\n\n* Apply suggestion from @henryiii\n\n---------",
+  "files": [
+   "src/packaging/markers.py",
+   "src/packaging/metadata.py"
+  ],
+  "parent": "064a9da474c940dd4f366ec3bc081df5d1811138",
+  "time": 1774543346,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "064a9da474c940dd4f366ec3bc081df5d1811138",
+  "query": "docs: fix versionadded for Version.from_parts() (#1134)",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "5d3ab595f9e1d564e7c48a2253c96ac38444ae63",
+  "time": 1774535187,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "fdef61f4499e1df036ac7c9c4721a87248ce0d7f",
+  "query": "pylock: give preference to path over url (#1128)",
+  "files": [
+   "src/packaging/pylock.py"
+  ],
+  "parent": "f0469a6f877b1f87973456d096dd1e379ddea051",
+  "time": 1774376605,
+  "tests": [
+   "tests/test_pylock.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "f0469a6f877b1f87973456d096dd1e379ddea051",
+  "query": "pylock: validate name/version consistency in file names (#1114)",
+  "files": [
+   "src/packaging/pylock.py"
+  ],
+  "parent": "a3b6a1f6c34182414558ad3628814cce1f039004",
+  "time": 1774374507,
+  "tests": [
+   "tests/test_pylock.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "a3b6a1f6c34182414558ad3628814cce1f039004",
+  "query": "feat: add a new `packaging.dependency_groups` module, based on the existing `dependency-groups` package (#1065)\n* Add 'dependency_groups', a port of the prior art\n\nThe primary components of the `dependency-groups` package, which\nimplements PEP 735, are added in a new module,\n`packaging.dependency_groups`.\n\nThe CLI components of `dependency-groups` are ignored here.\n\nSome changes are made, both to adapt the implementation to fit into\n`packaging` and to cleanup issues spotted during this pass:\n\n- `dependency-groups` raises `ValueError` directly for several forms of\n  bad data. `packaging` modules prefer their own subclasses of\n  `ValueError`, and the error behaviors are therefore adjusted to match.\n\n- `dependency-groups` does runtime type checks on several function args\n  with `isinstance`, raising `TypeError` if the wrong type is provided.\n  As `packaging` modules never seem to do this otherwise, these checks\n  are removed, in favor of relying on type annotations to document proper\n  usage.\n\n- Some of the annotations in `dependency-groups` are subtly wrong, using\n  types like `dict` where `Mapping` is more appropriate. Fixing `dict`\n  and `list` to `Mapping` and `Sequence` generally",
+  "files": [
+   "src/packaging/dependency_groups.py"
+  ],
+  "parent": "c4d2b3a440873410e92bbb3d247606f978cd3f69",
+  "time": 1774304494,
+  "tests": [
+   "tests/test_dependency_groups.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "c4d2b3a440873410e92bbb3d247606f978cd3f69",
+  "query": "feat: direct_url (#944)\n* Add direct_url model and validator\n\n* direct_url: better handling of legacy hashes\n\n* direct_url: strip url in to_dict\n\n* direct_url: add docs\n\n* direct_url: handle review comments",
+  "files": [
+   "src/packaging/direct_url.py"
+  ],
+  "parent": "2f933f2a60e7b84d503b84a1713a8d112cfe49c1",
+  "time": 1774297607,
+  "tests": [
+   "tests/test_direct_url.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "2f933f2a60e7b84d503b84a1713a8d112cfe49c1",
+  "query": "Revert \"fix(pylock): check that url and path match if name is not set (#1117)\" (#1122)\nThis reverts commit 00b7e7585715c808687ca2be0cd5fffefc38408f.",
+  "files": [
+   "src/packaging/pylock.py"
+  ],
+  "parent": "553582d9162c761e4ab97ccc6cea43ac14ff2a8b",
+  "time": 1773853461,
+  "tests": [
+   "tests/test_pylock.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "553582d9162c761e4ab97ccc6cea43ac14ff2a8b",
+  "query": "fix(metadata): charset error message formatting (#1121)",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "00b7e7585715c808687ca2be0cd5fffefc38408f",
+  "time": 1773840403,
+  "tests": [
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "00b7e7585715c808687ca2be0cd5fffefc38408f",
+  "query": "fix(pylock): check that url and path match if name is not set (#1117)",
+  "files": [
+   "src/packaging/pylock.py"
+  ],
+  "parent": "1676a10cdad3f6183dc7f738d3a30950c67199a4",
+  "time": 1773786102,
+  "tests": [
+   "tests/test_pylock.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "1676a10cdad3f6183dc7f738d3a30950c67199a4",
+  "query": "perf: Cache `Version` hash value in dedicated slot (#1118)",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "f2bbd4f578644865bc5cb2534768e46563ee7f66",
+  "time": 1773441677,
+  "tests": [
+   "tests/test_version.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "f2bbd4f578644865bc5cb2534768e46563ee7f66",
+  "query": "perf: Overhaul `_cmpkey` to remove use of custom objects (#1116)",
+  "files": [
+   "src/packaging/_structures.py",
+   "src/packaging/version.py"
+  ],
+  "parent": "baa9ea8c7fa773fc4039d090bc7ec6452b860ec6",
+  "time": 1773266878,
+  "tests": [
+   "tests/test_structures.py",
+   "tests/test_version.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "e839d73030b410d4156e6a496249fbdb1e498fab",
+  "query": "perf: simply Specifier regex (#1106)\nExamining the specifier regex, two potential optimizations seem\nworthwhile:\n\n1. Negative lookbehinds can be eliminated if we combine the operator\n   regex with the version regex -- this avoids crawling the same\n   characters of a string forwards and backwards.\n\n2. Do more string operations, like `strip()` rather than having the\n   regex engine do this work.\n\nThese ideas are somewhat combined, in that getting rid of the lookbehinds\nonly really works by eliminating the group selectors in use. And removing\nthe group selectors in the regex requires that we do more string\noperations.\n\nThis also interestingly results in a regex stored in the `Specifier`\nwhich matches its secondary usage in `_tokenizer`, which was previously\nvery slightly misaligned (in that the group captures in the regex were\nunused).",
+  "files": [
+   "src/packaging/_tokenizer.py",
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "e3af78f17a5230ffdc846e0b08f3e6e47b3edcfe",
+  "time": 1773087760,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "e3af78f17a5230ffdc846e0b08f3e6e47b3edcfe",
+  "query": "perf: Speed up wildcard comparison (#1111)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "210d878577f7f5d95b50904063c889139654813a",
+  "time": 1773015935,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "210d878577f7f5d95b50904063c889139654813a",
+  "query": "fix: only ASCII allowed in local version (#1102)",
+  "files": [
+   "src/packaging/specifiers.py",
+   "src/packaging/utils.py",
+   "src/packaging/version.py"
+  ],
+  "parent": "f8f16338e10d5d509ea2a29e0f0cf56baf4be565",
+  "time": 1773003143,
+  "tests": [
+   "tests/test_version.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "f8f16338e10d5d509ea2a29e0f0cf56baf4be565",
+  "query": "Fix incorrect self-comparison for InfinityType and NegativeInfinityType (#1093)",
+  "files": [
+   "src/packaging/_structures.py"
+  ],
+  "parent": "4339d3a0028348e21863664e6022e3cff20c3411",
+  "time": 1772994982,
+  "tests": [
+   "tests/test_structures.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "d35d6642c4747ebcfc65b2fe8ee9a6e8935ec6c1",
+  "query": "docs: move utilites inline, like other modules (#1103)",
+  "files": [
+   "src/packaging/utils.py"
+  ],
+  "parent": "8810e9e66e2a137af5b16072c1ceb17427a2b21c",
+  "time": 1772982921,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "8810e9e66e2a137af5b16072c1ceb17427a2b21c",
+  "query": "perf: Speed up complex SpecifierSet filtering by implementing cost based ordering (#1105)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "9b972011a53185a3c9be97dc1f86c042307e0e5a",
+  "time": 1772981414,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "9b972011a53185a3c9be97dc1f86c042307e0e5a",
+  "query": "Fix canonicalizing specifiers on comparison (#1109)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "f59d6ee9afe2330cc9524f825417ee1c31e5e684",
+  "time": 1772927602,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "f59d6ee9afe2330cc9524f825417ee1c31e5e684",
+  "query": "SpecifierSet use tuple instead of frozenset for _specs (#1108)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "20f1523cf37dc5a0e85e7c7dc0070dfc4a09653a",
+  "time": 1772913615,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "b2986d4bd34093aa9c85efb0e94143d8de8db743",
+  "query": "pylock: add filename property and more validation (#1095)",
+  "files": [
+   "src/packaging/pylock.py"
+  ],
+  "parent": "659955c8a0f6025b4dd27dd0a4bce7e640b40bfe",
+  "time": 1772839107,
+  "tests": [
+   "tests/test_pylock.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "659955c8a0f6025b4dd27dd0a4bce7e640b40bfe",
+  "query": "perf: add fast path for `Version` to `Version` comparison by skipping `_key` property (#1083)\n* Speed up sorting by skipping property look up\n\n* Tests for coverage\n\n* more test coverage\n\n* Add comments",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "cd1520c475213d45df1cfe0e7b9d27e3166ef660",
+  "time": 1772807551,
+  "tests": [
+   "tests/test_version.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "c7e3ec1d99a6a36103c73909faa46b733dad5d8c",
+  "query": "Use direct operator methods in `_compare_compatible` (#1100)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "16f558722612e8ad637c37f11464d5de62c8bb33",
+  "time": 1772296989,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "16f558722612e8ad637c37f11464d5de62c8bb33",
+  "query": "Fix > comparison for versions with dev+local segments (#1097)\n* Fix > comparison for versions with dev+local segments\n\nThe greater-than specifier incorrectly rejected versions like\n4.1.0a2.dev1235+local against >4.1.0a2.dev1234. The local version\nguard used _base_version which strips pre/dev/post segments, making\ndifferent dev versions appear equal. Replaced with _public_version\nwhich only strips the local segment, correctly identifying when a\nlocal version genuinely differs from the spec version.\n\nFixes #810\n\n* Add tests for > specifier with local+pre/dev/post segments\n\nCover the behavior change from _base_version to _public_version by\ntesting that local versions with varying pre, dev, and post segments\nare correctly accepted or rejected by the > operator.\n\nTrue cases: local versions whose public part genuinely exceeds the spec\n(e.g. 1.0a2+local > 1.0a1, 1.0.dev2+local > 1.0.dev1).\n\nFalse cases: local versions whose public part matches the spec exactly\n(e.g. 1.0a1+local should not match >1.0a1).\n\n* Address review: simplify local version guard and improve comment\n\n- Replace _public_version(spec) with just spec, since a > specifier\n  can never contain a local segment\n- Rewrite comme",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "65ed5e92673aaabbfbeafa9b70463ba41bbae9db",
+  "time": 1772261701,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "63af696867fd7ffd209c168fd600364aa4f9e4c7",
+  "query": "fix: handle key parameter in SpecifierSet.filter for empty specifiers and prerelease is false (#1096)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "2df7bdd8dfef7b879390b9fc4016f02af2f118d4",
+  "time": 1771869162,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "2df7bdd8dfef7b879390b9fc4016f02af2f118d4",
+  "query": "docs: fill out and clean up Version page a little (#1089)",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "d40bec383fd206a94a95c84638065987cc1450db",
+  "time": 1770930833,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "d40bec383fd206a94a95c84638065987cc1450db",
+  "query": "fix: standardize inner parts of reprs (#1090)",
+  "files": [
+   "src/packaging/markers.py",
+   "src/packaging/requirements.py",
+   "src/packaging/specifiers.py",
+   "src/packaging/version.py"
+  ],
+  "parent": "ee13ba2c1c9a01c97a08ca9d98ff9fa6f0a0a67b",
+  "time": 1770930446,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "ee13ba2c1c9a01c97a08ca9d98ff9fa6f0a0a67b",
+  "query": "perf: add fast path for parsing simple versions (digits and dots only) (#1082)\n* Add fast path for parsing simple versions\n\n* Drop fastpath regex\n\n* Switch to simple version indicators\n\n* Tests for coverage\n\n* update comment\n\n* fix: drop unneeded strip\n\n* Update tests/test_version.py\n\n\n\n---------",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "59f183fe90da403e41eef339ce9088bda0fe4cd3",
+  "time": 1770853267,
+  "tests": [
+   "tests/test_version.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "59f183fe90da403e41eef339ce9088bda0fe4cd3",
+  "query": "feat: normalize replace & add from_parts (#1078)\n* feat: normalize replace & add from_parts\n\n\n\n* tests: add and fix doctest\n\n\n\n* tests: also check replace normalization\n\n\n\n---------",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "77a4f3fe0bcf9aacb74959a1f2f73ed0b2133eac",
+  "time": 1770851673,
+  "tests": [
+   "tests/test_version.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "0e88c2d78a5ee6cfeb37eef93c75f2b0fc5361c4",
+  "query": "Skip `__replace__` in Specifier comparison if not needed (#1081)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "481295f7161dcef25ac3626c7f56ea363b424b5c",
+  "time": 1770676146,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "39ad033eac63d81834fef48a7d0c88f59eddf158",
+  "query": "Stream PEP440 filtering in `SpecifierSet.filter` (#1076)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "120ce2561585cb7e857078c0a15b36780a9760fd",
+  "time": 1769794152,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "7c0307115f734c1a6b7b54bf676ed1b635fc7c16",
+  "query": "Remove unnecessary if statement in `Specifier.prereleases` (#1074)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "5733d468d438e0341e420562fac075a4b0fd4a90",
+  "time": 1769384190,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "5733d468d438e0341e420562fac075a4b0fd4a90",
+  "query": "Simplify combing `SpecifierSet.prereleases` (#1073)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "16cfaebac3e872a5d45901e199b2aa64167351e2",
+  "time": 1769362939,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "16cfaebac3e872a5d45901e199b2aa64167351e2",
+  "query": "Remove unneeded nesting in Specifier.prereleases (#1072)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "8c6aab9416045e37c66fc1b32fc6dde57ce4b308",
+  "time": 1769230098,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "971ae00e1dd12553d1b9004449223b0161eb26fe",
+  "query": "chore(tags): limit dir / tab-completion in REPL (#1011)\n* chore(tags): limit dir / tab-completion\n\n\n\n* chore(tags): include a few more public functions\n\n\n\n---------",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "7d4aade72e50d2bd137531ed070217ce93966b85",
+  "time": 1769183266,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "7d4aade72e50d2bd137531ed070217ce93966b85",
+  "query": "feat: add a `key` argument to `SpecifierSet.filter()` (#1068)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "0e9f03137bba23ac60f2f16937cb2a2e64445cc9",
+  "time": 1769175110,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "d5398b8bc19f3fad7b035ceb83023caf06d6e2da",
+  "query": "fix: restore ._version as a compat shim (#1062)\n* fix: hatching uses and modifies _version\n\n\n\n* fix: issue warnings if _version is used\n\n\n\n* fix: don't add deprecation warning to _Version to avoid double warnings\n\n\n\n* fix: add an underscore to deprecated\n\n\n\n---------",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "3a7b600a126d237b2ad3cd7e25d2cb5c176276af",
+  "time": 1768516476,
+  "tests": [
+   "tests/test_version.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "716beb1c0a5d7a398bf57fbd80bc2501811e616b",
+  "query": "perf:  10% faster stripping zeros (#1058)\n* perf: try simpler zeros\n\n\n\n* perf: use int, smaller diff\n\n\n\n* perf: avoid slice if nothing changes\n\n\n\n---------",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "350a2306700b738f487f251efa278f532b263dee",
+  "time": 1768423265,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "350a2306700b738f487f251efa278f532b263dee",
+  "query": "fix: support CPython 3.11.0-3.11.4 and older PyPy3.11 (#1055)",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "f0b6f1a87b4e75d741b713952f6671b06fabd7e0",
+  "time": 1768360073,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "aad7845069d2b1651860fe42fd3bcc25ccace1a8",
+  "query": "fix: legacy_packaging fix (#1048)\n* fix: legacy_packaging fix\n\n\n\n* Update src/packaging/version.py\n\n* fix: legacy_packaging fix - try two\n\n\n\n---------",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "b4701fa5608842caeffc034e76568d5864396e57",
+  "time": 1768238261,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "b4701fa5608842caeffc034e76568d5864396e57",
+  "query": "chore: fix type hint of function used with `contextlib.contextmanager` (#1046)\n`contextmanager` expects the function to return a generator, not just any\niterator.",
+  "files": [
+   "src/packaging/_tokenizer.py"
+  ],
+  "parent": "319a540cbf55fe6419d7b333ce07d0444b48a9e4",
+  "time": 1768228606,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "7ae56cf5203878448392b77aa36d32a9fe2824dc",
+  "query": "perf: tiny import time improvement and simplification (#1047)",
+  "files": [
+   "src/packaging/utils.py"
+  ],
+  "parent": "f34845a1076f51f5123b99d4f5ea8e814bb65119",
+  "time": 1768197266,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "eb5f4926931bdb4ad7a912bd004fc5a15303fd6b",
+  "query": "Use relative import in packaging.licenses (#1039)",
+  "files": [
+   "src/packaging/licenses/__init__.py"
+  ],
+  "parent": "39b3b73e5c93ed69a6d012069dda45bf56b95fd6",
+  "time": 1767836161,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "b002be54d39b675840ebbe725345a28195492bd4",
+  "query": "fix(markers): only parse versions on certain keys (#939)\n* fix(markers): only parse versions on certain keys\n\nAccording to the [environment\nmarkers](https://packaging.python.org/en/latest/specifications/dependency-specifiers/#environment-markers),\nmost markers are strings, with only a small subset being use to handle\nversions.\n\nThis commit ensures that only those keys which _are_ versions get\ncompared as versions, and all other keys are compared as string\nliterals.\n\n\n\n* fix: support platform_release too\n\n\n\n* fix: follow current spec update\n\nComparisons relying on order are always False.\n\n\n\n* Update CHANGELOG with recent changes and fixes\n\n* Clarify parsing behavior for Version in CHANGELOG\n\n---------",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "b20096ccce1ca389fa1d3c4290065ab4ede370cc",
+  "time": 1767741481,
+  "tests": [
+   "tests/test_markers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "65092ce350ac2cc73e61d770f5d16a0957bf6e45",
+  "query": "perf: better string building (#997)\n* perf: better string building\n\n\n\nchore: remove saving intermediate (no longer much faster)\n\n\n\n* perf: inline base_version\n\n\n\n---------",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "1c4e8056b1c0b2efc9c68a71c7f2a1a1920db8f3",
+  "time": 1767657643,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "5431b622afa2af706ad1b96297ed6dd83cc1670d",
+  "query": "chore: use typos instead of codespell (#1015)\nThis is a Rust spell checker with the same basic idea as codespell, but it supports CamelCase / snake_case, and has a more flexible configuraiton (not perfect). I've found it catches some things codespell doesn't, and it's fast (though codespell is pretty fast too). It's got more stars on github than codespell, and has been around for a while, and seems well maintained. I haven't been actively trying it out that long, though (since the Python Bytes mention).",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "3803ce341b59a24c598eb7b8100d5f8d6773f63e",
+  "time": 1767630120,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "3803ce341b59a24c598eb7b8100d5f8d6773f63e",
+  "query": "perf: translate for canonicalize_name (#1030)\n* perf: use translate\n\n\n\nperf: use translate and replace\n\n\n\nperf: also translate letters\n\n\n\n* Update src/packaging/utils.py\n\n---------",
+  "files": [
+   "src/packaging/utils.py"
+  ],
+  "parent": "52e57f20037ff6fc40c72fffbd7905ed81c7d390",
+  "time": 1767629009,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "52e57f20037ff6fc40c72fffbd7905ed81c7d390",
+  "query": "fix: better support for subclassing (#1022)",
+  "files": [
+   "src/packaging/_structures.py",
+   "src/packaging/markers.py",
+   "src/packaging/requirements.py"
+  ],
+  "parent": "21a424494a2c9f5aba8bc53c244c52063dffb4bf",
+  "time": 1767628360,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "1c09ddf30b79428c21aec180f52e10f6dedc1d8a",
+  "query": "fix: normalize all extras, not just the first one (#1024)",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "8a805e3baac2d71958ec0d0beffbe4d51fd5795f",
+  "time": 1767627759,
+  "tests": [
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "842c16cef598bf80178b3894b7039b69cca3621c",
+  "query": "chore: simplify and/or check a little more (#1031)",
+  "files": [
+   "src/packaging/_parser.py",
+   "src/packaging/markers.py"
+  ],
+  "parent": "e49f0fb5d1707bb1f34c834bac262e9a1e6d3d40",
+  "time": 1767362768,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "18f411926f4b6120b8f348feabbc15c3f7c789ec",
+  "query": "chore: replace a couple of asserts with else (#1027)",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "b66f133cddc6e509b81462e852ddbaa83972970b",
+  "time": 1767291332,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "00e4d003bcf7f517957f4952dbed5df8f49e5d46",
+  "query": "perf: make requirement parsing 3x faster (#1019)\n* Make requirement parsing 2.2x faster\n\nHere is the microbenchmark I used:\n```\nimport time\nfrom packaging.requirements import Requirement\n\ndef main():\n    start = time.perf_counter_ns()\n    for _ in range(10_000):\n        Requirement(\"typing-extensions\")\n    end = time.perf_counter_ns()\n    print(f\"{(end - start) / 1e6:.1f} us\")\n\nmain()\n```\n\nBefore: 297.3 us\nAfter: 134.0 us\n\nI also checked that this change does not cause an import time regression\nusing `hyperfine -w 3 'python -c \"import packaging._tokenizer\"`. This\nwas pretty noisy on my system, it's possible this could cost 0.5ms\n\n* changelog",
+  "files": [
+   "src/packaging/_tokenizer.py"
+  ],
+  "parent": "828ce6302e5a2b9afe8a0e89fa6e11ffe83b123e",
+  "time": 1767028601,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "a2ec3626ee39a86f249db85c406212079af36ecf",
+  "query": "chore: use partition in _parse_project_urls (#1013)",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "c87e4dff9d3c362fd254e3c170f7f8869d3b1379",
+  "time": 1765308554,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "a7a1d1c9e5147c1234e7a09504f56df3d923c0fe",
+  "query": "chore: pull set construction out of function (#1012)",
+  "files": [
+   "src/packaging/_manylinux.py"
+  ],
+  "parent": "5de9865be26d93b726f4d85da7f8dda6480d2fb5",
+  "time": 1765308078,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "5de9865be26d93b726f4d85da7f8dda6480d2fb5",
+  "query": "Document `markers.EvaluateContext` (#1008)",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "39ce7d47a83ad399c0f7d7322a951078a12dd6d4",
+  "time": 1764697653,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "39ce7d47a83ad399c0f7d7322a951078a12dd6d4",
+  "query": "Support arbitrary equality on arbitrary strings for `Specifier` and `SpecifierSet`'s `filter` and `contains` method. (#954)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "55335c1b6dacbdb33d362de70a2850e26905976a",
+  "time": 1764635254,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "a70ead837b2599694b629721bdc2742e7c9469d3",
+  "query": "perf: use `_get_spec_version` in more places in `Specifier` (#1005)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "5bf7018a09cb64f1ed3397cccd4d31dc4c26e0b5",
+  "time": 1764555599,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "5bf7018a09cb64f1ed3397cccd4d31dc4c26e0b5",
+  "query": "perf: use version.__replace__ in specifier comparison (#999)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "7cafa4511cd19ceb42d95e70bc5ee031c2aa6189",
+  "time": 1764532527,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "7cafa4511cd19ceb42d95e70bc5ee031c2aa6189",
+  "query": "perf: add __slots__ to Specifiers (#1002) (#1004)",
+  "files": [
+   "src/packaging/specifiers.py",
+   "src/packaging/version.py"
+  ],
+  "parent": "f88ea3c7245bd4e2da96539a70cb4495b74ea3d0",
+  "time": 1764512956,
+  "tests": [
+   "tests/test_specifiers.py",
+   "tests/test_version.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "f88ea3c7245bd4e2da96539a70cb4495b74ea3d0",
+  "query": "feat: support `__replace__` for `Version` (#1003)",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "fd469c34f039fb784389806be9ebeeb2ece34621",
+  "time": 1764450687,
+  "tests": [
+   "tests/test_version.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "fd469c34f039fb784389806be9ebeeb2ece34621",
+  "query": "perf: add __slots__ to Specifiers (#1002)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "7dd3b6845cc26c25d205bd2611300151a98c6af7",
+  "time": 1764298859,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "5037c9324e4ca846b903b16286acb6faac5dcee7",
+  "query": "perf: avoid duplicate Version creation in canonicalize_version (#994)",
+  "files": [
+   "src/packaging/utils.py",
+   "src/packaging/version.py"
+  ],
+  "parent": "47bc7217c8db4b17fd3dc9af972c605a0f6f5f32",
+  "time": 1764267521,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "f3440e9ceda8b758a3bfa506d117764e8e33b4bc",
+  "query": "perf: use map instead of generator (#996)\n* perf: use map instead of generator\n\n\n\n* perf: one more usage of map\n\n\n\n---------",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "49359902bf06b21e5427d8b11b368c8d9c024735",
+  "time": 1764259329,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "49359902bf06b21e5427d8b11b368c8d9c024735",
+  "query": "chore: use fullmatch in a couple more places (#992)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "cf455270ac9641c2f499213e36561af537fd7edd",
+  "time": 1764258730,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "cf455270ac9641c2f499213e36561af537fd7edd",
+  "query": "perf: faster canonicalize_version (#993)",
+  "files": [
+   "src/packaging/utils.py"
+  ],
+  "parent": "39b0432b26d4b95ae9225a3c7e22c0a7c6984077",
+  "time": 1764227942,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "39b0432b26d4b95ae9225a3c7e22c0a7c6984077",
+  "query": "perf: lazily calculate `_key` in `Version` (#989)\n* Make initialization of `_key` lazy\n\n* Mark `NotImplementedError` as having no coverage\n\n* Rename to  `__key` to `_key_cache`",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "f67a11ed5ef878d727493902e1e2c16f18db10b2",
+  "time": 1764192589,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "f67a11ed5ef878d727493902e1e2c16f18db10b2",
+  "query": "perf: faster regex on Python 3.11+ (#988)",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "f61a88bac669ab6344a77c97ee5679fe701981b6",
+  "time": 1764181666,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "6782eab3cd5a0009d2497d61abc40da79a692dd9",
+  "query": "chore: minor cleanup to regex code (#990)",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "28294b6bf20b5905d9ff195a80cf1e4a1943e96d",
+  "time": 1764094980,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "28294b6bf20b5905d9ff195a80cf1e4a1943e96d",
+  "query": "fix: make Version a little faster (#987)",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "429d0c95e2fe4e7fc820f45cdf608fc626abf5bb",
+  "time": 1764039523,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "f0f726d2649299e86e836d9331bc1c03d88df10d",
+  "query": "Skip redundant creation of Versions in specifier comparison (#986)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "4b015117d76b6e4f86e8d58bbfd02e5ed2da3238",
+  "time": 1764033127,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "505278dbe8ede78768d6bccde98a994ba2139368",
+  "query": "chore: statically type the tests (#982)\n* chore: add -> to tests\n\n\n\n* chore: add some fixture types\n\n\n\n* chore: work through remaining types\n\n\n\n---------",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "f451a9fc5172584cc51f70f5f8da456cf7ebd833",
+  "time": 1763497023,
+  "tests": [
+   "tests/test_elffile.py",
+   "tests/test_licenses.py",
+   "tests/test_manylinux.py",
+   "tests/test_markers.py",
+   "tests/test_metadata.py",
+   "tests/test_musllinux.py",
+   "tests/test_specifiers.py",
+   "tests/test_structures.py",
+   "tests/test_tags.py",
+   "tests/test_utils.py",
+   "tests/test_version.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "9cb29338e1e79db510931c1c5d6b5b58d17ddb04",
+  "query": "chore: add the ruff SIM checks (#966)\n* chore: add the ruff SIM checks\n\n\n\n* chore: one more fix merging with main\n\n\n\n---------",
+  "files": [
+   "src/packaging/_manylinux.py",
+   "src/packaging/licenses/__init__.py",
+   "src/packaging/specifiers.py",
+   "src/packaging/tags.py"
+  ],
+  "parent": "99d49b01c1667c573bbad23f05029017d99ccc00",
+  "time": 1762976595,
+  "tests": [
+   "tests/test_licenses.py",
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "cb2975ebb2913a8df0a28aa3302f3db14e9fa9da",
+  "query": "fix: root logger use found by ruff LOG (#965)",
+  "files": [
+   "src/packaging/pylock.py"
+  ],
+  "parent": "bdc4b94919ec252244787974ad6dfd497f4b8ce7",
+  "time": 1762955432,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "6da1c50d1354284da3b1cfe3ba6cf495162421ee",
+  "query": "fix: add space before at symbol in Requirements string (#953)",
+  "files": [
+   "src/packaging/requirements.py"
+  ],
+  "parent": "8f13a4309aa620bf643cd508304f783b456e8c49",
+  "time": 1762888241,
+  "tests": [
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "b68980bcd1f6c824a2a154d8b0e8aa5e0a1faa02",
+  "query": "Fix arbitrary equality intersection preservation in `SpecifierSet` (#951)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "a1f705642e50b79da6be83fb0f6149daa32fc7cc",
+  "time": 1761872521,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "a1f705642e50b79da6be83fb0f6149daa32fc7cc",
+  "query": "fix: support nested parens in license expressions (#931)\n* support nested parens\n\n* format\n\n---------",
+  "files": [
+   "src/packaging/licenses/__init__.py"
+  ],
+  "parent": "3f83dea9b60e660e464535a1019d2de62723884f",
+  "time": 1761759643,
+  "tests": [
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "3f83dea9b60e660e464535a1019d2de62723884f",
+  "query": "Changed static type annotations in prereleases setter method in specifiers.py (#930)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "9983e4bcc1be25eb21e0140d0905f02c6c68fad9",
+  "time": 1761699550,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "9983e4bcc1be25eb21e0140d0905f02c6c68fad9",
+  "query": "Return `False` instead of raising for `.contains` with invalid version (#932)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "e83801f455b056b5bafd6b69a9db1aacdc807bb6",
+  "time": 1761427006,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "e83801f455b056b5bafd6b69a9db1aacdc807bb6",
+  "query": "Implement PEP 794 (Import Name Metadata) (#948)",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "25b1f44e0e9e1a7ccce330c457ba64a74f973836",
+  "time": 1761345598,
+  "tests": [
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "25b1f44e0e9e1a7ccce330c457ba64a74f973836",
+  "query": "Fix pep440 edge case in `SpecifierSet.filter` (#942)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "1b66ec21f7d107a29955b2300806b0d5328b85bc",
+  "time": 1761261110,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "3b20e0fd026f90c0f7094e083d09a70bef86d051",
+  "query": "feat: support writing metadata (#846)\n* feat: support writing metadata\n\n\n\n* refactor: remove JSON output option\n\n\n\n* tests: add a few more tests from pyproject-metadata\n\n\n\n* Apply suggestions from code review\n\n\n\n* chore: apply pre-commit changes\n\n\n\n---------",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "888eb1452625196985701e2727c5416b70e969fd",
+  "time": 1757723291,
+  "tests": [
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "888eb1452625196985701e2727c5416b70e969fd",
+  "query": "Improve the message around expecting a semicolon (#833)\nThis makes it clearer that another character can be used.",
+  "files": [
+   "src/packaging/_parser.py"
+  ],
+  "parent": "d08417c707d2d5355c85d58e588a1cbefcb3f432",
+  "time": 1757378502,
+  "tests": [
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "e9b9d09ebc5992ecad1799da22ee5faefb9cc7cb",
+  "query": "Fix docs and docs CI after #897 landed (#926)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "0d3c4acc05d1bbf2c26708076d9ef0f19f11f0f2",
+  "time": 1756157209,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "0d3c4acc05d1bbf2c26708076d9ef0f19f11f0f2",
+  "query": "Add type hint for `_version` in `.version.Version` (#927)",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "258202ed7f796bdb8a65252a66c3fbd3e69e97f6",
+  "time": 1756156851,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "258202ed7f796bdb8a65252a66c3fbd3e69e97f6",
+  "query": "Correct regex for metadata 'name' format (#925)\nThe current regex permits strings that end in the newline character, which is counter to what the description for the field states (\"ASCII letters and numbers, period, underscore and hyphen\").\n\nThis updates the rexex to use `\\Z` instead of `$` to match at the end of the string and exclude newline characters.",
+  "files": [
+   "src/packaging/utils.py"
+  ],
+  "parent": "033854a05229074ddb191d67da1f8e0165e665da",
+  "time": 1755807070,
+  "tests": [
+   "tests/test_utils.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "48125006684bb2d7d28c50af48a03176da45942d",
+  "query": "PEP 440 handling of prereleases for `Specifier.contains`, `SpecifierSet.contains`, and `SpecifierSet.filter` (#897)\n* Fix falling back to prereleases in specifier set\n\n* pep 440 handling of prereleases for contains and filter\n\n* Add tests for setting Specifier.prerelease\n\n* Add installed parameter to SpecifierSet.contains doc string\n\n* Add more tests\n\n* chore: minor spell fixes\n\n\n\n---------",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "1c368514d5d7b2d99ce3369cb882cefa842df9ef",
+  "time": 1755003196,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "1c368514d5d7b2d99ce3369cb882cefa842df9ef",
+  "query": "refactor(version): minor cleanups (#913)",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "78c2a5e4f5c04fd782a5729d93892c3a3eafe365",
+  "time": 1754694099,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "78c2a5e4f5c04fd782a5729d93892c3a3eafe365",
+  "query": "Remove outdated/confusing Gist link (#921)\nCloses #899",
+  "files": [
+   "src/packaging/_elffile.py"
+  ],
+  "parent": "0055d4b8ff353455f0617690e609bc68a1f9ade2",
+  "time": 1753806230,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "7952e97c650cd70962a45018e11b760d7b1e1325",
+  "query": "Apply ruff/flake8-pyi rules (PYI) (#835)\n* Apply ruff/flake8-pyi rule PYI032\n\nPYI032 Prefer `object` to `Any` for the second parameter to `__eq__`\n\n* Enforce ruff/flake8-pyi rules (PYI)\n\n* Ignore PYI024, per file\n\nAlso ignore other rules per file instead of globally.",
+  "files": [
+   "src/packaging/markers.py",
+   "src/packaging/requirements.py"
+  ],
+  "parent": "45e14e73848790a985dea2e7d89276444e387b37",
+  "time": 1747953284,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "45e14e73848790a985dea2e7d89276444e387b37",
+  "query": "chore: speed up numpy, address redundant-expr (#836)",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "2680259b4fa88885962e1b6f1cca9d92a3e605ca",
+  "time": 1747945865,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "2680259b4fa88885962e1b6f1cca9d92a3e605ca",
+  "query": "Detect invalid license expressions containing `()` (#879)\nThe following condensed list of expressions are all currently\nmislabelled as valid by `canonicalize_license_expression()`.\n\n    ( ) or MIT\n    MIT and ( )\n    ( ) and MIT or MIT\n    ( ) with ( MIT )\n    ( ) with ( ) or MIT\n    MIT with ( ) with ( ) or MIT\n\nThe trick of converting license expressions to Python statements runs\nafoul of `()` being an empty tuple (i.e. valid syntax and falsy).\nDepending on how `()` is combined with real `False`s, it may or may not\nget caught by the subsequent `eval(python_expression) is False` check:\n\n    MIT or ()  ->  False or ()  ->  ()     # Caught\n    () or MIT  ->  () or False  ->  False  # Not caught\n\nConsider a license expression invalid if a `)` comes immediately after a\n`(` token. This also removes the one case where the `eval()` would\nreturn something other than `False` so that `eval()` can now be\ndowngraded to a `compile()` (which I find very anxiety relieving even\nthough I can't think of any way the old `eval()` could ever have been\nexposed to more than `False`s or `()`s).",
+  "files": [
+   "src/packaging/licenses/__init__.py"
+  ],
+  "parent": "f89652be562e2acd45d4def18977fd9057937c38",
+  "time": 1747945330,
+  "tests": [
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "f89652be562e2acd45d4def18977fd9057937c38",
+  "query": "Improve performance in _manylinux.py (#869)\n* Improve performance in _manylinux.py\n\n* Use assignment expression to reduce a line",
+  "files": [
+   "src/packaging/_manylinux.py"
+  ],
+  "parent": "478e8b94f0f665fd05405525ad9f6b60655a79af",
+  "time": 1747943985,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "478e8b94f0f665fd05405525ad9f6b60655a79af",
+  "query": "Use explicit _GLibCVersion tuple (#868)\nThis addresses some type mismatches between `_GLibCVersion` and `tuple[int, int]`",
+  "files": [
+   "src/packaging/_manylinux.py"
+  ],
+  "parent": "be717672421e7bfba5ba7972917e24335b2b07cd",
+  "time": 1747943743,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "f567445b45c9d4a18c89c683f7ad4e516f16552e",
+  "query": "Clarify and simplify implicit prerelease handling in Specifier.prereleases (#896)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "eeffed412db9500b604fcfc235a2dd100a6844c2",
+  "time": 1747934707,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "81d492398ae17f1b68e555eea08b690c0fc2ca27",
+  "query": "Fix a type annotation (#907)\nAlso fix a variable name to be more accurate.\n\nBrought up in a comment in https://github.com/pypa/packaging/pull/860 .",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "a43176e446e1907a0308c122785ed6697203771d",
+  "time": 1747079692,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "9cfc0ef6031e0da9b424d92039259a32fd4019d3",
+  "query": "chore: add spell check and rst check (#904)",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "8f5bd461e4e7391e5fdb420e701daeda3d5b4710",
+  "time": 1746901392,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "8f5bd461e4e7391e5fdb420e701daeda3d5b4710",
+  "query": "Update the hash when unpickling `tags.Tag` (#860)",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "2f8fe4c5f2c5e7f2221226c780a78c50113df0fb",
+  "time": 1746829318,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "3910129009b25dd1aa1fe32e644bc891188c56fe",
+  "query": "support 'extras' and 'dependency_groups' markers (#888)",
+  "files": [
+   "src/packaging/_tokenizer.py",
+   "src/packaging/markers.py"
+  ],
+  "parent": "8e49b4373731bffb110c9583e64ad802cb67c7ea",
+  "time": 1744929418,
+  "tests": [
+   "tests/test_markers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "8e49b4373731bffb110c9583e64ad802cb67c7ea",
+  "query": "Add support for PEP 738 Android tags (#880)",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "e624d8edfaa28865de7b5a7da8bd59fd410e5331",
+  "time": 1744760100,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "9c66f5c844bf3262f560c1521a0e6837079b16ff",
+  "query": "Remove extraneous quotes in f-strings by using `!r` (#848)",
+  "files": [
+   "src/packaging/specifiers.py",
+   "src/packaging/utils.py",
+   "src/packaging/version.py"
+  ],
+  "parent": "4dc334c86d43f83371b194ca91618ed99e0e49ca",
+  "time": 1730932174,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "029f41580098bcf52b69684843bdc7ea37959a7e",
+  "query": "PEP 639: Implement License-Expression and License-File (#828)",
+  "files": [
+   "src/packaging/licenses/__init__.py",
+   "src/packaging/licenses/_spdx.py",
+   "src/packaging/metadata.py"
+  ],
+  "parent": "6c338a8425803476769151953cc5de5548e2befa",
+  "time": 1729789234,
+  "tests": [
+   "tests/test_licenses.py",
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "6c338a8425803476769151953cc5de5548e2befa",
+  "query": "Use !r formatter for error messages with filenames. (#844)\nBecause I've been tracking an empty filename for some time,\nand it took me a while to realise it was just here in my logs invisible.\n\nSo adding !r everywhere, so that at least there is a pair of quotes.",
+  "files": [
+   "src/packaging/utils.py"
+  ],
+  "parent": "28e7da78f6f73b4856260e24051b35a4517c0149",
+  "time": 1729526950,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "28e7da78f6f73b4856260e24051b35a4517c0149",
+  "query": "Add a comment as to why `Metadata.name` isn't normalized (#842)",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "ce0d79c5ab6d27e856a059fbc24c0b0a7c9d8581",
+  "time": 1727991577,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "cf2cbe2aec28f87c6228a6fb136c27931c9af407",
+  "query": "Fix prerelease detection for `>` and `<` (#794)",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "a716c52b5f3ca9b4a512f538b80ced8ee01b2775",
+  "time": 1726525919,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "a716c52b5f3ca9b4a512f538b80ced8ee01b2775",
+  "query": "Fix uninformative error message (#830)\n* Test against non-specific message\n\n* Make error on invalid dynamic metadata more informative",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "2b06f90cbe2ffbde64ea23ca36c96c35e2aca05a",
+  "time": 1725562775,
+  "tests": [
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "2b06f90cbe2ffbde64ea23ca36c96c35e2aca05a",
+  "query": "Allow creating a SpecifierSet from a list of specifiers (#777)\n* Allow creating a SpecifierSet from a list of specifiers\n\n* Change from Union to | in type annotation",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "680c31aa25d24f71f897717f84e3dac434a8c063",
+  "time": 1725562695,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "680c31aa25d24f71f897717f84e3dac434a8c063",
+  "query": "Refactor canonicalize_version (#793)\n* In canonicalize_version, re-use Version.__str__.\n\n* Utilize singledispatch to separate concerns in canonicalize_version.\n\n---------",
+  "files": [
+   "src/packaging/utils.py",
+   "src/packaging/version.py"
+  ],
+  "parent": "c385b58c4d0e4d66f5c8273ebb155801c92aadf3",
+  "time": 1725562517,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "c385b58c4d0e4d66f5c8273ebb155801c92aadf3",
+  "query": "Patch python_full_version unconditionally (#825)\n* Extract a method for repairing the python_full_version.\n\n* Repair the version even if passed in.\n\n* Update test to reflect the new expectation.",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "ead9d34f9b6a5e504a4563d9246f76d37a112e85",
+  "time": 1724776739,
+  "tests": [
+   "tests/test_markers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "2c885fe91a54559e2382902dce28428ad2887be5",
+  "query": "Apply ruff/pyupgrade rules (UP) (#786)\n* Apply ruff/pyupgrade issue UP030\n\n\tUP030 Use implicit references for positional format fields\n\n* Apply ruff/pyupgrade rule UP031\n\n\tUP031 Use format specifiers instead of percent format\n\n* Apply ruff/pyupgrade rule UP032\n\n\tUP032 Use f-string instead of `format` call",
+  "files": [
+   "src/packaging/__init__.py",
+   "src/packaging/markers.py",
+   "src/packaging/tags.py"
+  ],
+  "parent": "6c5698aa127594f18bf795659db3e0c1a79fe013",
+  "time": 1723157956,
+  "tests": [
+   "tests/test_markers.py",
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "6c5698aa127594f18bf795659db3e0c1a79fe013",
+  "query": "Apply ruff/bugbear rules (B) (#787)\n* Apply ruff/bugbear rule B904\n\n\tB904 Within an `except` clause, raise exceptions with `raise ... from err` or\n\t     `raise ... from None` to distinguish them from errors in exception handling\n\n* Apply ruff/bugbear rule B028\n\n\tB028 No explicit `stacklevel` keyword argument found\n\n* Apply ruff/bugbear rule B018\n\n\tB018 Found useless expression. Either assign it to a variable or remove it.\n\n* Do not ignore ruff/bugbear rule (B015)\n\nhttps://docs.astral.sh/ruff/rules/useless-comparison/\n\n* Do not ignore ruff/bugbear rule (B009)\n\nhttps://docs.astral.sh/ruff/rules/get-attr-with-constant/",
+  "files": [
+   "src/packaging/_elffile.py",
+   "src/packaging/_manylinux.py",
+   "src/packaging/metadata.py"
+  ],
+  "parent": "24e5350b2ff3c5c7a36676c2af5f2cb39fd1baf8",
+  "time": 1723157337,
+  "tests": [
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "24e5350b2ff3c5c7a36676c2af5f2cb39fd1baf8",
+  "query": "make the public/base_version comparison clearer (#818)",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "f65517589c64b902230d98a944f63670c75fb00c",
+  "time": 1723154559,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "f65517589c64b902230d98a944f63670c75fb00c",
+  "query": "Fix doc for canonicalize_version to mention `strip_trailing_zero` and a typo in a docstring (#801)",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "886b81909aed6790655638fbe4d0ba5fc8689e70",
+  "time": 1723076045,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "4493dfcd95a893f676a7aa4bd17c547bea676371",
+  "query": "Apply ruff rules (RUF) (#800)\n* Apply ruff rull RUF022\n\nRUF022 `__all__` is not sorted\n\n* Apply ruff rule RUF023\n\nRUF023 `Tag.__slots__` is not sorted\n\n* Apply ruff rule RUF027\n\nRUF027 Possible f-string without an `f` prefix\n\n* Enable ruff rules (RUF)",
+  "files": [
+   "src/packaging/markers.py",
+   "src/packaging/metadata.py",
+   "src/packaging/tags.py",
+   "src/packaging/version.py"
+  ],
+  "parent": "793ee28b4c70886e8de5731e24e444388916b3ee",
+  "time": 1720840617,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "3e67fc775e93166600c84a5183ab6a86afff84b5",
+  "query": "Work around `platform.python_version()` returning non PEP 440 compliant version for non-tagged CPython builds (#802)",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "32deafe8668a2130a3366b98154914d188f3718e",
+  "time": 1716238262,
+  "tests": [
+   "tests/test_markers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "e0dda88874e73cd484b9e8464c5921a903db3cf0",
+  "query": "Document `markers.default_environment()` (#753)",
+  "files": [
+   "src/packaging/markers.py"
+  ],
+  "parent": "cc938f984bbbe43c5734b9656c9837ab3a28191f",
+  "time": 1710179681,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "5cbe1e44cc7b0497a11ab441310a86a5ebf1658a",
+  "query": "Add support for Python 3.13 and drop EOL 3.7 (#783)",
+  "files": [
+   "src/packaging/_manylinux.py",
+   "src/packaging/_musllinux.py",
+   "src/packaging/metadata.py"
+  ],
+  "parent": "cb8fd38ef4c4189142702951b89dee1f09e4d71f",
+  "time": 1710064144,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "cb8fd38ef4c4189142702951b89dee1f09e4d71f",
+  "query": "pyupgrade/black/isort/flake8 \u2192 ruff (#769)",
+  "files": [
+   "src/packaging/markers.py",
+   "src/packaging/metadata.py",
+   "src/packaging/specifiers.py",
+   "src/packaging/version.py"
+  ],
+  "parent": "e8002b16e79c71a5f256d4f20eee0170f4327dd9",
+  "time": 1710063967,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "4d8534061364e3cbfee582192ab81a095ec2db51",
+  "query": "Add riscv64 as a supported manylinux architecture (#751)",
+  "files": [
+   "src/packaging/_manylinux.py"
+  ],
+  "parent": "4dce7618f59d623512b21d846da3e072e86aaf2e",
+  "time": 1705520170,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "4dce7618f59d623512b21d846da3e072e86aaf2e",
+  "query": "Apply some ruff suggestions (#772)\nRUF100 Unused blanket `noqa` directive",
+  "files": [
+   "src/packaging/_manylinux.py"
+  ],
+  "parent": "57a6a7ff661930a8b0dde55663947b80cf3c196a",
+  "time": 1705360787,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "57a6a7ff661930a8b0dde55663947b80cf3c196a",
+  "query": "Appply some bugbear suggestions (#761)\nB015 Pointless comparison.\nB009 Do not call `getattr` with a constant attribute value.\n\n---------",
+  "files": [
+   "src/packaging/_manylinux.py"
+  ],
+  "parent": "7bcd6d8ec33f0a614f9d017d31be4b50ece1549a",
+  "time": 1705088133,
+  "tests": [
+   "tests/test_structures.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "7bcd6d8ec33f0a614f9d017d31be4b50ece1549a",
+  "query": "Apply some refurb suggestions (#763)\n[FURB108]: Replace `x == y or x == z` with `x in (y, z)`\n[FURB110]: Replace `x if x else y` with `x or y`\n[FURB142]: Replace `for x in y: s.add(...)` with `s.update(... for x in y)`\n[FURB179]: Replace `itertools.chain(*x)` with `itertools.chain.from_iterable(x)`\n\n---------",
+  "files": [
+   "src/packaging/_parser.py",
+   "src/packaging/requirements.py",
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "d0067e98b72ad6e09cfb890509c2228aa3476aa3",
+  "time": 1705087899,
+  "tests": [
+   "tests/test_specifiers.py",
+   "tests/test_version.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "a2b3e346b03c0446df2ab8e7f9c997d65495dc6d",
+  "query": "Rename Py_NOGIL to Py_GIL_DISABLED (#747)",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "992b3991b4797cf85802d8b44521273061e51840",
+  "time": 1700594921,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "7e4f2588923e647bb7c3d5b350473e39e4b279d4",
+  "query": "Support --disable-gil builds (PEP 703) in packaging.tags (#728)",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "8e49113181b7f586a58c48338e3cafc6bb4f495f",
+  "time": 1698097149,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "080405b1974efff3e7b5a199c3b6592f36ad97e0",
+  "query": "Correctly use the ExceptionGroup shim only when needed (#736)",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "5e84eeb660b7261098a5f673f2d4fe184805704b",
+  "time": 1697596587,
+  "tests": [
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "09f131b326453f18a217fe34f4f7a77603b545db",
+  "query": "Default optional metadata values to None (#734)\n---------",
+  "files": [
+   "src/packaging/metadata.py"
+  ],
+  "parent": "f13c298f0a623f3f7e01cc8395956b718d21503a",
+  "time": 1697417400,
+  "tests": [
+   "tests/test_metadata.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "f13c298f0a623f3f7e01cc8395956b718d21503a",
+  "query": "Clarify version split/join usage (#725)\nThis adds a docstring on _version_join to clarify its expectation on the\ninput value. Since this is a strictly internal function, I also removed\nthe assert statement so it does not fire at runtime and break user code.\nIf it ever does fire, it would be due to a bug in packaging and we\nshould fix it instead.\n\nBoth _version_split and _version_join also received slight refactoring.",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "c52d2b30465ace6d11f54c01b6ea30419a94b5ef",
+  "time": 1696367017,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "c52d2b30465ace6d11f54c01b6ea30419a94b5ef",
+  "query": "Fix specifier matching when it is long and has an epoch (#712)\n`_pad_version` assumes that all components that aren't numeric are\nsuffixes. But that assumption breaks when epoch numbers are present,\nbecause `_version_split` outputs a component like \"2!1\".\n\nFix the assumption by making `_version_split` separate the epoch number\ninto its own component. Introduce `_version_join` to correctly join\nthe output of `_version_split` back into a string, which is needed by\n`_compare_compatible`.",
+  "files": [
+   "src/packaging/specifiers.py"
+  ],
+  "parent": "cc0c65cb43537491ba468da1ba9b9f49c932d9eb",
+  "time": 1696208046,
+  "tests": [
+   "tests/test_specifiers.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "524b701c6e30fc4da9355117367273f591c6de72",
+  "query": "parse_{sdist,wheel}_filename: don't raise InvalidVersion (#721)",
+  "files": [
+   "src/packaging/utils.py"
+  ],
+  "parent": "b509bef6a4573595b23a97ecbfe569000918157f",
+  "time": 1696164802,
+  "tests": [
+   "tests/test_utils.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "702353715de375a65e49d1ae4af21c35dce838b8",
+  "query": "fix: Update copyright date for docs (#713)",
+  "files": [
+   "src/packaging/__init__.py"
+  ],
+  "parent": "39786bb4bf661bdb5137b8db8bd38d8e838dd67f",
+  "time": 1693959732,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "c1346dfdafecffc30ca777ac004ed2898e60e34e",
+  "query": "fix: Detect when a platform is 32-bit more accurately (#711)\nWhen running a 64-bit version of GraalPy (either x86_64 or aarch64), packaging returns the wrong platform tag (either i686 or armv8l).\n\nFix this by using the same default implementation as found in stdlib platform.architecture https://github.com/python/cpython/blob/4d4393139fae39db26dead33529b6ae0bafbfc58/Lib/platform.py#L713-L716",
+  "files": [
+   "src/packaging/tags.py"
+  ],
+  "parent": "7e68d828f265ef05cf4cd3b5def9baffef8c2968",
+  "time": 1693611891,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "61e6efb6b6ee99e445f575bc522b716daeaa37cf",
+  "query": "Support enriched metadata in `packaging.metadata` (#686)\nIntroduce the `packaging.metadata.Metadata` class which gives an object API similar to `packaging.metadata.RawMetadata` while returning \"enriched\" objects like `version.Version` where appropriate. It also supports validating the metadata.\n\nPart of #570",
+  "files": [
+   "src/packaging/metadata.py",
+   "src/packaging/utils.py"
+  ],
+  "parent": "33cc1f75a0b91113ca1feb0751416ec4a165e3f4",
+  "time": 1692393859,
+  "tests": [
+   "tests/test_metadata.py",
+   "tests/test_utils.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "e120b49667e1c769ff60a4181cb1897c78f4f386",
+  "query": "Fix version regex pattern pre-release labels to be sorted (#705)",
+  "files": [
+   "src/packaging/version.py"
+  ],
+  "parent": "e5a7893a99d64acb18ca8eec8848daa026c1c4de",
+  "time": 1691778980,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "1277904652c497ec84560a830a2e01d434358818",
+  "query": "Ability to install `armv7l manylinux/musllinux` wheels on `armv8l` (#690)\naarch64 systems running under linux32 emulation will report an armv8l\nmachine rather than armv7l. This shall not prevent packaging to report\nmusllinux/manylinux armv7l compatibiility as long as the running python\nhas a compatible ABI.",
+  "files": [
+   "src/packaging/_manylinux.py",
+   "src/packaging/_musllinux.py",
+   "src/packaging/tags.py"
+  ],
+  "parent": "2f80de7fd2a8bc199dadf5cf3f5f302a17084792",
+  "time": 1689360408,
+  "tests": [
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "2f80de7fd2a8bc199dadf5cf3f5f302a17084792",
+  "query": "Add platform tag support for LoongArch (#693)",
+  "files": [
+   "src/packaging/_manylinux.py"
+  ],
+  "parent": "e8f839f7400253998a07a993420ae308bb4f159d",
+  "time": 1688768569,
+  "tests": [],
+  "repo": "packaging"
+ },
+ {
+  "sha": "e8f839f7400253998a07a993420ae308bb4f159d",
+  "query": "Canonicalize names for requirements comparison (#696)",
+  "files": [
+   "src/packaging/requirements.py"
+  ],
+  "parent": "538cd15c7d73d5a7466f8343e256923e77ab7113",
+  "time": 1688767109,
+  "tests": [
+   "tests/test_requirements.py"
+  ],
+  "repo": "packaging"
+ },
+ {
+  "sha": "538cd15c7d73d5a7466f8343e256923e77ab7113",
+  "query": "remove unused argument in `_manylinux._is_compatible` (#700)",
+  "files": [
+   "src/packaging/_manylinux.py"
+  ],
+  "parent": "2b389f3a1ae895d050e4afc5152877f2c100564a",
+  "time": 1688765706,
+  "tests": [
+   "tests/test_manylinux.py",
+   "tests/test_tags.py"
+  ],
+  "repo": "packaging"
+ }
+]

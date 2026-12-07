@@ -1,0 +1,553 @@
+{
+ "label": "dev",
+ "n_cases": 699,
+ "methods": {
+  "prior (time-aware: files most edited before this commit)": {
+   "pooled": {
+    "n": 699,
+    "hit@1": 0.353,
+    "hit@3": 0.539,
+    "hit@5": 0.672,
+    "recall@5": 0.604,
+    "MRR": 0.489,
+    "MRR_ci": [
+     0.458,
+     0.518
+    ],
+    "hit@1_ci": [
+     0.316,
+     0.389
+    ]
+   },
+   "per_repo": {
+    "click": {
+     "n": 142,
+     "hit@1": 0.479,
+     "hit@3": 0.613,
+     "hit@5": 0.697,
+     "recall@5": 0.653,
+     "MRR": 0.587,
+     "MRR_ci": [
+      0.517,
+      0.655
+     ],
+     "hit@1_ci": [
+      0.394,
+      0.563
+     ]
+    },
+    "filelock": {
+     "n": 196,
+     "hit@1": 0.27,
+     "hit@3": 0.469,
+     "hit@5": 0.561,
+     "recall@5": 0.464,
+     "MRR": 0.412,
+     "MRR_ci": [
+      0.359,
+      0.463
+     ],
+     "hit@1_ci": [
+      0.209,
+      0.332
+     ]
+    },
+    "packaging": {
+     "n": 245,
+     "hit@1": 0.192,
+     "hit@3": 0.38,
+     "hit@5": 0.604,
+     "recall@5": 0.537,
+     "MRR": 0.347,
+     "MRR_ci": [
+      0.304,
+      0.392
+     ],
+     "hit@1_ci": [
+      0.143,
+      0.245
+     ]
+    },
+    "skillshield": {
+     "n": 116,
+     "hit@1": 0.681,
+     "hit@3": 0.905,
+     "hit@5": 0.974,
+     "recall@5": 0.92,
+     "MRR": 0.797,
+     "MRR_ci": [
+      0.74,
+      0.854
+     ],
+     "hit@1_ci": [
+      0.595,
+      0.767
+     ]
+    }
+   },
+   "without_name_in_message": {
+    "n": 394,
+    "hit@1": 0.404,
+    "hit@3": 0.546,
+    "hit@5": 0.66,
+    "recall@5": 0.598,
+    "MRR": 0.52,
+    "MRR_ci": [
+     0.481,
+     0.561
+    ],
+    "hit@1_ci": [
+     0.358,
+     0.454
+    ]
+   },
+   "hard": {
+    "n": 470,
+    "hit@1": 0.136,
+    "hit@3": 0.315,
+    "hit@5": 0.513,
+    "recall@5": 0.41,
+    "MRR": 0.288,
+    "MRR_ci": [
+     0.261,
+     0.318
+    ],
+    "hit@1_ci": [
+     0.106,
+     0.168
+    ]
+   },
+   "function_level": {
+    "n": 0
+   }
+  },
+  "BM25 only (no SIE)": {
+   "pooled": {
+    "n": 699,
+    "hit@1": 0.584,
+    "hit@3": 0.825,
+    "hit@5": 0.907,
+    "recall@5": 0.858,
+    "MRR": 0.718,
+    "MRR_ci": [
+     0.693,
+     0.745
+    ],
+    "hit@1_ci": [
+     0.548,
+     0.621
+    ]
+   },
+   "per_repo": {
+    "click": {
+     "n": 142,
+     "hit@1": 0.577,
+     "hit@3": 0.866,
+     "hit@5": 0.944,
+     "recall@5": 0.911,
+     "MRR": 0.731,
+     "MRR_ci": [
+      0.677,
+      0.784
+     ],
+     "hit@1_ci": [
+      0.493,
+      0.655
+     ]
+    },
+    "filelock": {
+     "n": 196,
+     "hit@1": 0.495,
+     "hit@3": 0.76,
+     "hit@5": 0.883,
+     "recall@5": 0.801,
+     "MRR": 0.651,
+     "MRR_ci": [
+      0.6,
+      0.703
+     ],
+     "hit@1_ci": [
+      0.423,
+      0.566
+     ]
+    },
+    "packaging": {
+     "n": 245,
+     "hit@1": 0.637,
+     "hit@3": 0.82,
+     "hit@5": 0.878,
+     "recall@5": 0.835,
+     "MRR": 0.742,
+     "MRR_ci": [
+      0.699,
+      0.784
+     ],
+     "hit@1_ci": [
+      0.58,
+      0.694
+     ]
+    },
+    "skillshield": {
+     "n": 116,
+     "hit@1": 0.629,
+     "hit@3": 0.897,
+     "hit@5": 0.966,
+     "recall@5": 0.94,
+     "MRR": 0.765,
+     "MRR_ci": [
+      0.709,
+      0.82
+     ],
+     "hit@1_ci": [
+      0.543,
+      0.716
+     ]
+    }
+   },
+   "without_name_in_message": {
+    "n": 394,
+    "hit@1": 0.538,
+    "hit@3": 0.802,
+    "hit@5": 0.883,
+    "recall@5": 0.837,
+    "MRR": 0.682,
+    "MRR_ci": [
+     0.646,
+     0.718
+    ],
+    "hit@1_ci": [
+     0.49,
+     0.589
+    ]
+   },
+   "hard": {
+    "n": 470,
+    "hit@1": 0.594,
+    "hit@3": 0.804,
+    "hit@5": 0.894,
+    "recall@5": 0.821,
+    "MRR": 0.717,
+    "MRR_ci": [
+     0.684,
+     0.749
+    ],
+    "hit@1_ci": [
+     0.547,
+     0.638
+    ]
+   },
+   "function_level": {
+    "n": 602,
+    "func_hit@1": 0.357,
+    "func_hit@3": 0.543,
+    "func_hit@5": 0.625,
+    "func_hit@3_ci": [
+     0.503,
+     0.581
+    ]
+   }
+  },
+  "BM25 + identifier exact-match (no SIE)": {
+   "pooled": {
+    "n": 699,
+    "hit@1": 0.594,
+    "hit@3": 0.821,
+    "hit@5": 0.904,
+    "recall@5": 0.856,
+    "MRR": 0.721,
+    "MRR_ci": [
+     0.694,
+     0.748
+    ],
+    "hit@1_ci": [
+     0.557,
+     0.632
+    ]
+   },
+   "per_repo": {
+    "click": {
+     "n": 142,
+     "hit@1": 0.599,
+     "hit@3": 0.873,
+     "hit@5": 0.944,
+     "recall@5": 0.911,
+     "MRR": 0.736,
+     "MRR_ci": [
+      0.679,
+      0.789
+     ],
+     "hit@1_ci": [
+      0.514,
+      0.676
+     ]
+    },
+    "filelock": {
+     "n": 196,
+     "hit@1": 0.52,
+     "hit@3": 0.765,
+     "hit@5": 0.883,
+     "recall@5": 0.803,
+     "MRR": 0.665,
+     "MRR_ci": [
+      0.611,
+      0.715
+     ],
+     "hit@1_ci": [
+      0.449,
+      0.587
+     ]
+    },
+    "packaging": {
+     "n": 245,
+     "hit@1": 0.624,
+     "hit@3": 0.804,
+     "hit@5": 0.878,
+     "recall@5": 0.836,
+     "MRR": 0.733,
+     "MRR_ci": [
+      0.689,
+      0.777
+     ],
+     "hit@1_ci": [
+      0.563,
+      0.682
+     ]
+    },
+    "skillshield": {
+     "n": 116,
+     "hit@1": 0.647,
+     "hit@3": 0.888,
+     "hit@5": 0.948,
+     "recall@5": 0.918,
+     "MRR": 0.771,
+     "MRR_ci": [
+      0.714,
+      0.829
+     ],
+     "hit@1_ci": [
+      0.56,
+      0.733
+     ]
+    }
+   },
+   "without_name_in_message": {
+    "n": 394,
+    "hit@1": 0.525,
+    "hit@3": 0.787,
+    "hit@5": 0.881,
+    "recall@5": 0.835,
+    "MRR": 0.668,
+    "MRR_ci": [
+     0.633,
+     0.706
+    ],
+    "hit@1_ci": [
+     0.48,
+     0.579
+    ]
+   },
+   "hard": {
+    "n": 470,
+    "hit@1": 0.611,
+    "hit@3": 0.806,
+    "hit@5": 0.894,
+    "recall@5": 0.823,
+    "MRR": 0.729,
+    "MRR_ci": [
+     0.697,
+     0.761
+    ],
+    "hit@1_ci": [
+     0.566,
+     0.653
+    ]
+   },
+   "function_level": {
+    "n": 602,
+    "func_hit@1": 0.336,
+    "func_hit@3": 0.54,
+    "func_hit@5": 0.628,
+    "func_hit@3_ci": [
+     0.502,
+     0.578
+    ]
+   }
+  },
+  "BM25 with file-level chunks (no SIE)": {
+   "pooled": {
+    "n": 699,
+    "hit@1": 0.578,
+    "hit@3": 0.82,
+    "hit@5": 0.897,
+    "recall@5": 0.849,
+    "MRR": 0.714,
+    "MRR_ci": [
+     0.688,
+     0.741
+    ],
+    "hit@1_ci": [
+     0.542,
+     0.615
+    ]
+   },
+   "per_repo": {
+    "click": {
+     "n": 142,
+     "hit@1": 0.577,
+     "hit@3": 0.859,
+     "hit@5": 0.944,
+     "recall@5": 0.923,
+     "MRR": 0.729,
+     "MRR_ci": [
+      0.676,
+      0.784
+     ],
+     "hit@1_ci": [
+      0.5,
+      0.655
+     ]
+    },
+    "filelock": {
+     "n": 196,
+     "hit@1": 0.495,
+     "hit@3": 0.76,
+     "hit@5": 0.867,
+     "recall@5": 0.784,
+     "MRR": 0.652,
+     "MRR_ci": [
+      0.601,
+      0.702
+     ],
+     "hit@1_ci": [
+      0.423,
+      0.566
+     ]
+    },
+    "packaging": {
+     "n": 245,
+     "hit@1": 0.637,
+     "hit@3": 0.808,
+     "hit@5": 0.861,
+     "recall@5": 0.816,
+     "MRR": 0.738,
+     "MRR_ci": [
+      0.694,
+      0.782
+     ],
+     "hit@1_ci": [
+      0.576,
+      0.698
+     ]
+    },
+    "skillshield": {
+     "n": 116,
+     "hit@1": 0.595,
+     "hit@3": 0.897,
+     "hit@5": 0.966,
+     "recall@5": 0.94,
+     "MRR": 0.748,
+     "MRR_ci": [
+      0.693,
+      0.805
+     ],
+     "hit@1_ci": [
+      0.509,
+      0.681
+     ]
+    }
+   },
+   "without_name_in_message": {
+    "n": 394,
+    "hit@1": 0.541,
+    "hit@3": 0.797,
+    "hit@5": 0.878,
+    "recall@5": 0.835,
+    "MRR": 0.683,
+    "MRR_ci": [
+     0.647,
+     0.72
+    ],
+    "hit@1_ci": [
+     0.492,
+     0.591
+    ]
+   },
+   "hard": {
+    "n": 470,
+    "hit@1": 0.589,
+    "hit@3": 0.8,
+    "hit@5": 0.885,
+    "recall@5": 0.814,
+    "MRR": 0.714,
+    "MRR_ci": [
+     0.682,
+     0.746
+    ],
+    "hit@1_ci": [
+     0.543,
+     0.632
+    ]
+   },
+   "function_level": {
+    "n": 602,
+    "func_hit@1": 0.355,
+    "func_hit@3": 0.535,
+    "func_hit@5": 0.615,
+    "func_hit@3_ci": [
+     0.493,
+     0.575
+    ]
+   }
+  },
+  "SIE dense": {
+   "not_run": "196 embeddings not in cache and no SIE_API_KEY"
+  },
+  "BM25 + SIE dense (RRF)": {
+   "not_run": "196 embeddings not in cache and no SIE_API_KEY"
+  },
+  "BM25 + SIE dense + identifiers (RRF)": {
+   "not_run": "196 embeddings not in cache and no SIE_API_KEY"
+  },
+  "BM25 + SIE dense + SIE rerank@30 (shipped)": {
+   "not_run": "196 embeddings not in cache and no SIE_API_KEY"
+  }
+ },
+ "n_name_in_message": 305,
+ "n_answer_not_in_index": 2,
+ "n_hard": 470,
+ "delta_vs_bm25": {
+  "prior (time-aware: files most edited before this commit)": {
+   "delta": -0.23,
+   "ci": [
+    -0.268,
+    -0.192
+   ],
+   "n": 699
+  },
+  "BM25 + identifier exact-match (no SIE)": {
+   "delta": 0.003,
+   "ci": [
+    -0.013,
+    0.018
+   ],
+   "n": 699
+  },
+  "BM25 with file-level chunks (no SIE)": {
+   "delta": -0.005,
+   "ci": [
+    -0.011,
+    0.002
+   ],
+   "n": 699
+  },
+  "SIE dense": null,
+  "BM25 + SIE dense (RRF)": null,
+  "BM25 + SIE dense + identifiers (RRF)": null,
+  "BM25 + SIE dense + SIE rerank@30 (shipped)": null
+ },
+ "sie_calls": {
+  "api_calls": 0,
+  "items_sent": 0,
+  "cache_hits": 0
+ }
+}
