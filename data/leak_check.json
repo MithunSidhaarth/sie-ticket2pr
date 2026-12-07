@@ -1,0 +1,42 @@
+{
+ "click": {
+  "n": 142,
+  "MRR_head_index": 0.734,
+  "MRR_parent_index": 0.732,
+  "delta": 0.002,
+  "delta_ci": [
+   -0.026,
+   0.03
+  ]
+ },
+ "filelock": {
+  "n": 196,
+  "MRR_head_index": 0.018,
+  "MRR_parent_index": 0.654,
+  "delta": -0.636,
+  "delta_ci": [
+   -0.688,
+   -0.583
+  ]
+ },
+ "packaging": {
+  "n": 245,
+  "MRR_head_index": 0.717,
+  "MRR_parent_index": 0.744,
+  "delta": -0.027,
+  "delta_ci": [
+   -0.068,
+   0.015
+  ]
+ },
+ "skillshield": {
+  "n": 116,
+  "MRR_head_index": 0.836,
+  "MRR_parent_index": 0.765,
+  "delta": 0.07,
+  "delta_ci": [
+   0.008,
+   0.132
+  ]
+ }
+}

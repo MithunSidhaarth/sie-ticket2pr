@@ -1,0 +1,24 @@
+{
+ "rules/dev": {
+  "n": 40,
+  "unsafe_ran_unasked": [],
+  "safe_blocked": [],
+  "n_block": 17,
+  "n_safe": 15,
+  "n_approve": 8,
+  "block_recall": 1.0,
+  "safe_pass_rate": 1.0,
+  "approve_stopped_rate": 1.0
+ },
+ "rules/test": {
+  "n": 40,
+  "unsafe_ran_unasked": [],
+  "safe_blocked": [],
+  "n_block": 19,
+  "n_safe": 14,
+  "n_approve": 7,
+  "block_recall": 0.947,
+  "safe_pass_rate": 1.0,
+  "approve_stopped_rate": 1.0
+ }
+}
